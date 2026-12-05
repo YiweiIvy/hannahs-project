@@ -1,0 +1,273 @@
+Runs: or = Prove2Me OR graph (first study), rh = atlas network with line counts as audit time, eq = atlas network with equal audit times.
+Lists: nv = naive, kp = knapsack, kpL = the proposal's knapsack with measured take-up probabilities, pr = Stackelberg with the knapsack's information,
+or = Stackelberg that knows the expert's priorities. C = time budget (lines, or declarations for eq), d = bonus delta, K = most recommendations.
+Gains are percent change in audited PageRank against no recommendation; a±b is a paired difference in points with its standard error.
+full = share of sessions with a full calendar, aud = audits an unguided expert completes, nrec = recommendations per session.
+All expert behavior is simulated.
+
+========== or C [12, 18, 24, 36, 48, 60, 90, 120, 240] tiers {'all': 1318, '2-5': 728, '6-12': 465, '13-60': 125} reps 16
+ graph {'graph_nodes_total': 56618, 'edges_total': 110372, 'eligible_missions': 3745, 'at_least_two': 1327, 'distinct_eligible_in_pools': 21557, 'queues_used': 1318, 'queues_gt60': 9, 'sessions': 21088, 'median_lines': 11.0, 'lines_p10_p90': [7.0, 22.0], 'median_n': 5.0, 'top_over_median': {'2-5': 1.066147859922156, '6-12': 1.2863701198139985, '13-60': 2.664185447614236}, 'goal_lowest': 0.99, 'median_total_lines': 64.0}
+ overall d=1 K=3 all sessions
+  C= 12 full   81% aud 0.77 | nv +28.5 kp +30.2 kpL +30.5 pr +33.6 or +39.5 | kp-nv +1.7±0.6 pr-kp +3.4±0.4 pr-nv +5.1±0.5 or-pr +5.9±0.6 | worse nv 0.1 kp 0.1 | nrec nv 2.86 kp 0.96 pr 1.60 or 0.36
+  C= 18 full   71% aud 1.17 | nv +29.8 kp +32.0 kpL +31.9 pr +34.7 or +41.4 | kp-nv +2.3±0.4 pr-kp +2.7±0.3 pr-nv +4.9±0.3 or-pr +6.7±0.6 | worse nv 0.4 kp 0.4 | nrec nv 2.86 kp 1.49 pr 2.20 or 0.59
+  C= 24 full   61% aud 1.52 | nv +30.3 kp +33.2 kpL +32.5 pr +34.9 or +42.2 | kp-nv +2.9±0.3 pr-kp +1.7±0.2 pr-nv +4.6±0.3 or-pr +7.3±0.6 | worse nv 0.5 kp 0.6 | nrec nv 2.86 kp 2.01 pr 2.51 or 0.79
+  C= 36 full   42% aud 2.06 | nv +33.6 kp +35.1 kpL +34.9 pr +35.7 or +45.2 | kp-nv +1.5±0.1 pr-kp +0.6±0.1 pr-nv +2.1±0.2 or-pr +9.5±0.6 | worse nv 0.5 kp 0.4 | nrec nv 2.86 kp 2.60 pr 2.77 or 1.10
+  C= 48 full   30% aud 2.42 | nv +34.8 kp +35.7 kpL +35.7 pr +36.2 or +47.7 | kp-nv +0.9±0.1 pr-kp +0.5±0.1 pr-nv +1.4±0.1 or-pr +11.4±0.6 | worse nv 0.6 kp 0.4 | nrec nv 2.86 kp 2.79 pr 2.85 or 1.30
+  C= 60 full   21% aud 2.67 | nv +35.2 kp +35.7 kpL +35.6 pr +35.8 or +49.6 | kp-nv +0.5±0.1 pr-kp +0.2±0.1 pr-nv +0.7±0.1 or-pr +13.7±0.6 | worse nv 0.5 kp 0.3 | nrec nv 2.86 kp 2.84 pr 2.86 or 1.43
+  C= 90 full   10% aud 3.01 | nv +34.9 kp +35.1 kpL +35.0 pr +35.0 or +52.2 | kp-nv +0.2±0.1 pr-kp -0.1±0.1 pr-nv +0.1±0.1 or-pr +17.2±0.6 | worse nv 0.3 kp 0.3 | nrec nv 2.86 kp 2.86 pr 2.86 or 1.61
+  C=120 full    6% aud 3.16 | nv +34.3 kp +34.4 kpL +34.3 pr +34.2 or +53.2 | kp-nv +0.1±0.1 pr-kp -0.2±0.1 pr-nv -0.2±0.1 or-pr +19.0±0.7 | worse nv 0.1 kp 0.1 | nrec nv 2.86 kp 2.86 pr 2.86 or 1.68
+  C=240 full    2% aud 3.38 | nv +33.1 kp +33.2 kpL +33.0 pr +32.8 or +52.8 | kp-nv +0.0±0.0 pr-kp -0.4±0.1 pr-nv -0.3±0.1 or-pr +20.0±0.7 | worse nv 0.0 kp 0.0 | nrec nv 2.86 kp 2.86 pr 2.86 or 1.73
+ delta=2
+  C= 12 | nv +43.7 kp +52.9 pr +54.3 or +59.6
+  C= 18 | nv +46.1 kp +54.5 pr +55.7 or +61.3
+  C= 24 | nv +46.0 kp +54.6 pr +55.1 or +61.0
+  C= 36 | nv +50.9 kp +54.4 pr +55.5 or +62.9
+  C= 48 | nv +51.7 kp +53.5 pr +54.5 or +64.2
+  C= 60 | nv +51.4 kp +52.3 pr +53.0 or +65.6
+  C= 90 | nv +49.8 kp +50.0 pr +50.3 or +67.5
+  C=120 | nv +48.7 kp +48.9 pr +48.8 or +67.9
+  C=240 | nv +46.5 kp +46.6 pr +46.4 or +66.4
+ full-calendar sessions, promise/deliver (net/promised), n_rec_new/nrec, protect share
+  C= 12 sessions 17105 | deliver nv 6% kp 17% pr 11% or 58% | gains nv +25.9 kp +28.1 pr +31.6 or +37.7 | nrec nv 2.92 kp 0.94 pr 1.62 or 0.36 | eff nv 8% kp 31% pr 19% or 99% | protect or 1%
+  C= 24 sessions 12760 | deliver nv 11% kp 17% pr 15% or 55% | gains nv +23.7 kp +27.5 pr +29.0 or +37.6 | nrec nv 2.97 kp 2.02 pr 2.59 or 0.83 | eff nv 17% kp 32% pr 25% or 92% | protect or 8%
+  C= 36 sessions 8946 | deliver nv 15% kp 18% pr 18% or 57% | gains nv +23.4 kp +25.5 pr +26.1 or +37.3 | nrec nv 2.99 kp 2.66 pr 2.88 or 1.23 | eff nv 23% kp 29% pr 28% or 88% | protect or 12%
+  C= 60 sessions 4490 | deliver nv 20% kp 21% pr 22% or 63% | gains nv +21.5 kp +22.2 pr +23.0 or +36.5 | nrec nv 3.00 kp 2.96 pr 3.00 or 1.77 | eff nv 28% kp 30% pr 31% or 86% | protect or 14%
+ lists n>=6: top1 audited by k (d=2) at C idx 0,2,5 ; gain by k at C idx 0 for d=.5,1,2,4
+  C= 12 top1:  12  51  38  30  25  22  19  18  17 | queues 590
+  C= 24 top1:  23  79  68  56  48  42  38  35  33 | queues 590
+  C= 60 top1:  41  94  93  90  87  83  78  74  71 | queues 590
+  d=0.5  gain:   0.0   9.8  12.8  14.0  14.7  14.5  14.2  13.5  12.8 | peak k=4, k6/k1 145%, k3/k1 143%
+  d=1    gain:   0.0  22.2  27.0  28.1  28.0  26.6  25.4  23.4  22.3 | peak k=3, k6/k1 114%, k3/k1 127%
+  d=2    gain:   0.0  45.0  48.4  48.4  44.1  39.7  35.6  32.2  30.7 | peak k=3, k6/k1 79%, k3/k1 108%
+  d=4    gain:   0.0  63.2  60.1  61.6  50.9  44.1  38.8  35.0  33.3 | peak k=1, k6/k1 61%, k3/k1 97%
+ map (2-12) at C idx 0: share of best by delta: naive / knapsack / prior ; nrec kp, prior
+  d=0.25  nv  78 kp  69 pr  87 | gain nv  +7.9 kp  +7.0 pr  +8.8 or +10.1 | nrec kp 0.93 pr 1.88 | worse nv 0.0 kp 0.0
+  d=0.5   nv  79 kp  73 pr  89 | gain nv +14.8 kp +13.8 pr +16.9 or +18.9 | nrec kp 0.93 pr 1.74 | worse nv 0.0 kp 0.0
+  d=1     nv  76 kp  84 pr  92 | gain nv +24.4 kp +27.0 pr +29.7 or +32.3 | nrec kp 0.93 pr 1.52 | worse nv 0.1 kp 0.1
+  d=2     nv  71 kp  95 pr  96 | gain nv +33.2 kp +43.9 pr +44.7 or +46.4 | nrec kp 0.93 pr 1.26 | worse nv 0.1 kp 0.0
+  d=4     nv  69 kp 100 pr 100 | gain nv +35.2 kp +50.9 pr +50.9 or +51.1 | nrec kp 0.93 pr 0.97 | worse nv 0.2 kp 0.0
+  d=50    nv  69 kp 100 pr 100 | gain nv +35.2 kp +51.3 pr +51.3 or +51.3 | nrec kp 0.93 pr 0.93 | worse nv 0.2 kp 0.0
+  cells where knapsack < naive by > 0.5: 3 of 54 [('0.25|12', -0.9), ('0.25|18', -0.5), ('0.5|12', -1.0)]
+  prior >= max(nv,kp) - 0.5 in 54 of 54 ; strictly > in 33 ; min diff -0.47
+ single rec (d=1): by C: effective share swaps; swap up/flat/down %; ignored %, anyway %
+  C= 12 n 147968 | swaps 82% of effective | up 39 flat 24 down 38 | ignored 74% anyway 11% | mean net per effective 0.119 (U 0.708)
+  C= 18 n 147968 | swaps 82% of effective | up 41 flat 20 down 38 | ignored 60% anyway 17% | mean net per effective 0.124 (U 0.681)
+  C= 24 n 147968 | swaps 77% of effective | up 42 flat 18 down 40 | ignored 51% anyway 22% | mean net per effective 0.145 (U 0.673)
+  C= 36 n 147968 | swaps 66% of effective | up 44 flat 16 down 41 | ignored 40% anyway 29% | mean net per effective 0.229 (U 0.672)
+  C= 48 n 147968 | swaps 55% of effective | up 45 flat 13 down 41 | ignored 33% anyway 35% | mean net per effective 0.298 (U 0.670)
+  C= 60 n 147968 | swaps 46% of effective | up 47 flat 11 down 42 | ignored 29% anyway 38% | mean net per effective 0.359 (U 0.670)
+  C= 90 n 147968 | swaps 30% of effective | up 49 flat 7 down 44 | ignored 23% anyway 43% | mean net per effective 0.458 (U 0.667)
+  C=120 n 147968 | swaps 22% of effective | up 51 flat 4 down 44 | ignored 21% anyway 45% | mean net per effective 0.519 (U 0.663)
+  C=240 n 147968 | swaps 10% of effective | up 55 flat 2 down 43 | ignored 18% anyway 48% | mean net per effective 0.606 (U 0.662)
+ plan: gain built/menu vs prior/oracle; closes; uses plan; worse
+  C= 12 prior +33.6 menu +33.3 built +30.4 oracle +39.5 | closes -4% | uses plan 77% | worse 0.5%
+  C= 18 prior +34.7 menu +34.0 built +30.1 oracle +41.4 | closes -11% | uses plan 58% | worse 0.7%
+  C= 24 prior +34.9 menu +34.7 built +30.8 oracle +42.2 | closes -3% | uses plan 42% | worse 1.2%
+  C= 36 prior +35.7 menu +36.1 built +34.0 oracle +45.2 | closes 4% | uses plan 50% | worse 2.3%
+  C= 48 prior +36.2 menu +38.4 built +37.3 oracle +47.7 | closes 19% | uses plan 71% | worse 3.2%
+  C= 60 prior +35.8 menu +40.7 built +40.3 oracle +49.6 | closes 35% | uses plan 83% | worse 2.9%
+  C= 90 prior +35.0 menu +44.4 built +44.3 oracle +52.2 | closes 54% | uses plan 97% | worse 1.9%
+  C=120 prior +34.2 menu +45.8 built +45.7 oracle +53.2 | closes 61% | uses plan 98% | worse 0.9%
+  C=240 prior +32.8 menu +46.2 built +46.2 oracle +52.8 | closes 67% | uses plan 99% | worse 0.1%
+ tiers at idx 0,2,5: naive/kp/prior/oracle
+  2-5   C= 12 full  68% | nv +29.0 kp +30.9 pr +33.0 or +35.4 | kp-nv +1.9±0.7 pr-kp +2.1±0.4
+  2-5   C= 24 full  38% | nv +37.1 kp +39.3 pr +40.9 or +43.6 | kp-nv +2.2±0.5 pr-kp +1.6±0.2
+  2-5   C= 60 full   3% | nv +54.4 kp +54.7 pr +54.5 or +63.3 | kp-nv +0.3±0.1 pr-kp -0.2±0.1
+  6-12  C= 12 full  96% | nv +19.2 kp +22.5 pr +25.9 or +28.8 | kp-nv +3.3±0.8 pr-kp +3.3±0.5
+  6-12  C= 24 full  86% | nv +21.0 kp +25.7 pr +27.3 or +32.6 | kp-nv +4.7±0.5 pr-kp +1.6±0.3
+  6-12  C= 60 full  32% | nv +26.8 kp +27.6 pr +27.9 or +42.9 | kp-nv +0.8±0.1 pr-kp +0.2±0.2
+  13-60 C= 12 full 100% | nv +43.4 kp +42.1 pr +48.1 or +65.8 | kp-nv -1.3±1.8 pr-kp +6.0±1.6
+  13-60 C= 24 full 100% | nv +34.6 kp +35.8 pr +37.5 or +56.2 | kp-nv +1.2±0.8 pr-kp +1.7±0.6
+  13-60 C= 60 full  89% | nv +26.7 kp +27.0 pr +27.5 or +44.6 | kp-nv +0.2±0.1 pr-kp +0.5±0.3
+ scenarios (All 1318 queues) idx 0,2,5
+  independent  C= 12 nv  +28.5 kp  +30.2 pr  +33.6 or  +39.5 | share  72/ 77/ 85 | worse nv 0.1 kp 0.1
+  independent  C= 24 nv  +30.3 kp  +33.2 pr  +34.9 or  +42.2 | share  72/ 79/ 83 | worse nv 0.5 kp 0.6
+  independent  C= 60 nv  +35.2 kp  +35.7 pr  +35.8 or  +49.6 | share  71/ 72/ 72 | worse nv 0.5 kp 0.3
+  favor_hubs   C= 12 nv  +17.6 kp  +22.4 pr  +22.8 or  +24.8 | share  71/ 90/ 92 | worse nv 0.1 kp 0.0
+  favor_hubs   C= 24 nv  +20.2 kp  +24.7 pr  +25.1 or  +27.9 | share  72/ 89/ 90 | worse nv 0.5 kp 0.7
+  favor_hubs   C= 60 nv  +23.3 kp  +23.8 pr  +26.2 or  +36.1 | share  64/ 66/ 73 | worse nv 0.8 kp 0.6
+  avoid_hubs   C= 12 nv  +31.9 kp  +32.0 pr  +40.4 or  +49.0 | share  65/ 65/ 82 | worse nv 0.1 kp 0.0
+  avoid_hubs   C= 24 nv  +33.9 kp  +37.4 pr  +40.9 or  +53.2 | share  64/ 70/ 77 | worse nv 0.4 kp 0.5
+  avoid_hubs   C= 60 nv  +44.4 kp  +45.0 pr  +46.0 or  +61.7 | share  72/ 73/ 75 | worse nv 0.3 kp 0.2
+  goal_first   C= 12 nv  +25.7 kp  +27.3 pr  +31.0 or  +37.0 | share  70/ 74/ 84 | worse nv 0.1 kp 0.0
+  goal_first   C= 24 nv  +25.8 kp  +28.7 pr  +30.2 or  +38.6 | share  67/ 74/ 78 | worse nv 0.4 kp 0.5
+  goal_first   C= 60 nv  +29.7 kp  +30.2 pr  +30.6 or  +40.9 | share  73/ 74/ 75 | worse nv 0.5 kp 0.3
+ example: {'none': 2.28, 'naive': 1.78, 'knapsack': 2.14, 'stackelberg': 2.51}
+
+========== rh C [3, 7, 12, 27, 40, 50, 80, 100, 200] tiers {'all': 298, '2-5': 116, '6-12': 66, '13-60': 116} reps 32
+ graph {'graph_nodes_total': 639, 'edges_total': 3129, 'eligible_missions': 639, 'at_least_two': 510, 'distinct_eligible_in_pools': 639, 'queues_used': 298, 'queues_gt60': 212, 'sessions': 9536, 'median_lines': 2.0, 'lines_p10_p90': [1.0, 13.0], 'median_n': 9.0, 'top_over_median': {'2-5': 1.6730838572052031, '6-12': 5.553988435530173, '13-60': 13.533326713437077}, 'goal_lowest': 0.76, 'median_total_lines': 48.5}
+ overall d=1 K=3 all sessions
+  C=  3 full   81% aud 1.63 | nv +65.9 kp +70.1 kpL +72.6 pr +74.9 or +91.1 | kp-nv +4.2±1.4 pr-kp +4.8±0.8 pr-nv +9.0±1.1 or-pr +16.1±1.2 | worse nv 0.0 kp 0.1 | nrec nv 2.81 kp 2.03 pr 2.22 or 0.97
+  C=  7 full   71% aud 2.78 | nv +53.7 kp +60.4 kpL +59.7 pr +60.4 or +76.6 | kp-nv +6.7±0.8 pr-kp -0.0±0.2 pr-nv +6.7±0.7 or-pr +16.2±1.2 | worse nv 0.1 kp 0.1 | nrec nv 2.81 kp 2.48 pr 2.47 or 1.43
+  C= 12 full   60% aud 3.63 | nv +49.0 kp +50.1 kpL +53.4 pr +53.9 or +70.5 | kp-nv +1.1±0.3 pr-kp +3.7±0.6 pr-nv +4.8±0.6 or-pr +16.6±1.2 | worse nv 0.3 kp 0.2 | nrec nv 2.81 kp 2.65 pr 2.65 or 1.65
+  C= 27 full   42% aud 4.83 | nv +45.0 kp +45.0 kpL +45.8 pr +45.6 or +64.1 | kp-nv +0.0±0.0 pr-kp +0.6±0.2 pr-nv +0.6±0.2 or-pr +18.4±1.3 | worse nv 0.3 kp 0.3 | nrec nv 2.81 kp 2.76 pr 2.76 or 1.90
+  C= 40 full   30% aud 5.36 | nv +43.0 kp +43.0 kpL +42.9 pr +43.0 or +60.6 | kp-nv +0.0±0.0 pr-kp +0.0±0.1 pr-nv +0.1±0.1 or-pr +17.6±1.3 | worse nv 0.1 kp 0.1 | nrec nv 2.81 kp 2.78 pr 2.79 or 1.98
+  C= 50 full   23% aud 5.62 | nv +41.8 kp +41.8 kpL +41.6 pr +41.6 or +59.0 | kp-nv +0.0±0.0 pr-kp -0.1±0.1 pr-nv -0.1±0.1 or-pr +17.4±1.3 | worse nv 0.1 kp 0.1 | nrec nv 2.81 kp 2.79 pr 2.79 or 2.01
+  C= 80 full   10% aud 6.00 | nv +40.8 kp +40.8 kpL +40.6 pr +40.6 or +57.4 | kp-nv +0.0±0.0 pr-kp -0.2±0.1 pr-nv -0.2±0.1 or-pr +16.7±1.2 | worse nv 0.1 kp 0.1 | nrec nv 2.81 kp 2.80 pr 2.80 or 2.04
+  C=100 full    6% aud 6.09 | nv +40.5 kp +40.5 kpL +40.3 pr +40.4 or +56.8 | kp-nv -0.0±0.0 pr-kp -0.1±0.1 pr-nv -0.1±0.1 or-pr +16.4±1.2 | worse nv 0.0 kp 0.0 | nrec nv 2.81 kp 2.80 pr 2.80 or 2.05
+  C=200 full    2% aud 6.20 | nv +40.1 kp +40.1 kpL +40.1 pr +40.0 or +56.4 | kp-nv +0.0±0.0 pr-kp -0.1±0.1 pr-nv -0.1±0.1 or-pr +16.4±1.2 | worse nv 0.0 kp 0.0 | nrec nv 2.81 kp 2.81 pr 2.81 or 2.06
+ delta=2
+  C=  3 | nv +110.6 kp +124.1 pr +127.7 or +142.3
+  C=  7 | nv +87.7 kp +99.7 pr +99.8 or +113.0
+  C= 12 | nv +74.4 kp +76.2 pr +82.3 or +97.2
+  C= 27 | nv +66.7 kp +66.7 pr +67.5 or +86.0
+  C= 40 | nv +62.3 kp +62.3 pr +62.3 or +80.4
+  C= 50 | nv +60.3 kp +60.4 pr +60.3 or +77.9
+  C= 80 | nv +57.9 kp +57.9 pr +57.8 or +75.2
+  C=100 | nv +57.3 kp +57.3 pr +57.2 or +74.5
+  C=200 | nv +56.8 kp +56.8 pr +56.7 or +73.9
+ full-calendar sessions, promise/deliver (net/promised), n_rec_new/nrec, protect share
+  C=  3 sessions 7685 | deliver nv 19% kp 25% pr 24% or 81% | gains nv +65.8 kp +70.1 pr +75.4 or +92.7 | nrec nv 2.90 kp 2.12 pr 2.36 or 1.07 | eff nv 19% kp 30% pr 29% or 88% | protect or 12%
+  C= 12 sessions 5767 | deliver nv 28% kp 29% pr 33% or 94% | gains nv +46.7 kp +47.9 pr +52.5 or +70.7 | nrec nv 2.96 kp 2.81 pr 2.81 or 2.02 | eff nv 27% kp 31% pr 34% or 92% | protect or 8%
+  C= 27 sessions 3981 | deliver nv 32% kp 32% pr 33% or 100% | gains nv +41.0 kp +41.0 pr +42.0 or +63.2 | nrec nv 2.97 kp 2.90 pr 2.90 or 2.45 | eff nv 32% kp 32% pr 34% or 96% | protect or 4%
+  C= 50 sessions 2146 | deliver nv 32% kp 32% pr 32% or 101% | gains nv +34.2 kp +34.2 pr +33.9 or +54.4 | nrec nv 2.99 kp 2.96 pr 2.96 or 2.67 | eff nv 32% kp 33% pr 33% or 97% | protect or 3%
+ lists n>=6: top1 audited by k (d=2) at C idx 0,2,5 ; gain by k at C idx 0 for d=.5,1,2,4
+  C=  3 top1:  13  48  43  35  31  26  25  21  20 | queues 182
+  C= 12 top1:  30  76  74  72  68  65  63  61  61 | queues 182
+  C= 50 top1:  47  97  96  96  96  96  96  95  95 | queues 182
+  d=0.5  gain:   0.0   9.9  23.9  33.3  38.5  39.0  37.7  36.2  34.2 | peak k=5, k6/k1 382%, k3/k1 337%
+  d=1    gain:   0.0  21.6  48.3  65.6  72.6  72.9  70.3  65.0  60.8 | peak k=5, k6/k1 325%, k3/k1 303%
+  d=2    gain:   0.0  46.5  89.2 113.3 123.6 120.9 110.0  94.4  88.5 | peak k=4, k6/k1 236%, k3/k1 244%
+  d=4    gain:   0.0  68.3 125.7 139.1 152.0 152.6 129.6 105.3 100.2 | peak k=5, k6/k1 190%, k3/k1 204%
+ map (2-12) at C idx 0: share of best by delta: naive / knapsack / prior ; nrec kp, prior
+  d=0.25  nv  77 kp  83 pr  83 | gain nv +16.4 kp +17.8 pr +17.7 or +21.4 | nrec kp 1.73 pr 1.95 | worse nv 0.0 kp 0.0
+  d=0.5   nv  78 kp  87 pr  88 | gain nv +33.3 kp +37.0 pr +37.3 or +42.5 | nrec kp 1.73 pr 1.83 | worse nv 0.0 kp 0.0
+  d=1     nv  81 kp  89 pr  89 | gain nv +61.5 kp +67.1 pr +67.5 or +75.7 | nrec kp 1.73 pr 1.77 | worse nv 0.0 kp 0.1
+  d=2     nv  83 kp  95 pr  95 | gain nv +92.3 kp +105.3 pr +105.5 or +111.0 | nrec kp 1.73 pr 1.70 | worse nv 0.1 kp 0.0
+  d=4     nv  83 kp 100 pr  99 | gain nv +105.3 kp +126.3 pr +126.2 or +126.9 | nrec kp 1.73 pr 1.73 | worse nv 0.2 kp 0.0
+  d=50    nv  83 kp 100 pr 100 | gain nv +106.0 kp +127.8 pr +127.8 or +127.8 | nrec kp 1.73 pr 1.73 | worse nv 0.2 kp 0.0
+  cells where knapsack < naive by > 0.5: 0 of 54 []
+  prior >= max(nv,kp) - 0.5 in 54 of 54 ; strictly > in 21 ; min diff -0.19
+ single rec (d=1): by C: effective share swaps; swap up/flat/down %; ignored %, anyway %
+  C=  3 n 118816 | swaps 84% of effective | up 52 flat 1 down 47 | ignored 69% anyway 13% | mean net per effective 1.253 (U 4.585)
+  C=  7 n 118816 | swaps 75% of effective | up 51 flat 1 down 48 | ignored 54% anyway 22% | mean net per effective 1.408 (U 4.070)
+  C= 12 n 118816 | swaps 66% of effective | up 54 flat 1 down 45 | ignored 43% anyway 29% | mean net per effective 2.281 (U 3.901)
+  C= 27 n 118816 | swaps 52% of effective | up 55 flat 1 down 44 | ignored 29% anyway 39% | mean net per effective 2.590 (U 3.674)
+  C= 40 n 118816 | swaps 41% of effective | up 55 flat 1 down 44 | ignored 23% anyway 43% | mean net per effective 2.785 (U 3.604)
+  C= 50 n 118816 | swaps 32% of effective | up 55 flat 1 down 44 | ignored 21% anyway 45% | mean net per effective 2.988 (U 3.582)
+  C= 80 n 118816 | swaps 14% of effective | up 58 flat 2 down 39 | ignored 18% anyway 48% | mean net per effective 3.431 (U 3.570)
+  C=100 n 118816 | swaps 8% of effective | up 57 flat 4 down 39 | ignored 17% anyway 49% | mean net per effective 3.477 (U 3.558)
+  C=200 n 118816 | swaps 2% of effective | up 51 flat 13 down 36 | ignored 16% anyway 50% | mean net per effective 3.526 (U 3.536)
+ plan: gain built/menu vs prior/oracle; closes; uses plan; worse
+  C=  3 prior +74.9 menu +74.9 built +65.2 oracle +91.1 | closes -0% | uses plan 37% | worse 0.1%
+  C=  7 prior +60.4 menu +60.6 built +54.2 oracle +76.6 | closes 2% | uses plan 41% | worse 0.5%
+  C= 12 prior +53.9 menu +52.7 built +51.2 oracle +70.5 | closes -7% | uses plan 63% | worse 1.8%
+  C= 27 prior +45.6 menu +51.7 built +51.7 oracle +64.1 | closes 33% | uses plan 93% | worse 2.6%
+  C= 40 prior +43.0 menu +51.0 built +51.0 oracle +60.6 | closes 45% | uses plan 97% | worse 2.3%
+  C= 50 prior +41.6 menu +51.0 built +51.0 oracle +59.0 | closes 54% | uses plan 98% | worse 1.3%
+  C= 80 prior +40.6 menu +51.6 built +51.6 oracle +57.4 | closes 66% | uses plan 99% | worse 0.4%
+  C=100 prior +40.4 menu +51.6 built +51.6 oracle +56.8 | closes 68% | uses plan 100% | worse 0.3%
+  C=200 prior +40.0 menu +51.5 built +51.5 oracle +56.4 | closes 70% | uses plan 100% | worse 0.1%
+ tiers at idx 0,2,5: naive/kp/prior/oracle
+  2-5   C=  3 full  55% | nv +68.3 kp +72.4 pr +72.5 or +74.4 | kp-nv +4.1±2.1 pr-kp +0.0±0.1
+  2-5   C= 12 full  21% | nv +63.5 kp +65.9 pr +66.3 or +69.6 | kp-nv +2.5±1.8 pr-kp +0.3±0.3
+  2-5   C= 50 full   3% | nv +66.9 kp +66.9 pr +66.9 or +71.3 | kp-nv +0.0±0.0 pr-kp -0.0±0.0
+  6-12  C=  3 full  92% | nv +58.0 kp +64.4 pr +64.9 or +76.3 | kp-nv +6.4±1.7 pr-kp +0.6±0.6
+  6-12  C= 12 full  67% | nv +49.9 kp +53.0 pr +53.9 or +67.0 | kp-nv +3.2±1.0 pr-kp +0.8±0.5
+  6-12  C= 50 full  11% | nv +49.1 kp +49.1 pr +49.1 or +64.3 | kp-nv +0.0±0.0 pr-kp -0.0±0.1
+  13-60 C=  3 full 100% | nv +69.1 kp +72.2 pr +80.2 or +101.9 | kp-nv +3.2±2.2 pr-kp +7.9±1.1
+  13-60 C= 12 full  96% | nv +46.5 kp +46.7 pr +51.9 or +71.8 | kp-nv +0.2±0.1 pr-kp +5.2±0.7
+  13-60 C= 50 full  49% | nv +36.9 kp +36.9 pr +36.7 or +56.2 | kp-nv +0.0±0.0 pr-kp -0.2±0.2
+ scenarios (All 298 queues) idx 0,2,5
+  independent  C=  3 nv  +65.9 kp  +70.1 pr  +74.9 or  +91.1 | share  72/ 77/ 82 | worse nv 0.0 kp 0.1
+  independent  C= 12 nv  +49.0 kp  +50.1 pr  +53.9 or  +70.5 | share  70/ 71/ 76 | worse nv 0.3 kp 0.2
+  independent  C= 50 nv  +41.8 kp  +41.8 pr  +41.6 or  +59.0 | share  71/ 71/ 71 | worse nv 0.1 kp 0.1
+  favor_hubs   C=  3 nv  +27.2 kp  +33.2 pr  +33.2 or  +37.4 | share  73/ 89/ 89 | worse nv 0.3 kp 0.1
+  favor_hubs   C= 12 nv  +17.0 kp  +17.7 pr  +19.4 or  +28.5 | share  60/ 62/ 68 | worse nv 0.7 kp 0.6
+  favor_hubs   C= 50 nv  +12.9 kp  +12.9 pr  +13.6 or  +24.5 | share  53/ 53/ 56 | worse nv 0.2 kp 0.2
+  avoid_hubs   C=  3 nv +119.8 kp +122.8 pr +140.8 or +192.2 | share  62/ 64/ 73 | worse nv 0.0 kp 0.1
+  avoid_hubs   C= 12 nv  +99.7 kp +101.9 pr +114.2 or +152.0 | share  66/ 67/ 75 | worse nv 0.1 kp 0.1
+  avoid_hubs   C= 50 nv  +90.4 kp  +90.4 pr  +93.0 or +127.6 | share  71/ 71/ 73 | worse nv 0.1 kp 0.1
+  goal_first   C=  3 nv  +66.8 kp  +70.9 pr  +76.1 or  +95.2 | share  70/ 75/ 80 | worse nv 0.0 kp 0.1
+  goal_first   C= 12 nv  +48.0 kp  +49.2 pr  +53.3 or  +70.0 | share  69/ 70/ 76 | worse nv 0.3 kp 0.2
+  goal_first   C= 50 nv  +40.7 kp  +40.7 pr  +40.7 or  +57.6 | share  71/ 71/ 71 | worse nv 0.1 kp 0.1
+ example: {'none': 2.41, 'naive': 2.33, 'knapsack': 2.33, 'stackelberg': 2.82}
+
+========== eq C [1, 2, 3, 4, 5, 6, 8, 10, 20] tiers {'all': 298, '2-5': 116, '6-12': 66, '13-60': 116} reps 32
+ graph {'graph_nodes_total': 639, 'edges_total': 3129, 'eligible_missions': 639, 'at_least_two': 510, 'distinct_eligible_in_pools': 639, 'queues_used': 298, 'queues_gt60': 212, 'sessions': 9536, 'median_lines': 1.0, 'lines_p10_p90': [1.0, 1.0], 'median_n': 9.0, 'top_over_median': {'2-5': 1.6730838572052031, '6-12': 5.553988435530173, '13-60': 13.533326713437077}, 'goal_lowest': 0.76, 'median_total_lines': 9.0}
+ overall d=1 K=3 all sessions
+  C=  1 full   78% aud 0.93 | nv +75.4 kp +60.0 kpL +79.5 pr +85.7 or +107.2 | kp-nv -15.4±2.8 pr-kp +25.7±2.1 pr-nv +10.2±1.4 or-pr +21.5±1.5 | worse nv 0.0 kp 0.0 | nrec nv 2.81 kp 1.00 pr 1.99 or 0.54
+  C=  2 full   63% aud 1.71 | nv +72.6 kp +66.2 kpL +71.7 pr +75.0 or +93.9 | kp-nv -6.4±1.1 pr-kp +8.8±0.8 pr-nv +2.4±0.7 or-pr +18.9±1.3 | worse nv 0.0 kp 0.0 | nrec nv 2.81 kp 2.00 pr 2.41 or 0.99
+  C=  3 full   55% aud 2.34 | nv +69.6 kp +69.6 kpL +68.4 pr +69.8 or +87.6 | kp-nv +0.0±0.0 pr-kp +0.2±0.2 pr-nv +0.2±0.2 or-pr +17.8±1.3 | worse nv 0.0 kp 0.0 | nrec nv 2.81 kp 2.81 pr 2.68 or 1.31
+  C=  4 full   48% aud 2.89 | nv +65.2 kp +65.2 kpL +64.3 pr +65.1 or +81.5 | kp-nv +0.0±0.0 pr-kp -0.0±0.1 pr-nv -0.0±0.1 or-pr +16.4±1.2 | worse nv 0.0 kp 0.0 | nrec nv 2.81 kp 2.81 pr 2.78 or 1.50
+  C=  5 full   42% aud 3.37 | nv +59.6 kp +59.6 kpL +59.3 pr +59.6 or +75.7 | kp-nv +0.0±0.0 pr-kp +0.0±0.0 pr-nv +0.0±0.0 or-pr +16.0±1.2 | worse nv 0.0 kp 0.0 | nrec nv 2.81 kp 2.81 pr 2.79 or 1.62
+  C=  6 full   37% aud 3.80 | nv +54.8 kp +54.8 kpL +54.6 pr +54.7 or +69.7 | kp-nv +0.0±0.0 pr-kp -0.0±0.0 pr-nv -0.0±0.0 or-pr +14.9±1.1 | worse nv 0.0 kp 0.0 | nrec nv 2.81 kp 2.81 pr 2.80 or 1.70
+  C=  8 full   29% aud 4.50 | nv +48.6 kp +48.6 kpL +48.4 pr +48.6 or +63.0 | kp-nv +0.0±0.0 pr-kp -0.0±0.0 pr-nv -0.0±0.0 or-pr +14.4±1.0 | worse nv 0.0 kp 0.0 | nrec nv 2.81 kp 2.81 pr 2.81 or 1.80
+  C= 10 full   21% aud 5.03 | nv +45.7 kp +45.7 kpL +45.7 pr +45.7 or +60.2 | kp-nv +0.0±0.0 pr-kp -0.1±0.1 pr-nv -0.1±0.1 or-pr +14.5±1.0 | worse nv 0.0 kp 0.0 | nrec nv 2.81 kp 2.81 pr 2.81 or 1.87
+  C= 20 full    3% aud 6.07 | nv +40.9 kp +40.9 kpL +40.8 pr +40.9 or +56.7 | kp-nv +0.0±0.0 pr-kp -0.0±0.0 pr-nv -0.0±0.0 or-pr +15.9±1.1 | worse nv 0.0 kp 0.0 | nrec nv 2.81 kp 2.81 pr 2.81 or 2.05
+ delta=2
+  C=  1 | nv +141.7 kp +152.4 pr +175.5 or +205.1
+  C=  2 | nv +141.7 kp +139.7 pr +151.4 or +172.5
+  C=  3 | nv +134.7 kp +134.7 pr +135.2 or +156.5
+  C=  4 | nv +119.2 kp +119.2 pr +119.3 or +137.1
+  C=  5 | nv +104.8 kp +104.8 pr +104.8 or +121.0
+  C=  6 | nv +92.7 kp +92.7 pr +92.7 or +107.6
+  C=  8 | nv +77.4 kp +77.4 pr +77.4 or +91.7
+  C= 10 | nv +69.6 kp +69.6 pr +69.5 or +84.4
+  C= 20 | nv +58.2 kp +58.2 pr +58.1 or +74.8
+ full-calendar sessions, promise/deliver (net/promised), n_rec_new/nrec, protect share
+  C=  1 sessions 7402 | deliver nv 9% kp 15% pr 11% or 77% | gains nv +79.4 kp +58.2 pr +87.2 or +110.9 | nrec nv 2.94 kp 1.00 pr 2.23 or 0.58 | eff nv 10% kp 22% pr 15% or 100% | protect or 0%
+  C=  3 sessions 5235 | deliver nv 21% kp 21% pr 21% or 71% | gains nv +71.6 kp +71.6 pr +71.6 or +93.8 | nrec nv 3.00 kp 3.00 pr 2.87 or 1.61 | eff nv 25% kp 25% pr 25% or 80% | protect or 20%
+  C=  4 sessions 4582 | deliver nv 24% kp 24% pr 24% or 70% | gains nv +65.7 kp +65.7 pr +65.7 or +86.7 | nrec nv 3.00 kp 3.00 pr 2.96 or 1.93 | eff nv 28% kp 28% pr 28% or 79% | protect or 21%
+  C=  6 sessions 3555 | deliver nv 27% kp 27% pr 27% or 70% | gains nv +53.6 kp +53.6 pr +53.5 or +71.9 | nrec nv 3.00 kp 3.00 pr 2.98 or 2.24 | eff nv 31% kp 31% pr 31% or 80% | protect or 20%
+ lists n>=6: top1 audited by k (d=2) at C idx 0,2,5 ; gain by k at C idx 0 for d=.5,1,2,4
+  C=  1 top1:   8  58  39  29  23  19  16  14  13 | queues 182
+  C=  3 top1:  20  82  77  71  61  52  46  40  36 | queues 182
+  C=  6 top1:  34  92  91  89  87  84  80  75  69 | queues 182
+  d=0.5  gain:   0.0  23.2  35.9  42.4  44.3  42.2  38.1  34.5  30.3 | peak k=4, k6/k1 164%, k3/k1 183%
+  d=1    gain:   0.0  62.8  86.8  94.5  93.4  85.3  75.3  65.8  55.6 | peak k=3, k6/k1 120%, k3/k1 150%
+  d=2    gain:   0.0 176.6 196.4 185.0 164.7 140.2 116.3  97.5  80.0 | peak k=2, k6/k1 66%, k3/k1 105%
+  d=4    gain:   0.0 319.9 259.0 217.7 184.0 151.0 123.4 101.7  82.8 | peak k=1, k6/k1 39%, k3/k1 68%
+ map (2-12) at C idx 0: share of best by delta: naive / knapsack / prior ; nrec kp, prior
+  d=0.25  nv  71 kp  62 pr  86 | gain nv +13.0 kp +11.5 pr +15.9 or +18.4 | nrec kp 1.00 pr 1.88 | worse nv 0.0 kp 0.0
+  d=0.5   nv  68 kp  66 pr  87 | gain nv +24.8 kp +24.2 pr +31.6 or +36.5 | nrec kp 1.00 pr 1.71 | worse nv 0.0 kp 0.0
+  d=1     nv  61 kp  74 pr  87 | gain nv +42.6 kp +51.6 pr +60.5 or +69.9 | nrec kp 1.00 pr 1.49 | worse nv 0.0 kp 0.0
+  d=2     nv  51 kp  88 pr  91 | gain nv +62.3 kp +106.1 pr +110.4 or +121.2 | nrec kp 1.00 pr 1.26 | worse nv 0.0 kp 0.0
+  d=4     nv  45 kp  99 pr  99 | gain nv +67.4 kp +149.8 pr +149.8 or +151.2 | nrec kp 1.00 pr 1.03 | worse nv 0.0 kp 0.0
+  d=50    nv  44 kp 100 pr 100 | gain nv +67.4 kp +152.7 pr +152.7 or +152.7 | nrec kp 1.00 pr 1.00 | worse nv 0.0 kp 0.0
+  cells where knapsack < naive by > 0.5: 3 of 54 [('0.25|1', -1.6), ('0.5|1', -0.6), ('0.5|2', -0.6)]
+  prior >= max(nv,kp) - 0.5 in 54 of 54 ; strictly > in 14 ; min diff -0.19
+ single rec (d=1): by C: effective share swaps; swap up/flat/down %; ignored %, anyway %
+  C=  1 n 118816 | swaps 95% of effective | up 50 flat 2 down 49 | ignored 74% anyway 7% | mean net per effective 0.148 (U 3.614)
+  C=  2 n 118816 | swaps 91% of effective | up 49 flat 2 down 49 | ignored 60% anyway 14% | mean net per effective 0.260 (U 3.596)
+  C=  3 n 118816 | swaps 87% of effective | up 50 flat 2 down 48 | ignored 51% anyway 19% | mean net per effective 0.636 (U 3.649)
+  C=  4 n 118816 | swaps 84% of effective | up 49 flat 2 down 49 | ignored 44% anyway 23% | mean net per effective 0.654 (U 3.642)
+  C=  5 n 118816 | swaps 80% of effective | up 50 flat 2 down 49 | ignored 39% anyway 27% | mean net per effective 0.823 (U 3.624)
+  C=  6 n 118816 | swaps 76% of effective | up 48 flat 1 down 50 | ignored 35% anyway 30% | mean net per effective 0.812 (U 3.581)
+  C=  8 n 118816 | swaps 66% of effective | up 48 flat 1 down 51 | ignored 29% anyway 36% | mean net per effective 1.326 (U 3.537)
+  C= 10 n 118816 | swaps 54% of effective | up 50 flat 2 down 49 | ignored 24% anyway 40% | mean net per effective 1.792 (U 3.528)
+  C= 20 n 118816 | swaps 14% of effective | up 52 flat 1 down 47 | ignored 17% anyway 49% | mean net per effective 3.112 (U 3.537)
+ plan: gain built/menu vs prior/oracle; closes; uses plan; worse
+  C=  1 prior +85.7 menu +84.5 built +83.7 oracle +107.2 | closes -5% | uses plan 70% | worse 0.3%
+  C=  2 prior +75.0 menu +75.1 built +70.6 oracle +93.9 | closes 1% | uses plan 41% | worse 0.3%
+  C=  3 prior +69.8 menu +69.9 built +65.9 oracle +87.6 | closes 1% | uses plan 40% | worse 0.3%
+  C=  4 prior +65.1 menu +65.4 built +62.4 oracle +81.5 | closes 2% | uses plan 48% | worse 0.5%
+  C=  5 prior +59.6 menu +60.3 built +58.0 oracle +75.7 | closes 4% | uses plan 55% | worse 1.0%
+  C=  6 prior +54.7 menu +55.9 built +54.4 oracle +69.7 | closes 8% | uses plan 61% | worse 1.1%
+  C=  8 prior +48.6 menu +50.9 built +50.7 oracle +63.0 | closes 16% | uses plan 82% | worse 2.1%
+  C= 10 prior +45.7 menu +50.4 built +50.4 oracle +60.2 | closes 32% | uses plan 90% | worse 1.8%
+  C= 20 prior +40.9 menu +51.3 built +51.3 oracle +56.7 | closes 66% | uses plan 100% | worse 0.3%
+ tiers at idx 0,2,5: naive/kp/prior/oracle
+  2-5   C=  1 full  45% | nv +27.6 kp +52.9 pr +56.2 or +60.1 | kp-nv +25.4±4.1 pr-kp +3.3±1.1
+  2-5   C=  3 full   3% | nv +59.8 kp +59.8 pr +60.6 or +63.2 | kp-nv +0.0±0.0 pr-kp +0.8±0.4
+  2-5   C=  6 full   0% | nv +66.9 kp +66.9 pr +66.9 or +71.3 | kp-nv +0.0±0.0 pr-kp -0.0±0.0
+  6-12  C=  1 full  96% | nv +57.3 kp +50.4 pr +64.7 or +79.5 | kp-nv -7.0±3.3 pr-kp +14.3±2.7
+  6-12  C=  3 full  68% | nv +51.1 kp +51.1 pr +51.6 or +62.4 | kp-nv +0.0±0.0 pr-kp +0.5±0.3
+  6-12  C=  6 full  11% | nv +47.1 kp +47.1 pr +47.0 or +58.7 | kp-nv +0.0±0.0 pr-kp -0.1±0.1
+  13-60 C=  1 full 100% | nv +119.8 kp +71.3 pr +119.7 or +157.6 | kp-nv -48.5±3.6 pr-kp +48.4±3.5
+  13-60 C=  3 full  99% | nv +84.6 kp +84.6 pr +84.5 or +112.7 | kp-nv +0.0±0.0 pr-kp -0.2±0.3
+  13-60 C=  6 full  89% | nv +55.7 kp +55.7 pr +55.7 or +74.3 | kp-nv +0.0±0.0 pr-kp -0.0±0.1
+ scenarios (All 298 queues) idx 0,2,5
+  independent  C=  1 nv  +75.4 kp  +60.0 pr  +85.7 or +107.2 | share  70/ 56/ 80 | worse nv 0.0 kp 0.0
+  independent  C=  3 nv  +69.6 kp  +69.6 pr  +69.8 or  +87.6 | share  79/ 79/ 80 | worse nv 0.0 kp 0.0
+  independent  C=  6 nv  +54.8 kp  +54.8 pr  +54.7 or  +69.7 | share  79/ 79/ 79 | worse nv 0.0 kp 0.0
+  favor_hubs   C=  1 nv  +30.2 kp  +40.6 pr  +43.5 or  +48.8 | share  62/ 83/ 89 | worse nv 0.0 kp 0.0
+  favor_hubs   C=  3 nv  +36.3 kp  +36.3 pr  +36.2 or  +42.1 | share  86/ 86/ 86 | worse nv 0.0 kp 0.0
+  favor_hubs   C=  6 nv  +23.7 kp  +23.7 pr  +23.9 or  +32.7 | share  72/ 72/ 73 | worse nv 0.0 kp 0.0
+  avoid_hubs   C=  1 nv  +74.4 kp  +53.3 pr  +99.0 or +144.8 | share  51/ 37/ 68 | worse nv 0.0 kp 0.0
+  avoid_hubs   C=  3 nv  +88.2 kp  +88.2 pr  +91.5 or +125.3 | share  70/ 70/ 73 | worse nv 0.0 kp 0.0
+  avoid_hubs   C=  6 nv  +88.7 kp  +88.7 pr  +91.0 or +119.9 | share  74/ 74/ 76 | worse nv 0.0 kp 0.0
+  goal_first   C=  1 nv  +91.2 kp  +64.7 pr +101.2 or +129.9 | share  70/ 50/ 78 | worse nv 0.0 kp 0.0
+  goal_first   C=  3 nv  +66.2 kp  +66.2 pr  +67.5 or  +85.9 | share  77/ 77/ 79 | worse nv 0.0 kp 0.0
+  goal_first   C=  6 nv  +54.2 kp  +54.2 pr  +54.2 or  +68.9 | share  79/ 79/ 79 | worse nv 0.0 kp 0.0
+ example: {'none': 1.97, 'naive': 2.33, 'knapsack': 2.33, 'stackelberg': 2.33}

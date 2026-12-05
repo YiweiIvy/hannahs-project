@@ -25,7 +25,7 @@ SCEN = {"independent": (0.0, 0.0), "favor_hubs": (0.6, 0.0), "avoid_hubs": (-0.6
 KS = [1, 2, 3]
 KMAX = 3
 LMAX = 12                                             # top-k PageRank lists are scored for k = 0..LMAX
-CGRID = [12, 18, 24, 36, 48, 60, 90, 120, 240]
+CGRID = E.CGRID                                       # OR graph: 12 to 240 lines
 GRIDS = {"main": [1.0, 2.0], "map": [0.25, 0.5, 1.0, 2.0, 4.0, 50.0], "one": [1.0]}
 POL = ["none", "naive", "knapsack", "kp_L", "prior", "oracle"]
 MET = ["W", "worse", "better", "promised", "nrec", "credited", "anyway", "new", "new_unrec", "displaced",

@@ -19,8 +19,8 @@
   <p class="deck">Three models of an expert's time, tested on Prove2Me's formalization graph.</p>
   <div class="byline">Shuze Chen and Yiwei Yu · course project, 4 December 2026</div>
   <nav class="toc" aria-label="Contents">
-    <a href="#models">Three models</a><a href="#example">One real queue</a><a href="#naive">Step 1: naive</a><a href="#knapsack">Step 2: knapsack</a>
-    <a href="#stackelberg">Step 3: Stackelberg</a><a href="#effect">Effect on the real graph</a><a href="#implement">Implementation</a><a href="#method">Method</a><a href="#verdict">For Tuesday</a>
+    <a href="#read">How to read it</a><a href="#models">Three models</a><a href="#example">One real queue</a><a href="#naive">Step 1: naive</a><a href="#knapsack">Step 2: knapsack</a>
+    <a href="#stackelberg">Step 3: Stackelberg</a><a href="#effect">Effect on the real graph</a><a href="#sweep">A fast algorithm</a><a href="#implement">Implementation</a><a href="#method">Method</a><a href="#verdict">For Tuesday</a>
   </nav>
 </header>
 
@@ -79,6 +79,18 @@
   <div><span class="chip real">Real graph</span><br>Prove2Me's OR Formalization Drive after the PR #5 cleanup: {{nodes}} nodes, {{edges}} links, PageRank, {{queues_used}} review queues, Lean statement lengths.</div>
   <div><span class="chip sim">Simulated experts</span><br>Expert priorities, the strength of a recommendation and time budgets. No expert behavior has been observed yet. Every percentage below depends on these.</div>
 </div>
+
+<!-- ================================================================== -->
+<section id="read">
+  <div class="step">Before the results</div>
+  <h2>How to read this report</h2>
+  <div class="cols">
+    <div class="card"><h3>What a recommendation does</h3>{{read_model}}</div>
+    <div class="card"><h3>The two extremes, and the middle</h3>{{read_extremes}}</div>
+  </div>
+  <h3>What the numbers mean</h3>
+  {{read_terms}}
+</section>
 
 <!-- ================================================================== -->
 <section id="models">
@@ -148,6 +160,7 @@
     <div id="fig-top1"></div>
     <figcaption>{{q6}} real queues with at least 6 candidates, 16 simulated experts each. Length 0 is no recommendation.</figcaption>
   </figure>
+  <div class="howto"><div class="lab">How to read this</div><p>{{rd_top1}}</p></div>
 
   <figure>
     <div class="fig-title">The stronger the recommendation, the shorter the best list.</div>
@@ -176,6 +189,7 @@
     <div id="fig-cross"></div>
     <figcaption>{{q_small}} real queues with 2 to 12 candidates. The dashed line is a Stackelberg list that knows only the distribution of priorities, the same information the knapsack has. It chooses its length for the nudge it has and stays above both.</figcaption>
   </figure>
+  <div class="howto"><div class="lab">How to read this</div><p>{{rd_cross}}</p></div>
   <p>Our proposal's version of the knapsack tried to handle this with a fixed take-up probability <var>L<sub>i</sub></var> per theorem: maximize Σ<var>L<sub>i</sub>U<sub>i</sub></var> subject to Σ<var>L<sub>i</sub>c<sub>i</sub></var> ≤ <var>C</var>. We gave it the best possible input, take-up rates measured in the simulation itself. It made little difference: {{kpL_sentence}} Take-up is not a property of a theorem. It depends on what else is recommended and on what the expert has to give up.</p>
 
   <h3>Blind spot 2: the calendar is not blank</h3>
@@ -186,6 +200,7 @@
     <div id="fig-promise"></div>
     <figcaption>{{full24_sessions}} full-calendar sessions on {{queues_used}} real queues. Cancelled value is the PageRank of dropped audits, net of any unrecommended audit that filled the gap. Real gain is the change in total audited PageRank.</figcaption>
   </figure>
+  <div class="howto"><div class="lab">How to read this</div><p>{{rd_promise}}</p></div>
 
   <div class="conclusion"><div class="lab">Conclusion <span class="chips"><span class="chip real">Real graph</span><span class="chip sim">Simulated experts</span></span></div>
     <p>The knapsack answers the question "what should fill this expert's time?" The platform cannot fill the expert's time. It can only shift it, and the size of the shift depends on <var>δ</var> and on the plan already in place. A list that is optimal to execute is not optimal to recommend.</p></div>
@@ -202,6 +217,7 @@
     <div id="fig-single"></div>
     <figcaption>{{single_n}} single recommendations per row ({{queues_used}} queues, 16 experts, every theorem). As the budget grows, swaps give way to additions and the naive model's arithmetic becomes correct.</figcaption>
   </figure>
+  <div class="howto"><div class="lab">How to read this</div><p>{{rd_single}}</p></div>
   <p>An unaimed swap is close to a coin flip. The recommended theorem replaces one the expert chose by their own priorities, and in this simulation those are unrelated to PageRank. The platform gains <var>U<sub>b</sub></var> and loses the value of an ordinary planned audit. Inside most Prove2Me queues PageRank is nearly flat, so the two almost cancel. That is why the lists in Step 2 keep so little of what they promise.</p>
   <p>The naive and knapsack lists do not choose which side of the coin they get. The Stackelberg list does, and it shows in how each list spends its recommendations.</p>
   <figure>
@@ -210,6 +226,7 @@
     <div id="fig-recs"></div>
     <figcaption>The Stackelberg row is the shortest list that reaches the optimum. A recommendation on an audit already planned is wasted in the naive and knapsack lists. In the Stackelberg list it is deliberate: it keeps a valuable audit in the plan while another recommendation pushes a less valuable one out.</figcaption>
   </figure>
+  <div class="howto"><div class="lab">How to read this</div><p>{{rd_recs}}</p></div>
 
   <h3>Where each model works</h3>
   <p>Propositions 1 and 2 put the naive model at one edge of the map (abundant time) and the knapsack at another (a recommendation that cannot be refused). The simulation on real queues fills in the interior. Each panel below is one step of the argument: add the budget, add the response, add knowledge of the expert.</p>
@@ -221,6 +238,7 @@
     </div>
     <figcaption>{{q_small}} real queues with 2 to 12 candidates. Left: orange cells are settings where the naive list beats the knapsack. Middle: the same-information list is chosen on 256 simulated experts, so values within half a point of zero are estimation noise. Right: zero in the bottom-left corner, where the knapsack is already optimal (Proposition 2).</figcaption>
   </figure>
+  <div class="howto"><div class="lab">How to read this</div><p>{{rd_maps}}</p></div>
 
   <h3>How much is the model, and how much is information?</h3>
   <p>The Stackelberg optimum uses the expert's priorities, which no platform observes. To separate the model from the information we ran two Stackelberg lists that know less.</p>
@@ -234,6 +252,7 @@
     <div id="fig-ladder"></div>
     <figcaption>{{ladder_caption}}</figcaption>
   </figure>
+  <div class="howto"><div class="lab">How to read this</div><p>{{rd_ladder}}</p></div>
   <p>{{ladder_text}}</p>
 
   <div class="conclusion"><div class="lab">Conclusion <span class="chips"><span class="chip proved">Proved</span><span class="chip real">Real graph</span><span class="chip sim">Simulated experts</span></span></div>
@@ -251,6 +270,7 @@
     <div id="fig-overall"></div>
     <figcaption>{{sessions}} simulated sessions on real queues; every list is scored on the same sessions. Standard errors of the gains, with queues as clusters, are below {{se_max}} percentage points. Differences between lists are paired and tighter: at 24 lines the knapsack is {{d_kp_naive}} points above the naive list and the same-information Stackelberg list {{d_prior_kp}} above the knapsack.</figcaption>
   </figure>
+  <div class="howto"><div class="lab">How to read this</div><p>{{rd_overall}}</p></div>
 
   <div class="tbl-wrap"><table class="tbl" id="tier-table">
     <thead><tr><th rowspan="2">Queue size (queues)</th><th rowspan="2">Budget,<br>lines</th><th rowspan="2">Calendar<br>full</th><th rowspan="2">Naive</th><th rowspan="2">Knapsack</th><th colspan="3" class="grp">Stackelberg</th><th rowspan="2">Sessions made worse, %<br>naive / knapsack / plan</th></tr><tr><th>same information</th><th>sees the plan</th><th>knows priorities</th></tr></thead>
@@ -268,6 +288,24 @@
   <div class="conclusion"><div class="lab">Conclusion <span class="chips"><span class="chip real">Real graph</span><span class="chip sim">Simulated experts</span></span></div>
     <p>{{effect_conclusion}}</p>
     <p>{{effect_caveat}}</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section id="sweep">
+  <div class="step">Computing the list</div>
+  <h2>{{sw_title}}</h2>
+  {{sw_text}}
+  <div class="tbl-wrap" style="margin-bottom:8px"><table class="tbl" id="sweep-table">
+    <thead><tr><th class="l">Run</th><th>Budget</th><th>Calendar<br>full</th><th>Exact</th><th>Sweep</th><th>Sweep,<br>re-simulated</th><th>Gain kept</th><th>Sessions at<br>the optimum</th><th>Lists examined</th></tr></thead>
+    <tbody>
+{{sw_rows}}
+    </tbody>
+    <caption>{{sw_caption}}</caption>
+  </table></div>
+  <div class="howto" style="margin-top:14px"><div class="lab">How to read this</div><p>{{sw_read}}</p></div>
+  {{sw_why}}
+  <div class="conclusion"><div class="lab">Conclusion <span class="chips"><span class="chip real">Real graph</span><span class="chip sim">Simulated experts</span></span></div>
+    <p>{{sw_conclusion}}</p></div>
 </section>
 
 <!-- ================================================================== -->

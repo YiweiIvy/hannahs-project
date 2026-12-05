@@ -20,6 +20,22 @@ that cannot be refused).
 
 Open `report/index.html` in a browser. It is one self-contained page with the findings, figures, method and setup.
 
+## Companion study: the same study on a second graph
+
+`rh/` repeats every run of this study with the OR graph replaced by the dependency network of the
+[Riemann Hypothesis Atlas](https://yiweiivy.github.io/riemann-hypothesis-atlas/), 639 declarations of one proposed
+Lean proof. Its report, `rh/report/index.html`, says which findings the second graph confirms and which it changes;
+`rh/README.md` explains the folder. It uses only the network, says nothing about whether that proof is correct, and
+its expert behavior is simulated like everything here. The scripts in this folder run on either graph:
+`P2M_GRAPH=rh ./run_everything.sh` selects the atlas, and without the variable they run on the OR graph.
+
+## A fast algorithm, checked against the exact answer
+
+`sweep/` implements the threshold sweep, a fast way to compute the Stackelberg list (at most 2n + 1 knapsacks instead
+of every list), and scores it against the exact optimum on the same queues and simulated experts. With equal audit
+times it is exact; with line counts it gives up part of the gain, most when time is tight. Both reports have a
+section on it, and `sweep/README.md` explains the folder.
+
 ## What is real and what is simulated
 
 - **Real:** the dependency graph of the OR Formalization Drive after the PR #5 cleanup (56,618 nodes, 110,372 links),

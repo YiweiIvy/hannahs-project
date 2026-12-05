@@ -1,0 +1,460 @@
+done independent/main: 116 queues, 123s
+d=1 C=  1 all  ( 100%) none 3.607 | naive +119.8% (0.0%) | knapsack +71.3% (0.0%) | kp_L +111.6% (0.7%) | prior +119.7% (0.1%) | oracle +157.6% (0.0%)
+d=1 C=  1 full ( 100%) none 3.608 | naive +119.8% (0.0%) | knapsack +71.3% (0.0%) | kp_L +111.6% (0.7%) | prior +119.7% (0.1%) | oracle +157.6% (0.0%)
+d=1 C=  2 all  ( 100%) none 7.360 | naive +96.9% (0.0%) | knapsack +81.3% (0.0%) | kp_L +92.0% (0.8%) | prior +96.3% (0.1%) | oracle +128.1% (0.0%)
+d=1 C=  2 full ( 100%) none 7.358 | naive +97.0% (0.0%) | knapsack +81.4% (0.0%) | kp_L +92.1% (0.8%) | prior +96.4% (0.1%) | oracle +128.2% (0.0%)
+d=1 C=  3 all  ( 100%) none 10.888 | naive +84.6% (0.0%) | knapsack +84.6% (0.0%) | kp_L +82.3% (0.5%) | prior +84.5% (0.0%) | oracle +112.7% (0.0%)
+d=1 C=  3 full (  99%) none 10.905 | naive +84.6% (0.0%) | knapsack +84.6% (0.0%) | kp_L +82.2% (0.5%) | prior +84.4% (0.0%) | oracle +112.6% (0.0%)
+d=1 C=  4 all  ( 100%) none 14.477 | naive +73.4% (0.0%) | knapsack +73.4% (0.0%) | kp_L +71.8% (0.5%) | prior +73.3% (0.2%) | oracle +97.4% (0.0%)
+d=1 C=  4 full (  97%) none 14.483 | naive +73.3% (0.0%) | knapsack +73.3% (0.0%) | kp_L +71.7% (0.5%) | prior +73.2% (0.2%) | oracle +97.7% (0.0%)
+d=1 C=  5 all  ( 100%) none 17.979 | naive +63.8% (0.0%) | knapsack +63.8% (0.0%) | kp_L +63.2% (0.2%) | prior +63.9% (0.0%) | oracle +85.8% (0.0%)
+d=1 C=  5 full (  95%) none 17.904 | naive +63.9% (0.0%) | knapsack +63.9% (0.0%) | kp_L +63.2% (0.3%) | prior +63.8% (0.0%) | oracle +86.4% (0.0%)
+d=1 C=  6 all  ( 100%) none 21.606 | naive +55.7% (0.0%) | knapsack +55.7% (0.0%) | kp_L +55.3% (0.3%) | prior +55.7% (0.2%) | oracle +74.3% (0.0%)
+d=1 C=  6 full (  89%) none 21.396 | naive +55.8% (0.0%) | knapsack +55.8% (0.0%) | kp_L +55.3% (0.3%) | prior +55.8% (0.2%) | oracle +75.1% (0.0%)
+d=1 C=  8 all  ( 100%) none 27.934 | naive +45.5% (0.0%) | knapsack +45.5% (0.0%) | kp_L +45.2% (0.2%) | prior +45.5% (0.0%) | oracle +61.6% (0.0%)
+d=1 C=  8 full (  73%) none 27.622 | naive +44.6% (0.0%) | knapsack +44.6% (0.0%) | kp_L +44.3% (0.2%) | prior +44.5% (0.0%) | oracle +61.6% (0.0%)
+d=1 C= 10 all  ( 100%) none 32.488 | naive +41.7% (0.0%) | knapsack +41.7% (0.0%) | kp_L +41.6% (0.0%) | prior +41.6% (0.1%) | oracle +57.3% (0.0%)
+d=1 C= 10 full (  53%) none 31.851 | naive +40.6% (0.0%) | knapsack +40.6% (0.0%) | kp_L +40.4% (0.0%) | prior +40.4% (0.2%) | oracle +56.9% (0.0%)
+d=1 C= 20 all  ( 100%) none 40.687 | naive +35.9% (0.0%) | knapsack +35.9% (0.0%) | kp_L +35.7% (0.0%) | prior +35.9% (0.0%) | oracle +53.2% (0.0%)
+d=1 C= 20 full (   8%) none 59.429 | naive +25.5% (0.0%) | knapsack +25.5% (0.0%) | kp_L +24.7% (0.0%) | prior +25.4% (0.0%) | oracle +41.7% (0.0%)
+d=2 C=  1 all  ( 100%) none 3.607 | naive +248.9% (0.0%) | knapsack +215.0% (0.0%) | kp_L +217.8% (4.3%) | prior +263.5% (0.1%) | oracle +318.5% (0.0%)
+d=2 C=  1 full ( 100%) none 3.608 | naive +248.9% (0.0%) | knapsack +214.9% (0.0%) | kp_L +217.7% (4.3%) | prior +263.5% (0.1%) | oracle +318.5% (0.0%)
+d=2 C=  2 all  ( 100%) none 7.360 | naive +211.3% (0.0%) | knapsack +191.4% (0.0%) | kp_L +193.7% (1.2%) | prior +214.0% (0.0%) | oracle +250.7% (0.0%)
+d=2 C=  2 full ( 100%) none 7.358 | naive +211.5% (0.0%) | knapsack +191.5% (0.0%) | kp_L +193.8% (1.1%) | prior +214.2% (0.0%) | oracle +250.9% (0.0%)
+d=2 C=  3 all  ( 100%) none 10.888 | naive +180.5% (0.0%) | knapsack +180.5% (0.0%) | kp_L +179.1% (0.2%) | prior +180.8% (0.0%) | oracle +215.2% (0.0%)
+d=2 C=  3 full (  99%) none 10.905 | naive +180.3% (0.0%) | knapsack +180.3% (0.0%) | kp_L +179.0% (0.2%) | prior +180.6% (0.0%) | oracle +215.2% (0.0%)
+d=2 C=  4 all  ( 100%) none 14.477 | naive +148.1% (0.0%) | knapsack +148.1% (0.0%) | kp_L +146.9% (0.0%) | prior +148.3% (0.0%) | oracle +174.8% (0.0%)
+d=2 C=  4 full (  97%) none 14.483 | naive +148.8% (0.0%) | knapsack +148.8% (0.0%) | kp_L +147.5% (0.0%) | prior +149.0% (0.0%) | oracle +175.8% (0.0%)
+d=2 C=  5 all  ( 100%) none 17.979 | naive +123.3% (0.0%) | knapsack +123.3% (0.0%) | kp_L +122.5% (0.1%) | prior +123.3% (0.0%) | oracle +145.2% (0.0%)
+d=2 C=  5 full (  95%) none 17.904 | naive +124.8% (0.0%) | knapsack +124.8% (0.0%) | kp_L +123.9% (0.1%) | prior +124.8% (0.0%) | oracle +147.2% (0.0%)
+d=2 C=  6 all  ( 100%) none 21.606 | naive +102.4% (0.0%) | knapsack +102.4% (0.0%) | kp_L +101.9% (0.1%) | prior +102.4% (0.0%) | oracle +120.7% (0.0%)
+d=2 C=  6 full (  89%) none 21.396 | naive +104.6% (0.0%) | knapsack +104.6% (0.0%) | kp_L +104.0% (0.1%) | prior +104.6% (0.0%) | oracle +123.5% (0.0%)
+d=2 C=  8 all  ( 100%) none 27.934 | naive +77.4% (0.0%) | knapsack +77.4% (0.0%) | kp_L +77.2% (0.0%) | prior +77.4% (0.0%) | oracle +92.9% (0.0%)
+d=2 C=  8 full (  73%) none 27.622 | naive +79.5% (0.0%) | knapsack +79.5% (0.0%) | kp_L +79.2% (0.0%) | prior +79.5% (0.0%) | oracle +95.8% (0.0%)
+d=2 C= 10 all  ( 100%) none 32.488 | naive +66.0% (0.0%) | knapsack +66.0% (0.0%) | kp_L +65.8% (0.0%) | prior +66.0% (0.0%) | oracle +81.6% (0.0%)
+d=2 C= 10 full (  53%) none 31.851 | naive +69.4% (0.0%) | knapsack +69.4% (0.0%) | kp_L +69.1% (0.0%) | prior +69.4% (0.0%) | oracle +85.5% (0.0%)
+d=2 C= 20 all  ( 100%) none 40.687 | naive +51.2% (0.0%) | knapsack +51.2% (0.0%) | kp_L +51.2% (0.0%) | prior +51.1% (0.0%) | oracle +69.0% (0.0%)
+d=2 C= 20 full (   8%) none 59.429 | naive +38.3% (0.0%) | knapsack +38.3% (0.0%) | kp_L +38.4% (0.0%) | prior +38.4% (0.0%) | oracle +53.8% (0.0%)
+done independent/map: 182 queues, 78s
+d=0.25 C=  1 all  ( 100%) none 3.106 | naive +13.0% (0.0%) | knapsack +11.5% (0.0%) | kp_L +13.1% (0.2%) | prior +15.9% (0.0%) | oracle +18.4% (0.0%)
+d=0.25 C=  1 full (  63%) none 3.845 | naive +11.5% (0.0%) | knapsack  +9.7% (0.0%) | kp_L +11.6% (0.2%) | prior +14.7% (0.1%) | oracle +17.3% (0.0%)
+d=0.25 C=  2 all  ( 100%) none 5.418 | naive +13.9% (0.0%) | knapsack +13.4% (0.0%) | kp_L +13.8% (0.0%) | prior +14.5% (0.1%) | oracle +17.0% (0.0%)
+d=0.25 C=  2 full (  40%) none 8.104 | naive  +9.7% (0.0%) | knapsack  +9.9% (0.0%) | kp_L  +9.7% (0.0%) | prior +11.0% (0.3%) | oracle +14.0% (0.0%)
+d=0.25 C=  3 all  ( 100%) none 6.981 | naive +15.9% (0.0%) | knapsack +15.9% (0.0%) | kp_L +15.8% (0.1%) | prior +15.8% (0.2%) | oracle +18.6% (0.0%)
+d=0.25 C=  3 full (  27%) none 12.368 | naive +12.1% (0.0%) | knapsack +12.1% (0.0%) | kp_L +12.1% (0.3%) | prior +12.2% (0.8%) | oracle +15.4% (0.0%)
+d=0.25 C=  4 all  ( 100%) none 8.003 | naive +16.0% (0.0%) | knapsack +16.0% (0.0%) | kp_L +16.0% (0.0%) | prior +16.1% (0.0%) | oracle +19.1% (0.0%)
+d=0.25 C=  4 full (  17%) none 16.555 | naive +11.9% (0.0%) | knapsack +11.9% (0.0%) | kp_L +11.8% (0.0%) | prior +11.9% (0.1%) | oracle +15.2% (0.0%)
+d=0.25 C=  5 all  ( 100%) none 8.750 | naive +15.5% (0.0%) | knapsack +15.5% (0.0%) | kp_L +15.5% (0.0%) | prior +15.5% (0.0%) | oracle +18.7% (0.0%)
+d=0.25 C=  5 full (   9%) none 21.021 | naive  +9.4% (0.0%) | knapsack  +9.4% (0.0%) | kp_L  +9.3% (0.0%) | prior  +9.2% (0.2%) | oracle +12.3% (0.0%)
+d=0.25 C=  6 all  ( 100%) none 9.152 | naive +15.7% (0.0%) | knapsack +15.7% (0.0%) | kp_L +15.6% (0.0%) | prior +15.6% (0.0%) | oracle +19.1% (0.0%)
+d=0.25 C=  6 full (   4%) none 26.530 | naive  +9.4% (0.0%) | knapsack  +9.4% (0.0%) | kp_L  +9.2% (0.0%) | prior  +9.4% (0.0%) | oracle +12.0% (0.0%)
+d=0.25 C=  8 all  ( 100%) none 9.412 | naive +15.9% (0.0%) | knapsack +15.9% (0.0%) | kp_L +15.9% (0.0%) | prior +15.8% (0.0%) | oracle +19.9% (0.0%)
+d=0.25 C=  8 full (   1%) none 43.140 | naive  +8.5% (0.0%) | knapsack  +8.5% (0.0%) | kp_L  +8.5% (0.0%) | prior  +6.9% (0.0%) | oracle  +9.6% (0.0%)
+d=0.25 C= 10 all  ( 100%) none 9.451 | naive +15.8% (0.0%) | knapsack +15.8% (0.0%) | kp_L +15.8% (0.0%) | prior +15.7% (0.0%) | oracle +19.8% (0.0%)
+d=0.25 C= 10 full (   0%) none nan | naive  +nan% (nan%) | knapsack  +nan% (nan%) | kp_L  +nan% (nan%) | prior  +nan% (nan%) | oracle  +nan% (nan%)
+d=0.25 C= 20 all  ( 100%) none 9.451 | naive +15.8% (0.0%) | knapsack +15.8% (0.0%) | kp_L +15.8% (0.0%) | prior +15.7% (0.0%) | oracle +19.8% (0.0%)
+d=0.25 C= 20 full (   0%) none nan | naive  +nan% (nan%) | knapsack  +nan% (nan%) | kp_L  +nan% (nan%) | prior  +nan% (nan%) | oracle  +nan% (nan%)
+d=0.5 C=  1 all  ( 100%) none 3.106 | naive +24.8% (0.0%) | knapsack +24.2% (0.0%) | kp_L +28.2% (0.4%) | prior +31.6% (0.0%) | oracle +36.5% (0.0%)
+d=0.5 C=  1 full (  63%) none 3.845 | naive +22.3% (0.0%) | knapsack +21.0% (0.0%) | kp_L +25.5% (0.7%) | prior +29.2% (0.0%) | oracle +34.2% (0.0%)
+d=0.5 C=  2 all  ( 100%) none 5.418 | naive +27.9% (0.0%) | knapsack +27.3% (0.0%) | kp_L +28.1% (0.1%) | prior +29.6% (0.1%) | oracle +34.8% (0.0%)
+d=0.5 C=  2 full (  40%) none 8.104 | naive +22.1% (0.0%) | knapsack +21.7% (0.0%) | kp_L +22.4% (0.2%) | prior +24.6% (0.2%) | oracle +31.2% (0.0%)
+d=0.5 C=  3 all  ( 100%) none 6.981 | naive +30.5% (0.0%) | knapsack +30.5% (0.0%) | kp_L +30.5% (0.1%) | prior +30.5% (0.1%) | oracle +35.2% (0.0%)
+d=0.5 C=  3 full (  27%) none 12.368 | naive +24.3% (0.0%) | knapsack +24.3% (0.0%) | kp_L +24.3% (0.2%) | prior +24.3% (0.4%) | oracle +30.3% (0.0%)
+d=0.5 C=  4 all  ( 100%) none 8.003 | naive +30.8% (0.0%) | knapsack +30.8% (0.0%) | kp_L +30.8% (0.1%) | prior +30.8% (0.0%) | oracle +36.0% (0.0%)
+d=0.5 C=  4 full (  17%) none 16.555 | naive +22.1% (0.0%) | knapsack +22.1% (0.0%) | kp_L +22.2% (0.2%) | prior +22.1% (0.2%) | oracle +28.2% (0.0%)
+d=0.5 C=  5 all  ( 100%) none 8.750 | naive +29.6% (0.0%) | knapsack +29.6% (0.0%) | kp_L +29.6% (0.0%) | prior +29.5% (0.0%) | oracle +35.5% (0.0%)
+d=0.5 C=  5 full (   9%) none 21.021 | naive +17.0% (0.0%) | knapsack +17.0% (0.0%) | kp_L +17.0% (0.0%) | prior +17.0% (0.0%) | oracle +23.1% (0.0%)
+d=0.5 C=  6 all  ( 100%) none 9.152 | naive +29.7% (0.0%) | knapsack +29.7% (0.0%) | kp_L +29.7% (0.0%) | prior +29.5% (0.1%) | oracle +35.9% (0.0%)
+d=0.5 C=  6 full (   4%) none 26.530 | naive +14.3% (0.0%) | knapsack +14.3% (0.0%) | kp_L +14.3% (0.4%) | prior +13.7% (0.4%) | oracle +18.7% (0.0%)
+d=0.5 C=  8 all  ( 100%) none 9.412 | naive +30.2% (0.0%) | knapsack +30.2% (0.0%) | kp_L +30.2% (0.0%) | prior +30.2% (0.0%) | oracle +37.7% (0.0%)
+d=0.5 C=  8 full (   1%) none 43.140 | naive +10.1% (0.0%) | knapsack +10.1% (0.0%) | kp_L +10.0% (2.9%) | prior +10.0% (2.9%) | oracle +11.9% (0.0%)
+d=0.5 C= 10 all  ( 100%) none 9.451 | naive +30.3% (0.0%) | knapsack +30.3% (0.0%) | kp_L +30.3% (0.0%) | prior +30.3% (0.0%) | oracle +38.1% (0.0%)
+d=0.5 C= 10 full (   0%) none nan | naive  +nan% (nan%) | knapsack  +nan% (nan%) | kp_L  +nan% (nan%) | prior  +nan% (nan%) | oracle  +nan% (nan%)
+d=0.5 C= 20 all  ( 100%) none 9.451 | naive +30.3% (0.0%) | knapsack +30.3% (0.0%) | kp_L +30.3% (0.0%) | prior +30.3% (0.0%) | oracle +38.1% (0.0%)
+d=0.5 C= 20 full (   0%) none nan | naive  +nan% (nan%) | knapsack  +nan% (nan%) | kp_L  +nan% (nan%) | prior  +nan% (nan%) | oracle  +nan% (nan%)
+d=1 C=  1 all  ( 100%) none 3.106 | naive +42.6% (0.0%) | knapsack +51.6% (0.0%) | kp_L +55.9% (0.6%) | prior +60.5% (0.0%) | oracle +69.9% (0.0%)
+d=1 C=  1 full (  63%) none 3.845 | naive +41.3% (0.0%) | knapsack +45.9% (0.0%) | kp_L +51.5% (0.9%) | prior +56.5% (0.1%) | oracle +67.0% (0.0%)
+d=1 C=  2 all  ( 100%) none 5.418 | naive +51.5% (0.0%) | knapsack +53.1% (0.0%) | kp_L +54.1% (0.1%) | prior +56.5% (0.1%) | oracle +64.3% (0.0%)
+d=1 C=  2 full (  40%) none 8.104 | naive +45.7% (0.0%) | knapsack +45.6% (0.0%) | kp_L +47.8% (0.3%) | prior +50.0% (0.1%) | oracle +60.0% (0.0%)
+d=1 C=  3 all  ( 100%) none 6.981 | naive +54.6% (0.0%) | knapsack +54.6% (0.0%) | kp_L +54.6% (0.0%) | prior +55.2% (0.1%) | oracle +62.7% (0.0%)
+d=1 C=  3 full (  27%) none 12.368 | naive +44.4% (0.0%) | knapsack +44.4% (0.0%) | kp_L +44.3% (0.1%) | prior +44.8% (0.3%) | oracle +54.5% (0.0%)
+d=1 C=  4 all  ( 100%) none 8.003 | naive +55.7% (0.0%) | knapsack +55.7% (0.0%) | kp_L +55.7% (0.0%) | prior +55.7% (0.1%) | oracle +63.2% (0.0%)
+d=1 C=  4 full (  17%) none 16.555 | naive +41.1% (0.0%) | knapsack +41.1% (0.0%) | kp_L +41.1% (0.0%) | prior +41.1% (0.2%) | oracle +50.7% (0.0%)
+d=1 C=  5 all  ( 100%) none 8.750 | naive +54.1% (0.0%) | knapsack +54.1% (0.0%) | kp_L +54.1% (0.0%) | prior +54.1% (0.0%) | oracle +62.5% (0.0%)
+d=1 C=  5 full (   9%) none 21.021 | naive +34.0% (0.0%) | knapsack +34.0% (0.0%) | kp_L +34.0% (0.0%) | prior +34.0% (0.2%) | oracle +42.0% (0.0%)
+d=1 C=  6 all  ( 100%) none 9.152 | naive +53.4% (0.0%) | knapsack +53.4% (0.0%) | kp_L +53.4% (0.0%) | prior +53.3% (0.0%) | oracle +62.7% (0.0%)
+d=1 C=  6 full (   4%) none 26.530 | naive +28.6% (0.0%) | knapsack +28.6% (0.0%) | kp_L +28.6% (0.0%) | prior +28.1% (0.0%) | oracle +35.2% (0.0%)
+d=1 C=  8 all  ( 100%) none 9.412 | naive +54.5% (0.0%) | knapsack +54.5% (0.0%) | kp_L +54.5% (0.0%) | prior +54.5% (0.0%) | oracle +65.6% (0.0%)
+d=1 C=  8 full (   1%) none 43.140 | naive +11.2% (0.0%) | knapsack +11.2% (0.0%) | kp_L +11.2% (2.9%) | prior +11.4% (0.0%) | oracle +14.3% (0.0%)
+d=1 C= 10 all  ( 100%) none 9.451 | naive +54.6% (0.0%) | knapsack +54.6% (0.0%) | kp_L +54.5% (0.0%) | prior +54.5% (0.0%) | oracle +66.5% (0.0%)
+d=1 C= 10 full (   0%) none nan | naive  +nan% (nan%) | knapsack  +nan% (nan%) | kp_L  +nan% (nan%) | prior  +nan% (nan%) | oracle  +nan% (nan%)
+d=1 C= 20 all  ( 100%) none 9.451 | naive +54.6% (0.0%) | knapsack +54.6% (0.0%) | kp_L +54.5% (0.0%) | prior +54.5% (0.0%) | oracle +66.6% (0.0%)
+d=1 C= 20 full (   0%) none nan | naive  +nan% (nan%) | knapsack  +nan% (nan%) | kp_L  +nan% (nan%) | prior  +nan% (nan%) | oracle  +nan% (nan%)
+d=2 C=  1 all  ( 100%) none 3.106 | naive +62.3% (0.0%) | knapsack +106.1% (0.0%) | kp_L +104.3% (0.5%) | prior +110.4% (0.0%) | oracle +121.2% (0.0%)
+d=2 C=  1 full (  63%) none 3.845 | naive +64.4% (0.0%) | knapsack +99.6% (0.0%) | kp_L +97.4% (0.7%) | prior +104.7% (0.0%) | oracle +117.5% (0.0%)
+d=2 C=  2 all  ( 100%) none 5.418 | naive +81.5% (0.0%) | knapsack +94.8% (0.0%) | kp_L +94.8% (0.0%) | prior +97.2% (0.1%) | oracle +104.8% (0.0%)
+d=2 C=  2 full (  40%) none 8.104 | naive +80.0% (0.0%) | knapsack +91.6% (0.0%) | kp_L +91.6% (0.0%) | prior +95.1% (0.1%) | oracle +105.2% (0.0%)
+d=2 C=  3 all  ( 100%) none 6.981 | naive +89.2% (0.0%) | knapsack +89.2% (0.0%) | kp_L +89.2% (0.0%) | prior +90.0% (0.1%) | oracle +98.1% (0.0%)
+d=2 C=  3 full (  27%) none 12.368 | naive +80.7% (0.0%) | knapsack +80.7% (0.0%) | kp_L +80.7% (0.0%) | prior +81.0% (0.2%) | oracle +92.9% (0.0%)
+d=2 C=  4 all  ( 100%) none 8.003 | naive +85.9% (0.0%) | knapsack +85.9% (0.0%) | kp_L +85.9% (0.0%) | prior +86.0% (0.0%) | oracle +93.7% (0.0%)
+d=2 C=  4 full (  17%) none 16.555 | naive +71.2% (0.0%) | knapsack +71.2% (0.0%) | kp_L +71.2% (0.0%) | prior +71.1% (0.0%) | oracle +81.5% (0.0%)
+d=2 C=  5 all  ( 100%) none 8.750 | naive +80.7% (0.0%) | knapsack +80.7% (0.0%) | kp_L +80.7% (0.0%) | prior +80.7% (0.0%) | oracle +89.3% (0.0%)
+d=2 C=  5 full (   9%) none 21.021 | naive +56.9% (0.0%) | knapsack +56.9% (0.0%) | kp_L +56.9% (0.4%) | prior +56.8% (0.0%) | oracle +65.8% (0.0%)
+d=2 C=  6 all  ( 100%) none 9.152 | naive +78.0% (0.0%) | knapsack +78.0% (0.0%) | kp_L +78.0% (0.0%) | prior +78.0% (0.0%) | oracle +88.0% (0.0%)
+d=2 C=  6 full (   4%) none 26.530 | naive +44.9% (0.0%) | knapsack +44.9% (0.0%) | kp_L +44.9% (0.0%) | prior +44.9% (0.0%) | oracle +52.5% (0.0%)
+d=2 C=  8 all  ( 100%) none 9.412 | naive +77.3% (0.0%) | knapsack +77.3% (0.0%) | kp_L +77.3% (0.0%) | prior +77.3% (0.0%) | oracle +89.6% (0.0%)
+d=2 C=  8 full (   1%) none 43.140 | naive +19.7% (0.0%) | knapsack +19.7% (0.0%) | kp_L +19.7% (2.9%) | prior +19.7% (0.0%) | oracle +22.7% (0.0%)
+d=2 C= 10 all  ( 100%) none 9.451 | naive +77.4% (0.0%) | knapsack +77.4% (0.0%) | kp_L +77.4% (0.0%) | prior +77.4% (0.0%) | oracle +90.7% (0.0%)
+d=2 C= 10 full (   0%) none nan | naive  +nan% (nan%) | knapsack  +nan% (nan%) | kp_L  +nan% (nan%) | prior  +nan% (nan%) | oracle  +nan% (nan%)
+d=2 C= 20 all  ( 100%) none 9.451 | naive +77.4% (0.0%) | knapsack +77.4% (0.0%) | kp_L +77.4% (0.0%) | prior +77.4% (0.0%) | oracle +90.9% (0.0%)
+d=2 C= 20 full (   0%) none nan | naive  +nan% (nan%) | knapsack  +nan% (nan%) | kp_L  +nan% (nan%) | prior  +nan% (nan%) | oracle  +nan% (nan%)
+d=4 C=  1 all  ( 100%) none 3.106 | naive +67.4% (0.0%) | knapsack +149.8% (0.0%) | kp_L +149.8% (0.0%) | prior +149.8% (0.0%) | oracle +151.2% (0.0%)
+d=4 C=  1 full (  63%) none 3.845 | naive +70.2% (0.0%) | knapsack +147.5% (0.0%) | kp_L +147.5% (0.0%) | prior +147.4% (0.0%) | oracle +149.1% (0.0%)
+d=4 C=  2 all  ( 100%) none 5.418 | naive +92.9% (0.0%) | knapsack +124.8% (0.0%) | kp_L +124.8% (0.0%) | prior +124.8% (0.0%) | oracle +125.8% (0.0%)
+d=4 C=  2 full (  40%) none 8.104 | naive +94.7% (0.0%) | knapsack +130.2% (0.0%) | kp_L +130.2% (0.0%) | prior +130.2% (0.0%) | oracle +131.7% (0.0%)
+d=4 C=  3 all  ( 100%) none 6.981 | naive +113.6% (0.0%) | knapsack +113.6% (0.0%) | kp_L +113.6% (0.0%) | prior +113.6% (0.0%) | oracle +114.5% (0.0%)
+d=4 C=  3 full (  27%) none 12.368 | naive +113.6% (0.0%) | knapsack +113.6% (0.0%) | kp_L +113.6% (0.0%) | prior +113.6% (0.0%) | oracle +115.1% (0.0%)
+d=4 C=  4 all  ( 100%) none 8.003 | naive +97.4% (0.0%) | knapsack +97.4% (0.0%) | kp_L +97.4% (0.0%) | prior +97.4% (0.0%) | oracle +103.0% (0.0%)
+d=4 C=  4 full (  17%) none 16.555 | naive +89.1% (0.0%) | knapsack +89.1% (0.0%) | kp_L +89.1% (0.0%) | prior +89.1% (0.0%) | oracle +95.1% (0.0%)
+d=4 C=  5 all  ( 100%) none 8.750 | naive +87.1% (0.0%) | knapsack +87.1% (0.0%) | kp_L +87.1% (0.0%) | prior +87.1% (0.0%) | oracle +95.2% (0.0%)
+d=4 C=  5 full (   9%) none 21.021 | naive +66.5% (0.0%) | knapsack +66.5% (0.0%) | kp_L +66.5% (0.0%) | prior +66.5% (0.0%) | oracle +73.6% (0.0%)
+d=4 C=  6 all  ( 100%) none 9.152 | naive +82.8% (0.0%) | knapsack +82.8% (0.0%) | kp_L +82.8% (0.0%) | prior +82.8% (0.0%) | oracle +92.6% (0.0%)
+d=4 C=  6 full (   4%) none 26.530 | naive +51.0% (0.0%) | knapsack +51.0% (0.0%) | kp_L +51.0% (0.0%) | prior +51.0% (0.0%) | oracle +57.4% (0.0%)
+d=4 C=  8 all  ( 100%) none 9.412 | naive +81.2% (0.0%) | knapsack +81.2% (0.0%) | kp_L +81.2% (0.0%) | prior +81.2% (0.0%) | oracle +93.6% (0.0%)
+d=4 C=  8 full (   1%) none 43.140 | naive +20.6% (0.0%) | knapsack +20.6% (0.0%) | kp_L +20.6% (0.0%) | prior +20.6% (0.0%) | oracle +23.9% (0.0%)
+d=4 C= 10 all  ( 100%) none 9.451 | naive +81.1% (0.0%) | knapsack +81.1% (0.0%) | kp_L +81.1% (0.0%) | prior +81.0% (0.0%) | oracle +94.6% (0.0%)
+d=4 C= 10 full (   0%) none nan | naive  +nan% (nan%) | knapsack  +nan% (nan%) | kp_L  +nan% (nan%) | prior  +nan% (nan%) | oracle  +nan% (nan%)
+d=4 C= 20 all  ( 100%) none 9.451 | naive +81.1% (0.0%) | knapsack +81.1% (0.0%) | kp_L +81.1% (0.0%) | prior +81.0% (0.0%) | oracle +94.7% (0.0%)
+d=4 C= 20 full (   0%) none nan | naive  +nan% (nan%) | knapsack  +nan% (nan%) | kp_L  +nan% (nan%) | prior  +nan% (nan%) | oracle  +nan% (nan%)
+d=50 C=  1 all  ( 100%) none 3.106 | naive +67.4% (0.0%) | knapsack +152.7% (0.0%) | kp_L +152.7% (0.0%) | prior +152.7% (0.0%) | oracle +152.7% (0.0%)
+d=50 C=  1 full (  63%) none 3.845 | naive +70.3% (0.0%) | knapsack +150.9% (0.0%) | kp_L +150.9% (0.0%) | prior +150.9% (0.0%) | oracle +150.9% (0.0%)
+d=50 C=  2 all  ( 100%) none 5.418 | naive +93.0% (0.0%) | knapsack +126.8% (0.0%) | kp_L +126.8% (0.0%) | prior +126.8% (0.0%) | oracle +126.8% (0.0%)
+d=50 C=  2 full (  40%) none 8.104 | naive +94.9% (0.0%) | knapsack +133.2% (0.0%) | kp_L +133.2% (0.0%) | prior +133.2% (0.0%) | oracle +133.2% (0.0%)
+d=50 C=  3 all  ( 100%) none 6.981 | naive +115.1% (0.0%) | knapsack +115.1% (0.0%) | kp_L +115.1% (0.0%) | prior +115.1% (0.0%) | oracle +115.1% (0.0%)
+d=50 C=  3 full (  27%) none 12.368 | naive +116.1% (0.0%) | knapsack +116.1% (0.0%) | kp_L +116.1% (0.0%) | prior +116.1% (0.0%) | oracle +116.1% (0.0%)
+d=50 C=  4 all  ( 100%) none 8.003 | naive +97.7% (0.0%) | knapsack +97.7% (0.0%) | kp_L +97.7% (0.0%) | prior +97.6% (0.0%) | oracle +103.1% (0.0%)
+d=50 C=  4 full (  17%) none 16.555 | naive +89.5% (0.0%) | knapsack +89.5% (0.0%) | kp_L +89.5% (0.0%) | prior +89.5% (0.0%) | oracle +95.4% (0.0%)
+d=50 C=  5 all  ( 100%) none 8.750 | naive +87.2% (0.0%) | knapsack +87.2% (0.0%) | kp_L +87.2% (0.0%) | prior +87.2% (0.0%) | oracle +95.2% (0.0%)
+d=50 C=  5 full (   9%) none 21.021 | naive +66.8% (0.0%) | knapsack +66.8% (0.0%) | kp_L +66.8% (0.0%) | prior +66.8% (0.0%) | oracle +73.8% (0.0%)
+d=50 C=  6 all  ( 100%) none 9.152 | naive +82.9% (0.0%) | knapsack +82.9% (0.0%) | kp_L +82.9% (0.0%) | prior +82.8% (0.0%) | oracle +92.6% (0.0%)
+d=50 C=  6 full (   4%) none 26.530 | naive +51.2% (0.0%) | knapsack +51.2% (0.0%) | kp_L +51.2% (0.0%) | prior +51.3% (0.0%) | oracle +57.6% (0.0%)
+d=50 C=  8 all  ( 100%) none 9.412 | naive +81.2% (0.0%) | knapsack +81.2% (0.0%) | kp_L +81.2% (0.0%) | prior +81.2% (0.0%) | oracle +93.6% (0.0%)
+d=50 C=  8 full (   1%) none 43.140 | naive +21.6% (0.0%) | knapsack +21.6% (0.0%) | kp_L +21.6% (0.0%) | prior +21.6% (0.0%) | oracle +24.8% (0.0%)
+d=50 C= 10 all  ( 100%) none 9.451 | naive +81.1% (0.0%) | knapsack +81.1% (0.0%) | kp_L +81.1% (0.0%) | prior +81.1% (0.0%) | oracle +94.6% (0.0%)
+d=50 C= 10 full (   0%) none nan | naive  +nan% (nan%) | knapsack  +nan% (nan%) | kp_L  +nan% (nan%) | prior  +nan% (nan%) | oracle  +nan% (nan%)
+d=50 C= 20 all  ( 100%) none 9.451 | naive +81.1% (0.0%) | knapsack +81.1% (0.0%) | kp_L +81.1% (0.0%) | prior +81.1% (0.0%) | oracle +94.8% (0.0%)
+d=50 C= 20 full (   0%) none nan | naive  +nan% (nan%) | knapsack  +nan% (nan%) | kp_L  +nan% (nan%) | prior  +nan% (nan%) | oracle  +nan% (nan%)
+done favor_hubs/main: 182 queues, 26s
+d=1 C=  1 all  ( 100%) none 5.249 | naive +16.3% (0.0%) | knapsack +32.8% (0.0%) | kp_L +28.4% (2.6%) | prior +33.4% (0.0%) | oracle +35.9% (0.0%)
+d=1 C=  1 full (  64%) none 6.557 | naive +13.9% (0.0%) | knapsack +31.2% (0.0%) | kp_L +26.0% (4.0%) | prior +31.8% (0.0%) | oracle +34.7% (0.0%)
+d=1 C=  2 all  ( 100%) none 8.500 | naive +25.8% (0.0%) | knapsack +31.0% (0.0%) | kp_L +29.0% (1.8%) | prior +31.4% (0.0%) | oracle +33.9% (0.0%)
+d=1 C=  2 full (  41%) none 13.562 | naive +20.6% (0.0%) | knapsack +26.5% (0.0%) | kp_L +23.7% (4.0%) | prior +27.0% (0.0%) | oracle +30.1% (0.0%)
+d=1 C=  3 all  ( 100%) none 10.525 | naive +30.5% (0.0%) | knapsack +30.5% (0.0%) | kp_L +30.5% (0.0%) | prior +30.5% (0.0%) | oracle +33.4% (0.0%)
+d=1 C=  3 full (  26%) none 19.921 | naive +22.6% (0.0%) | knapsack +22.6% (0.0%) | kp_L +22.6% (0.0%) | prior +22.7% (0.0%) | oracle +26.7% (0.0%)
+d=1 C=  4 all  ( 100%) none 11.769 | naive +28.7% (0.0%) | knapsack +28.7% (0.0%) | kp_L +28.7% (0.0%) | prior +29.0% (0.3%) | oracle +33.6% (0.0%)
+d=1 C=  4 full (  16%) none 25.928 | naive +18.5% (0.0%) | knapsack +18.5% (0.0%) | kp_L +18.5% (0.0%) | prior +18.6% (1.0%) | oracle +23.4% (0.0%)
+d=1 C=  5 all  ( 100%) none 12.443 | naive +27.1% (0.0%) | knapsack +27.1% (0.0%) | kp_L +27.1% (0.0%) | prior +27.7% (0.3%) | oracle +34.0% (0.0%)
+d=1 C=  5 full (   8%) none 31.869 | naive +14.6% (0.0%) | knapsack +14.6% (0.0%) | kp_L +14.6% (0.0%) | prior +14.0% (1.5%) | oracle +19.7% (0.0%)
+d=1 C=  6 all  ( 100%) none 12.775 | naive +26.2% (0.0%) | knapsack +26.2% (0.0%) | kp_L +26.2% (0.0%) | prior +27.1% (0.1%) | oracle +34.5% (0.0%)
+d=1 C=  6 full (   4%) none 36.752 | naive  +9.0% (0.0%) | knapsack  +9.0% (0.0%) | kp_L  +9.0% (0.0%) | prior  +9.6% (0.0%) | oracle +14.4% (0.0%)
+d=1 C=  8 all  ( 100%) none 12.946 | naive +26.0% (0.0%) | knapsack +26.0% (0.0%) | kp_L +26.0% (0.0%) | prior +27.0% (0.0%) | oracle +36.1% (0.0%)
+d=1 C=  8 full (   0%) none 37.864 | naive  +3.8% (0.0%) | knapsack  +3.8% (0.0%) | kp_L  +3.8% (0.0%) | prior  +3.8% (4.2%) | oracle  +8.3% (0.0%)
+d=1 C= 10 all  ( 100%) none 12.959 | naive +25.9% (0.0%) | knapsack +25.9% (0.0%) | kp_L +25.9% (0.0%) | prior +27.0% (0.0%) | oracle +36.7% (0.0%)
+d=1 C= 10 full (   0%) none nan | naive  +nan% (nan%) | knapsack  +nan% (nan%) | kp_L  +nan% (nan%) | prior  +nan% (nan%) | oracle  +nan% (nan%)
+d=1 C= 20 all  ( 100%) none 12.959 | naive +25.9% (0.0%) | knapsack +25.9% (0.0%) | kp_L +25.9% (0.0%) | prior +27.0% (0.0%) | oracle +36.7% (0.0%)
+d=1 C= 20 full (   0%) none nan | naive  +nan% (nan%) | knapsack  +nan% (nan%) | kp_L  +nan% (nan%) | prior  +nan% (nan%) | oracle  +nan% (nan%)
+d=2 C=  1 all  ( 100%) none 5.249 | naive +17.9% (0.0%) | knapsack +47.3% (0.0%) | kp_L +47.3% (0.0%) | prior +47.3% (0.0%) | oracle +47.9% (0.0%)
+d=2 C=  1 full (  64%) none 6.557 | naive +15.6% (0.0%) | knapsack +46.0% (0.0%) | kp_L +46.0% (0.0%) | prior +46.0% (0.0%) | oracle +46.7% (0.0%)
+d=2 C=  2 all  ( 100%) none 8.500 | naive +30.8% (0.0%) | knapsack +42.2% (0.0%) | kp_L +42.2% (0.0%) | prior +42.2% (0.0%) | oracle +43.1% (0.0%)
+d=2 C=  2 full (  41%) none 13.562 | naive +25.7% (0.0%) | knapsack +38.5% (0.0%) | kp_L +38.5% (0.0%) | prior +38.5% (0.0%) | oracle +39.7% (0.0%)
+d=2 C=  3 all  ( 100%) none 10.525 | naive +40.8% (0.0%) | knapsack +40.8% (0.0%) | kp_L +40.8% (0.0%) | prior +40.8% (0.0%) | oracle +41.5% (0.0%)
+d=2 C=  3 full (  26%) none 19.921 | naive +34.0% (0.0%) | knapsack +34.0% (0.0%) | kp_L +34.0% (0.0%) | prior +34.0% (0.0%) | oracle +35.2% (0.0%)
+d=2 C=  4 all  ( 100%) none 11.769 | naive +35.0% (0.0%) | knapsack +35.0% (0.0%) | kp_L +35.0% (0.0%) | prior +35.7% (0.7%) | oracle +40.9% (0.0%)
+d=2 C=  4 full (  16%) none 25.928 | naive +24.1% (0.0%) | knapsack +24.1% (0.0%) | kp_L +24.1% (0.0%) | prior +23.6% (2.2%) | oracle +29.2% (0.0%)
+d=2 C=  5 all  ( 100%) none 12.443 | naive +32.0% (0.0%) | knapsack +32.0% (0.0%) | kp_L +32.0% (0.0%) | prior +33.3% (0.5%) | oracle +40.8% (0.0%)
+d=2 C=  5 full (   8%) none 31.869 | naive +17.3% (0.0%) | knapsack +17.3% (0.0%) | kp_L +17.3% (0.0%) | prior +17.2% (1.5%) | oracle +24.1% (0.0%)
+d=2 C=  6 all  ( 100%) none 12.775 | naive +30.4% (0.0%) | knapsack +30.4% (0.0%) | kp_L +30.4% (0.0%) | prior +32.1% (0.3%) | oracle +40.9% (0.0%)
+d=2 C=  6 full (   4%) none 36.752 | naive +10.5% (0.0%) | knapsack +10.5% (0.0%) | kp_L +10.5% (0.0%) | prior +11.4% (1.0%) | oracle +17.1% (0.0%)
+d=2 C=  8 all  ( 100%) none 12.946 | naive +30.0% (0.0%) | knapsack +30.0% (0.0%) | kp_L +30.0% (0.0%) | prior +31.9% (0.1%) | oracle +42.4% (0.0%)
+d=2 C=  8 full (   0%) none 37.864 | naive  +3.8% (0.0%) | knapsack  +3.8% (0.0%) | kp_L  +3.8% (0.0%) | prior  +3.8% (12.5%) | oracle  +8.5% (0.0%)
+d=2 C= 10 all  ( 100%) none 12.959 | naive +30.0% (0.0%) | knapsack +30.0% (0.0%) | kp_L +30.0% (0.0%) | prior +31.8% (0.0%) | oracle +43.1% (0.0%)
+d=2 C= 10 full (   0%) none nan | naive  +nan% (nan%) | knapsack  +nan% (nan%) | kp_L  +nan% (nan%) | prior  +nan% (nan%) | oracle  +nan% (nan%)
+d=2 C= 20 all  ( 100%) none 12.959 | naive +30.0% (0.0%) | knapsack +30.0% (0.0%) | kp_L +30.0% (0.0%) | prior +31.8% (0.0%) | oracle +43.2% (0.0%)
+d=2 C= 20 full (   0%) none nan | naive  +nan% (nan%) | knapsack  +nan% (nan%) | kp_L  +nan% (nan%) | prior  +nan% (nan%) | oracle  +nan% (nan%)
+done avoid_hubs/main: 182 queues, 26s
+d=1 C=  1 all  ( 100%) none 1.549 | naive +64.6% (0.0%) | knapsack +61.4% (0.0%) | kp_L +87.1% (2.9%) | prior +96.3% (0.2%) | oracle +117.3% (0.0%)
+d=1 C=  1 full (  64%) none 1.792 | naive +69.7% (0.0%) | knapsack +47.7% (0.0%) | kp_L +82.5% (4.3%) | prior +92.5% (0.2%) | oracle +118.0% (0.0%)
+d=1 C=  2 all  ( 100%) none 3.126 | naive +76.8% (0.0%) | knapsack +76.2% (0.0%) | kp_L +79.4% (2.9%) | prior +85.6% (0.1%) | oracle +103.0% (0.0%)
+d=1 C=  2 full (  40%) none 4.091 | naive +69.3% (0.0%) | knapsack +62.3% (0.0%) | kp_L +69.8% (5.9%) | prior +75.1% (0.3%) | oracle +101.5% (0.0%)
+d=1 C=  3 all  ( 100%) none 4.223 | naive +85.5% (0.0%) | knapsack +85.5% (0.0%) | kp_L +84.4% (1.4%) | prior +88.0% (0.1%) | oracle +101.4% (0.0%)
+d=1 C=  3 full (  26%) none 6.319 | naive +70.7% (0.0%) | knapsack +70.7% (0.0%) | kp_L +69.1% (4.0%) | prior +72.6% (0.3%) | oracle +93.4% (0.0%)
+d=1 C=  4 all  ( 100%) none 5.057 | naive +88.7% (0.0%) | knapsack +88.7% (0.0%) | kp_L +87.9% (0.8%) | prior +89.1% (0.1%) | oracle +102.2% (0.0%)
+d=1 C=  4 full (  16%) none 8.968 | naive +60.1% (0.0%) | knapsack +60.1% (0.0%) | kp_L +59.5% (3.2%) | prior +60.7% (0.6%) | oracle +80.8% (0.0%)
+d=1 C=  5 all  ( 100%) none 5.584 | naive +93.2% (0.0%) | knapsack +93.2% (0.0%) | kp_L +91.8% (0.5%) | prior +93.3% (0.1%) | oracle +106.7% (0.0%)
+d=1 C=  5 full (   9%) none 12.195 | naive +51.3% (0.0%) | knapsack +51.3% (0.0%) | kp_L +51.2% (3.3%) | prior +51.7% (0.8%) | oracle +70.3% (0.0%)
+d=1 C=  6 all  ( 100%) none 5.905 | naive +96.7% (0.0%) | knapsack +96.7% (0.0%) | kp_L +95.2% (0.1%) | prior +96.7% (0.0%) | oracle +110.3% (0.0%)
+d=1 C=  6 full (   3%) none 16.216 | naive +47.5% (0.0%) | knapsack +47.5% (0.0%) | kp_L +45.8% (0.5%) | prior +47.5% (0.0%) | oracle +62.6% (0.0%)
+d=1 C=  8 all  ( 100%) none 6.109 | naive +102.5% (0.0%) | knapsack +102.5% (0.0%) | kp_L +100.5% (0.0%) | prior +102.5% (0.0%) | oracle +119.0% (0.0%)
+d=1 C=  8 full (   0%) none 28.516 | naive +15.0% (0.0%) | knapsack +15.0% (0.0%) | kp_L +16.4% (0.0%) | prior +15.0% (0.0%) | oracle +25.5% (0.0%)
+d=1 C= 10 all  ( 100%) none 6.129 | naive +103.5% (0.0%) | knapsack +103.5% (0.0%) | kp_L +101.6% (0.0%) | prior +103.4% (0.0%) | oracle +121.1% (0.0%)
+d=1 C= 10 full (   0%) none nan | naive  +nan% (nan%) | knapsack  +nan% (nan%) | kp_L  +nan% (nan%) | prior  +nan% (nan%) | oracle  +nan% (nan%)
+d=1 C= 20 all  ( 100%) none 6.129 | naive +103.6% (0.0%) | knapsack +103.6% (0.0%) | kp_L +101.7% (0.0%) | prior +103.5% (0.0%) | oracle +121.3% (0.0%)
+d=1 C= 20 full (   0%) none nan | naive  +nan% (nan%) | knapsack  +nan% (nan%) | kp_L  +nan% (nan%) | prior  +nan% (nan%) | oracle  +nan% (nan%)
+d=2 C=  1 all  ( 100%) none 1.549 | naive +140.3% (0.0%) | knapsack +180.5% (0.0%) | kp_L +209.7% (0.9%) | prior +227.9% (0.0%) | oracle +261.9% (0.0%)
+d=2 C=  1 full (  64%) none 1.792 | naive +168.6% (0.0%) | knapsack +168.1% (0.0%) | kp_L +209.1% (1.2%) | prior +231.3% (0.1%) | oracle +275.6% (0.0%)
+d=2 C=  2 all  ( 100%) none 3.126 | naive +152.9% (0.0%) | knapsack +163.9% (0.0%) | kp_L +168.4% (0.5%) | prior +176.9% (0.2%) | oracle +202.1% (0.0%)
+d=2 C=  2 full (  40%) none 4.091 | naive +175.1% (0.0%) | knapsack +172.2% (0.0%) | kp_L +182.0% (1.1%) | prior +190.6% (0.3%) | oracle +229.6% (0.0%)
+d=2 C=  3 all  ( 100%) none 4.223 | naive +161.4% (0.0%) | knapsack +161.4% (0.0%) | kp_L +161.1% (0.1%) | prior +166.1% (0.0%) | oracle +187.5% (0.0%)
+d=2 C=  3 full (  26%) none 6.319 | naive +170.6% (0.0%) | knapsack +170.6% (0.0%) | kp_L +170.2% (0.2%) | prior +173.6% (0.1%) | oracle +210.1% (0.0%)
+d=2 C=  4 all  ( 100%) none 5.057 | naive +159.1% (0.0%) | knapsack +159.1% (0.0%) | kp_L +159.1% (0.1%) | prior +159.7% (0.0%) | oracle +175.7% (0.0%)
+d=2 C=  4 full (  16%) none 8.968 | naive +145.4% (0.0%) | knapsack +145.4% (0.0%) | kp_L +145.3% (0.2%) | prior +145.6% (0.2%) | oracle +173.4% (0.0%)
+d=2 C=  5 all  ( 100%) none 5.584 | naive +159.6% (0.0%) | knapsack +159.6% (0.0%) | kp_L +159.6% (0.0%) | prior +159.8% (0.1%) | oracle +172.6% (0.0%)
+d=2 C=  5 full (   9%) none 12.195 | naive +123.4% (0.0%) | knapsack +123.4% (0.0%) | kp_L +123.4% (0.0%) | prior +124.2% (0.4%) | oracle +146.7% (0.0%)
+d=2 C=  6 all  ( 100%) none 5.905 | naive +161.9% (0.0%) | knapsack +161.9% (0.0%) | kp_L +161.9% (0.0%) | prior +161.9% (0.0%) | oracle +173.2% (0.0%)
+d=2 C=  6 full (   3%) none 16.216 | naive +102.1% (0.0%) | knapsack +102.1% (0.0%) | kp_L +102.1% (0.0%) | prior +102.1% (0.0%) | oracle +120.1% (0.0%)
+d=2 C=  8 all  ( 100%) none 6.109 | naive +167.8% (0.0%) | knapsack +167.8% (0.0%) | kp_L +167.8% (0.0%) | prior +167.8% (0.0%) | oracle +179.4% (0.0%)
+d=2 C=  8 full (   0%) none 28.516 | naive +52.5% (0.0%) | knapsack +52.5% (0.0%) | kp_L +52.5% (0.0%) | prior +52.5% (0.0%) | oracle +60.8% (0.0%)
+d=2 C= 10 all  ( 100%) none 6.129 | naive +169.4% (0.0%) | knapsack +169.4% (0.0%) | kp_L +169.3% (0.0%) | prior +169.4% (0.0%) | oracle +182.5% (0.0%)
+d=2 C= 10 full (   0%) none nan | naive  +nan% (nan%) | knapsack  +nan% (nan%) | kp_L  +nan% (nan%) | prior  +nan% (nan%) | oracle  +nan% (nan%)
+d=2 C= 20 all  ( 100%) none 6.129 | naive +169.6% (0.0%) | knapsack +169.6% (0.0%) | kp_L +169.5% (0.0%) | prior +169.6% (0.0%) | oracle +182.8% (0.0%)
+d=2 C= 20 full (   0%) none nan | naive  +nan% (nan%) | knapsack  +nan% (nan%) | kp_L  +nan% (nan%) | prior  +nan% (nan%) | oracle  +nan% (nan%)
+done goal_first/main: 182 queues, 26s
+d=1 C=  1 all  ( 100%) none 2.053 | naive +56.2% (0.0%) | knapsack +57.1% (0.0%) | kp_L +66.4% (2.0%) | prior +75.4% (0.1%) | oracle +87.7% (0.0%)
+d=1 C=  1 full (  76%) none 2.305 | naive +64.0% (0.0%) | knapsack +60.7% (0.0%) | kp_L +72.6% (2.3%) | prior +82.1% (0.1%) | oracle +96.1% (0.0%)
+d=1 C=  2 all  ( 100%) none 4.840 | naive +46.8% (0.0%) | knapsack +48.2% (0.0%) | kp_L +47.9% (0.8%) | prior +52.1% (0.0%) | oracle +60.8% (0.0%)
+d=1 C=  2 full (  47%) none 6.564 | naive +46.4% (0.0%) | knapsack +46.9% (0.0%) | kp_L +48.0% (1.6%) | prior +52.0% (0.0%) | oracle +63.9% (0.0%)
+d=1 C=  3 all  ( 100%) none 6.758 | naive +46.3% (0.0%) | knapsack +46.3% (0.0%) | kp_L +46.3% (0.2%) | prior +48.8% (0.1%) | oracle +55.6% (0.0%)
+d=1 C=  3 full (  31%) none 10.646 | naive +43.8% (0.0%) | knapsack +43.8% (0.0%) | kp_L +43.9% (0.6%) | prior +46.2% (0.2%) | oracle +56.4% (0.0%)
+d=1 C=  4 all  ( 100%) none 8.015 | naive +49.8% (0.0%) | knapsack +49.8% (0.0%) | kp_L +49.7% (0.0%) | prior +50.2% (0.1%) | oracle +56.7% (0.0%)
+d=1 C=  4 full (  20%) none 15.091 | naive +40.9% (0.0%) | knapsack +40.9% (0.0%) | kp_L +40.9% (0.0%) | prior +41.2% (0.1%) | oracle +50.7% (0.0%)
+d=1 C=  5 all  ( 100%) none 8.902 | naive +49.4% (0.0%) | knapsack +49.4% (0.0%) | kp_L +49.4% (0.0%) | prior +49.6% (0.2%) | oracle +56.3% (0.0%)
+d=1 C=  5 full (  12%) none 19.194 | naive +35.8% (0.0%) | knapsack +35.8% (0.0%) | kp_L +35.8% (0.0%) | prior +36.0% (0.6%) | oracle +44.4% (0.0%)
+d=1 C=  6 all  ( 100%) none 9.469 | naive +48.6% (0.0%) | knapsack +48.6% (0.0%) | kp_L +48.5% (0.0%) | prior +48.7% (0.0%) | oracle +56.4% (0.0%)
+d=1 C=  6 full (   6%) none 23.948 | naive +30.0% (0.0%) | knapsack +30.0% (0.0%) | kp_L +30.0% (0.0%) | prior +29.4% (0.0%) | oracle +37.3% (0.0%)
+d=1 C=  8 all  ( 100%) none 9.846 | naive +50.0% (0.0%) | knapsack +50.0% (0.0%) | kp_L +50.0% (0.0%) | prior +50.2% (0.0%) | oracle +59.5% (0.0%)
+d=1 C=  8 full (   1%) none 41.654 | naive +10.2% (0.0%) | knapsack +10.2% (0.0%) | kp_L +10.2% (0.0%) | prior +10.2% (0.0%) | oracle +14.9% (0.0%)
+d=1 C= 10 all  ( 100%) none 9.903 | naive +50.3% (0.0%) | knapsack +50.3% (0.0%) | kp_L +50.2% (0.0%) | prior +50.5% (0.0%) | oracle +60.9% (0.0%)
+d=1 C= 10 full (   0%) none nan | naive  +nan% (nan%) | knapsack  +nan% (nan%) | kp_L  +nan% (nan%) | prior  +nan% (nan%) | oracle  +nan% (nan%)
+d=1 C= 20 all  ( 100%) none 9.903 | naive +50.3% (0.0%) | knapsack +50.3% (0.0%) | kp_L +50.2% (0.0%) | prior +50.5% (0.0%) | oracle +61.0% (0.0%)
+d=1 C= 20 full (   0%) none nan | naive  +nan% (nan%) | knapsack  +nan% (nan%) | kp_L  +nan% (nan%) | prior  +nan% (nan%) | oracle  +nan% (nan%)
+d=2 C=  1 all  ( 100%) none 2.053 | naive +104.8% (0.0%) | knapsack +146.1% (0.0%) | kp_L +143.3% (1.6%) | prior +164.0% (0.0%) | oracle +183.0% (0.0%)
+d=2 C=  1 full (  76%) none 2.305 | naive +119.4% (0.0%) | knapsack +153.0% (0.0%) | kp_L +149.9% (2.0%) | prior +173.8% (0.0%) | oracle +195.5% (0.0%)
+d=2 C=  2 all  ( 100%) none 4.840 | naive +83.7% (0.0%) | knapsack +92.2% (0.0%) | kp_L +92.2% (0.0%) | prior +98.1% (0.0%) | oracle +110.5% (0.0%)
+d=2 C=  2 full (  47%) none 6.564 | naive +93.0% (0.0%) | knapsack +100.6% (0.0%) | kp_L +100.6% (0.1%) | prior +107.6% (0.0%) | oracle +124.1% (0.0%)
+d=2 C=  3 all  ( 100%) none 6.758 | naive +80.8% (0.0%) | knapsack +80.8% (0.0%) | kp_L +80.8% (0.1%) | prior +83.4% (0.1%) | oracle +93.4% (0.0%)
+d=2 C=  3 full (  31%) none 10.646 | naive +87.3% (0.0%) | knapsack +87.3% (0.0%) | kp_L +87.3% (0.2%) | prior +88.5% (0.2%) | oracle +103.8% (0.0%)
+d=2 C=  4 all  ( 100%) none 8.015 | naive +79.2% (0.0%) | knapsack +79.2% (0.0%) | kp_L +79.2% (0.0%) | prior +79.6% (0.1%) | oracle +86.5% (0.0%)
+d=2 C=  4 full (  20%) none 15.091 | naive +73.3% (0.0%) | knapsack +73.3% (0.0%) | kp_L +73.3% (0.0%) | prior +73.4% (0.1%) | oracle +84.9% (0.0%)
+d=2 C=  5 all  ( 100%) none 8.902 | naive +75.5% (0.0%) | knapsack +75.5% (0.0%) | kp_L +75.5% (0.0%) | prior +75.9% (0.0%) | oracle +82.7% (0.0%)
+d=2 C=  5 full (  12%) none 19.194 | naive +62.6% (0.0%) | knapsack +62.6% (0.0%) | kp_L +62.6% (0.0%) | prior +62.8% (0.0%) | oracle +71.9% (0.0%)
+d=2 C=  6 all  ( 100%) none 9.469 | naive +72.0% (0.0%) | knapsack +72.0% (0.0%) | kp_L +72.0% (0.0%) | prior +72.3% (0.0%) | oracle +80.3% (0.0%)
+d=2 C=  6 full (   6%) none 23.948 | naive +49.5% (0.0%) | knapsack +49.5% (0.0%) | kp_L +49.5% (0.0%) | prior +49.6% (0.0%) | oracle +57.5% (0.0%)
+d=2 C=  8 all  ( 100%) none 9.846 | naive +70.9% (0.0%) | knapsack +70.9% (0.0%) | kp_L +70.8% (0.0%) | prior +71.2% (0.0%) | oracle +81.5% (0.0%)
+d=2 C=  8 full (   1%) none 41.654 | naive +16.2% (0.0%) | knapsack +16.2% (0.0%) | kp_L +16.2% (0.0%) | prior +16.2% (0.0%) | oracle +22.0% (0.0%)
+d=2 C= 10 all  ( 100%) none 9.903 | naive +71.2% (0.0%) | knapsack +71.2% (0.0%) | kp_L +71.2% (0.0%) | prior +71.6% (0.0%) | oracle +83.2% (0.0%)
+d=2 C= 10 full (   0%) none nan | naive  +nan% (nan%) | knapsack  +nan% (nan%) | kp_L  +nan% (nan%) | prior  +nan% (nan%) | oracle  +nan% (nan%)
+d=2 C= 20 all  ( 100%) none 9.903 | naive +71.3% (0.0%) | knapsack +71.3% (0.0%) | kp_L +71.3% (0.0%) | prior +71.7% (0.0%) | oracle +83.4% (0.0%)
+d=2 C= 20 full (   0%) none nan | naive  +nan% (nan%) | knapsack  +nan% (nan%) | kp_L  +nan% (nan%) | prior  +nan% (nan%) | oracle  +nan% (nan%)
+done favor_hubs/one: 116 queues, 56s
+d=1 C=  1 all  ( 100%) none 10.394 | naive +41.3% (0.0%) | knapsack +46.9% (0.0%) | kp_L +34.9% (7.7%) | prior +51.5% (0.0%) | oracle +59.1% (0.0%)
+d=1 C=  1 full ( 100%) none 10.394 | naive +41.3% (0.0%) | knapsack +46.9% (0.0%) | kp_L +34.9% (7.7%) | prior +51.5% (0.0%) | oracle +59.1% (0.0%)
+d=1 C=  2 all  ( 100%) none 18.616 | naive +43.3% (0.0%) | knapsack +42.3% (0.0%) | kp_L +37.4% (5.8%) | prior +45.0% (0.1%) | oracle +52.8% (0.0%)
+d=1 C=  2 full ( 100%) none 18.618 | naive +43.3% (0.0%) | knapsack +42.3% (0.0%) | kp_L +37.4% (5.8%) | prior +45.0% (0.1%) | oracle +52.8% (0.0%)
+d=1 C=  3 all  ( 100%) none 25.576 | naive +40.0% (0.0%) | knapsack +40.0% (0.0%) | kp_L +39.8% (0.2%) | prior +39.9% (0.0%) | oracle +47.7% (0.0%)
+d=1 C=  3 full ( 100%) none 25.603 | naive +40.0% (0.0%) | knapsack +40.0% (0.0%) | kp_L +39.9% (0.2%) | prior +40.0% (0.0%) | oracle +47.8% (0.0%)
+d=1 C=  4 all  ( 100%) none 31.628 | naive +33.3% (0.0%) | knapsack +33.3% (0.0%) | kp_L +33.1% (0.1%) | prior +33.2% (0.0%) | oracle +41.6% (0.0%)
+d=1 C=  4 full (  98%) none 31.747 | naive +33.3% (0.0%) | knapsack +33.3% (0.0%) | kp_L +33.1% (0.1%) | prior +33.3% (0.0%) | oracle +41.6% (0.0%)
+d=1 C=  5 all  ( 100%) none 36.918 | naive +27.3% (0.0%) | knapsack +27.3% (0.0%) | kp_L +27.2% (0.1%) | prior +27.2% (0.5%) | oracle +36.5% (0.0%)
+d=1 C=  5 full (  95%) none 37.163 | naive +27.4% (0.0%) | knapsack +27.4% (0.0%) | kp_L +27.3% (0.1%) | prior +27.2% (0.5%) | oracle +36.6% (0.0%)
+d=1 C=  6 all  ( 100%) none 41.576 | naive +22.5% (0.0%) | knapsack +22.5% (0.0%) | kp_L +22.3% (0.1%) | prior +22.3% (0.6%) | oracle +31.8% (0.0%)
+d=1 C=  6 full (  90%) none 42.045 | naive +22.6% (0.0%) | knapsack +22.6% (0.0%) | kp_L +22.4% (0.1%) | prior +22.4% (0.7%) | oracle +31.9% (0.0%)
+d=1 C=  8 all  ( 100%) none 49.038 | naive +16.0% (0.0%) | knapsack +16.0% (0.0%) | kp_L +15.9% (0.1%) | prior +16.2% (0.9%) | oracle +25.7% (0.0%)
+d=1 C=  8 full (  74%) none 49.823 | naive +16.3% (0.0%) | knapsack +16.3% (0.0%) | kp_L +16.2% (0.1%) | prior +16.5% (1.1%) | oracle +25.8% (0.0%)
+d=1 C= 10 all  ( 100%) none 54.051 | naive +12.4% (0.0%) | knapsack +12.4% (0.0%) | kp_L +12.4% (0.0%) | prior +12.7% (0.5%) | oracle +22.6% (0.0%)
+d=1 C= 10 full (  55%) none 56.106 | naive +12.4% (0.0%) | knapsack +12.4% (0.0%) | kp_L +12.4% (0.0%) | prior +12.7% (0.9%) | oracle +21.7% (0.0%)
+d=1 C= 20 all  ( 100%) none 62.017 | naive  +8.0% (0.0%) | knapsack  +8.0% (0.0%) | kp_L  +8.0% (0.0%) | prior  +8.7% (0.1%) | oracle +19.6% (0.0%)
+d=1 C= 20 full (   8%) none 100.510 | naive  +4.2% (0.0%) | knapsack  +4.2% (0.0%) | kp_L  +4.2% (0.0%) | prior  +5.6% (0.7%) | oracle +13.9% (0.0%)
+done avoid_hubs/one: 116 queues, 56s
+d=1 C=  1 all  ( 100%) none 0.897 | naive +101.0% (0.0%) | knapsack +31.3% (0.0%) | kp_L +63.2% (7.5%) | prior +106.3% (0.1%) | oracle +219.3% (0.0%)
+d=1 C=  1 full ( 100%) none 0.898 | naive +101.0% (0.0%) | knapsack +31.3% (0.0%) | kp_L +63.2% (7.5%) | prior +106.3% (0.1%) | oracle +219.3% (0.0%)
+d=1 C=  2 all  ( 100%) none 2.023 | naive +98.3% (0.0%) | knapsack +63.7% (0.0%) | kp_L +79.8% (6.9%) | prior +103.8% (0.1%) | oracle +194.7% (0.0%)
+d=1 C=  2 full ( 100%) none 2.022 | naive +98.2% (0.0%) | knapsack +63.5% (0.0%) | kp_L +79.7% (6.9%) | prior +103.7% (0.1%) | oracle +194.7% (0.0%)
+d=1 C=  3 all  ( 100%) none 3.385 | naive +93.6% (0.0%) | knapsack +93.6% (0.0%) | kp_L +81.5% (4.8%) | prior +98.2% (0.1%) | oracle +172.1% (0.0%)
+d=1 C=  3 full ( 100%) none 3.385 | naive +93.3% (0.0%) | knapsack +93.3% (0.0%) | kp_L +81.2% (4.8%) | prior +98.0% (0.1%) | oracle +171.9% (0.0%)
+d=1 C=  4 all  ( 100%) none 4.927 | naive +88.6% (0.0%) | knapsack +88.6% (0.0%) | kp_L +81.4% (3.6%) | prior +94.3% (0.3%) | oracle +156.2% (0.0%)
+d=1 C=  4 full (  99%) none 4.924 | naive +87.7% (0.0%) | knapsack +87.7% (0.0%) | kp_L +80.7% (3.7%) | prior +93.7% (0.3%) | oracle +155.7% (0.0%)
+d=1 C=  5 all  ( 100%) none 6.586 | naive +85.3% (0.0%) | knapsack +85.3% (0.0%) | kp_L +81.2% (3.0%) | prior +90.4% (0.2%) | oracle +143.1% (0.0%)
+d=1 C=  5 full (  96%) none 6.539 | naive +83.5% (0.0%) | knapsack +83.5% (0.0%) | kp_L +79.6% (3.0%) | prior +88.6% (0.2%) | oracle +142.4% (0.0%)
+d=1 C=  6 all  ( 100%) none 8.414 | naive +79.9% (0.0%) | knapsack +79.9% (0.0%) | kp_L +77.1% (2.5%) | prior +84.7% (0.1%) | oracle +130.4% (0.0%)
+d=1 C=  6 full (  90%) none 8.172 | naive +77.0% (0.0%) | knapsack +77.0% (0.0%) | kp_L +74.7% (2.7%) | prior +82.2% (0.1%) | oracle +129.8% (0.0%)
+d=1 C=  8 all  ( 100%) none 11.975 | naive +77.6% (0.0%) | knapsack +77.6% (0.0%) | kp_L +77.4% (1.2%) | prior +81.2% (0.3%) | oracle +118.2% (0.0%)
+d=1 C=  8 full (  73%) none 11.008 | naive +68.1% (0.0%) | knapsack +68.1% (0.0%) | kp_L +69.6% (1.5%) | prior +73.5% (0.4%) | oracle +113.0% (0.0%)
+d=1 C= 10 all  ( 100%) none 14.837 | naive +78.2% (0.0%) | knapsack +78.2% (0.0%) | kp_L +77.2% (0.6%) | prior +80.3% (0.1%) | oracle +116.1% (0.0%)
+d=1 C= 10 full (  54%) none 13.042 | naive +62.7% (0.0%) | knapsack +62.7% (0.0%) | kp_L +63.4% (0.9%) | prior +67.9% (0.2%) | oracle +105.6% (0.0%)
+d=1 C= 20 all  ( 100%) none 19.727 | naive +81.8% (0.0%) | knapsack +81.8% (0.0%) | kp_L +80.3% (0.1%) | prior +81.8% (0.1%) | oracle +122.8% (0.0%)
+d=1 C= 20 full (   8%) none 24.943 | naive +41.2% (0.0%) | knapsack +41.2% (0.0%) | kp_L +42.0% (1.0%) | prior +39.3% (1.0%) | oracle +91.1% (0.0%)
+done goal_first/one: 116 queues, 56s
+d=1 C=  1 all  ( 100%) none 2.671 | naive +133.5% (0.0%) | knapsack +73.8% (0.0%) | kp_L +122.1% (1.1%) | prior +132.3% (0.1%) | oracle +180.8% (0.0%)
+d=1 C=  1 full ( 100%) none 2.671 | naive +133.5% (0.0%) | knapsack +73.8% (0.0%) | kp_L +122.1% (1.1%) | prior +132.3% (0.1%) | oracle +180.8% (0.0%)
+d=1 C=  2 all  ( 100%) none 5.889 | naive +110.8% (0.0%) | knapsack +92.1% (0.0%) | kp_L +105.1% (1.1%) | prior +110.7% (0.0%) | oracle +147.2% (0.0%)
+d=1 C=  2 full ( 100%) none 5.891 | naive +110.8% (0.0%) | knapsack +92.1% (0.0%) | kp_L +105.1% (1.1%) | prior +110.6% (0.0%) | oracle +147.2% (0.0%)
+d=1 C=  3 all  ( 100%) none 9.456 | naive +88.7% (0.0%) | knapsack +88.7% (0.0%) | kp_L +85.3% (1.0%) | prior +88.5% (0.0%) | oracle +119.8% (0.0%)
+d=1 C=  3 full ( 100%) none 9.462 | naive +88.7% (0.0%) | knapsack +88.7% (0.0%) | kp_L +85.3% (1.0%) | prior +88.6% (0.0%) | oracle +119.9% (0.0%)
+d=1 C=  4 all  ( 100%) none 12.997 | naive +76.6% (0.0%) | knapsack +76.6% (0.0%) | kp_L +75.1% (0.8%) | prior +76.4% (0.0%) | oracle +103.0% (0.0%)
+d=1 C=  4 full (  99%) none 13.020 | naive +76.5% (0.0%) | knapsack +76.5% (0.0%) | kp_L +75.1% (0.8%) | prior +76.4% (0.0%) | oracle +103.1% (0.0%)
+d=1 C=  5 all  ( 100%) none 16.487 | naive +67.0% (0.0%) | knapsack +67.0% (0.0%) | kp_L +66.2% (0.3%) | prior +67.0% (0.1%) | oracle +89.9% (0.0%)
+d=1 C=  5 full (  96%) none 16.432 | naive +67.4% (0.0%) | knapsack +67.4% (0.0%) | kp_L +66.5% (0.3%) | prior +67.3% (0.1%) | oracle +90.8% (0.0%)
+d=1 C=  6 all  ( 100%) none 20.118 | naive +58.4% (0.0%) | knapsack +58.4% (0.0%) | kp_L +57.7% (0.4%) | prior +58.3% (0.0%) | oracle +78.0% (0.0%)
+d=1 C=  6 full (  92%) none 19.951 | naive +58.6% (0.0%) | knapsack +58.6% (0.0%) | kp_L +57.9% (0.4%) | prior +58.6% (0.0%) | oracle +79.1% (0.0%)
+d=1 C=  8 all  ( 100%) none 26.807 | naive +46.6% (0.0%) | knapsack +46.6% (0.0%) | kp_L +46.2% (0.1%) | prior +46.6% (0.0%) | oracle +62.8% (0.0%)
+d=1 C=  8 full (  77%) none 26.389 | naive +46.4% (0.0%) | knapsack +46.4% (0.0%) | kp_L +46.0% (0.1%) | prior +46.3% (0.0%) | oracle +63.7% (0.0%)
+d=1 C= 10 all  ( 100%) none 31.755 | naive +42.2% (0.0%) | knapsack +42.2% (0.0%) | kp_L +42.0% (0.1%) | prior +42.1% (0.0%) | oracle +57.7% (0.0%)
+d=1 C= 10 full (  58%) none 30.703 | naive +41.7% (0.0%) | knapsack +41.7% (0.0%) | kp_L +41.3% (0.2%) | prior +41.6% (0.0%) | oracle +58.4% (0.0%)
+d=1 C= 20 all  ( 100%) none 40.856 | naive +35.6% (0.0%) | knapsack +35.6% (0.0%) | kp_L +35.5% (0.0%) | prior +35.6% (0.0%) | oracle +52.7% (0.0%)
+d=1 C= 20 full (   9%) none 57.732 | naive +26.1% (0.0%) | knapsack +26.1% (0.0%) | kp_L +25.9% (0.0%) | prior +25.8% (0.0%) | oracle +42.7% (0.0%)
+done lists independent: 298 queues 10s
+d=0.25 C=1  gain% by k:   0.0  10.9  17.1  20.8  21.7  21.5  20.0  18.2  15.7 | top1 audited: 0.08 0.11 0.11 0.10 0.10 0.10 0.09
+d=0.25 C=3  gain% by k:   0.0   7.9  12.5  15.6  17.0  17.3  16.5  15.2  13.7 | top1 audited: 0.20 0.27 0.27 0.26 0.25 0.25 0.24
+d=0.25 C=6  gain% by k:   0.0   6.5  10.6  13.5  15.5  16.2  16.2  16.0  15.4 | top1 audited: 0.34 0.43 0.43 0.42 0.42 0.42 0.42
+d=0.5 C=1  gain% by k:   0.0  23.2  35.9  42.4  44.3  42.2  38.1  34.5  30.3 | top1 audited: 0.08 0.15 0.14 0.13 0.12 0.11 0.11
+d=0.5 C=3  gain% by k:   0.0  18.3  28.2  33.8  35.9  35.8  33.3  30.6  27.5 | top1 audited: 0.20 0.35 0.34 0.33 0.31 0.30 0.28
+d=0.5 C=6  gain% by k:   0.0  13.0  20.9  26.5  30.1  31.7  31.7  31.0  29.8 | top1 audited: 0.34 0.52 0.51 0.50 0.50 0.49 0.48
+d=1 C=1  gain% by k:   0.0  62.8  86.8  94.5  93.4  85.4  75.3  65.8  55.6 | top1 audited: 0.08 0.27 0.22 0.19 0.17 0.15 0.13
+d=1 C=3  gain% by k:   0.0  40.4  60.9  72.1  75.2  72.6  66.0  59.3  52.2 | top1 audited: 0.20 0.53 0.49 0.46 0.42 0.38 0.35
+d=1 C=6  gain% by k:   0.0  25.7  41.7  53.0  59.3  62.1  60.9  58.2  54.2 | top1 audited: 0.34 0.69 0.67 0.66 0.64 0.62 0.60
+d=2 C=1  gain% by k:   0.0 176.6 196.4 185.0 164.7 140.2 116.3  97.5  80.0 | top1 audited: 0.08 0.58 0.39 0.29 0.23 0.19 0.16
+d=2 C=3  gain% by k:   0.0  79.3 123.7 147.4 146.7 132.8 113.7  96.6  81.0 | top1 audited: 0.20 0.82 0.77 0.71 0.61 0.52 0.46
+d=2 C=6  gain% by k:   0.0  43.2  71.0  92.7 105.8 111.2 108.0 100.2  89.9 | top1 audited: 0.34 0.92 0.91 0.89 0.87 0.84 0.80
+d=4 C=1  gain% by k:   0.0 319.9 259.0 217.7 184.0 151.0 123.4 101.7  82.8 | top1 audited: 0.08 0.97 0.48 0.32 0.25 0.20 0.17
+d=4 C=3  gain% by k:   0.0 103.3 173.4 227.9 195.4 161.7 130.3 107.7  88.6 | top1 audited: 0.20 1.00 0.99 0.98 0.74 0.58 0.49
+d=4 C=6  gain% by k:   0.0  49.4  83.2 111.9 133.2 147.6 152.7 129.6 109.0 | top1 audited: 0.34 1.00 1.00 1.00 1.00 1.00 0.98
+done plan independent: 298 queues 37s
+d=1 C=  1 n 2-12  none 3.106 | built +60.0% (worse 0.6%, push 1.45 protect 0.28) | menu +60.5% (worse 0.0%) plan-built chosen in 90% of queues
+d=1 C=  1 n 13-60 none 3.607 | built +115.6% (worse 2.7%, push 2.66 protect 0.02) | menu +117.0% (worse 0.9%) plan-built chosen in 41% of queues
+d=1 C=  2 n 2-12  none 5.418 | built +53.2% (worse 3.1%, push 1.49 protect 0.33) | menu +56.6% (worse 0.3%) plan-built chosen in 54% of queues
+d=1 C=  2 n 13-60 none 7.360 | built +90.8% (worse 3.6%, push 2.61 protect 0.08) | menu +96.6% (worse 0.4%) plan-built chosen in 22% of queues
+d=1 C=  3 n 2-12  none 6.981 | built +52.3% (worse 3.0%, push 1.54 protect 0.35) | menu +55.3% (worse 0.2%) plan-built chosen in 53% of queues
+d=1 C=  3 n 13-60 none 10.888 | built +79.7% (worse 3.3%, push 2.53 protect 0.19) | menu +84.7% (worse 0.3%) plan-built chosen in 18% of queues
+d=1 C=  4 n 2-12  none 8.003 | built +54.3% (worse 2.9%, push 1.62 protect 0.30) | menu +56.4% (worse 0.3%) plan-built chosen in 64% of queues
+d=1 C=  4 n 13-60 none 14.477 | built +69.3% (worse 3.9%, push 2.49 protect 0.31) | menu +73.2% (worse 0.7%) plan-built chosen in 22% of queues
+d=1 C=  5 n 2-12  none 8.750 | built +54.0% (worse 2.8%, push 1.69 protect 0.23) | menu +55.7% (worse 0.9%) plan-built chosen in 74% of queues
+d=1 C=  5 n 13-60 none 17.979 | built +61.1% (worse 4.0%, push 2.44 protect 0.42) | menu +63.8% (worse 1.1%) plan-built chosen in 26% of queues
+d=1 C=  6 n 2-12  none 9.152 | built +55.5% (worse 2.0%, push 1.76 protect 0.16) | menu +56.2% (worse 0.8%) plan-built chosen in 83% of queues
+d=1 C=  6 n 13-60 none 21.606 | built +53.8% (worse 4.8%, push 2.45 protect 0.48) | menu +55.7% (worse 1.5%) plan-built chosen in 28% of queues
+d=1 C=  8 n 2-12  none 9.412 | built +60.7% (worse 0.9%, push 1.89 protect 0.03) | menu +60.7% (worse 0.7%) plan-built chosen in 98% of queues
+d=1 C=  8 n 13-60 none 27.934 | built +45.3% (worse 6.3%, push 2.59 protect 0.37) | menu +45.8% (worse 4.2%) plan-built chosen in 57% of queues
+d=1 C= 10 n 2-12  none 9.451 | built +63.4% (worse 0.1%, push 1.92 protect 0.00) | menu +63.4% (worse 0.1%) plan-built chosen in 100% of queues
+d=1 C= 10 n 13-60 none 32.488 | built +44.5% (worse 5.7%, push 2.76 protect 0.23) | menu +44.4% (worse 4.5%) plan-built chosen in 74% of queues
+d=1 C= 20 n 2-12  none 9.451 | built +63.7% (worse 0.0%, push 1.92 protect 0.00) | menu +63.7% (worse 0.0%) plan-built chosen in 100% of queues
+d=1 C= 20 n 13-60 none 40.687 | built +46.8% (worse 0.8%, push 3.00 protect 0.00) | menu +46.8% (worse 0.8%) plan-built chosen in 100% of queues
+d=2 C=  1 n 2-12  none 3.106 | built +110.2% (worse 0.1%, push 1.23 protect 0.26) | menu +110.3% (worse 0.0%) plan-built chosen in 97% of queues
+d=2 C=  1 n 13-60 none 3.607 | built +262.2% (worse 2.7%, push 2.12 protect 0.05) | menu +263.2% (worse 0.5%) plan-built chosen in 64% of queues
+d=2 C=  2 n 2-12  none 5.418 | built +89.9% (worse 3.2%, push 1.37 protect 0.34) | menu +97.4% (worse 0.0%) plan-built chosen in 43% of queues
+d=2 C=  2 n 13-60 none 7.360 | built +204.2% (worse 2.8%, push 2.41 protect 0.12) | menu +213.4% (worse 0.2%) plan-built chosen in 9% of queues
+d=2 C=  3 n 2-12  none 6.981 | built +83.0% (worse 4.8%, push 1.53 protect 0.41) | menu +90.0% (worse 0.3%) plan-built chosen in 48% of queues
+d=2 C=  3 n 13-60 none 10.888 | built +167.3% (worse 3.4%, push 2.47 protect 0.22) | menu +180.4% (worse 0.1%) plan-built chosen in 6% of queues
+d=2 C=  4 n 2-12  none 8.003 | built +82.0% (worse 3.7%, push 1.61 protect 0.37) | menu +86.6% (worse 0.2%) plan-built chosen in 60% of queues
+d=2 C=  4 n 13-60 none 14.477 | built +139.1% (worse 3.0%, push 2.46 protect 0.42) | menu +147.9% (worse 0.2%) plan-built chosen in 11% of queues
+d=2 C=  5 n 2-12  none 8.750 | built +79.7% (worse 3.1%, push 1.67 protect 0.29) | menu +82.4% (worse 0.5%) plan-built chosen in 69% of queues
+d=2 C=  5 n 13-60 none 17.979 | built +117.6% (worse 3.3%, push 2.44 protect 0.47) | menu +123.1% (worse 0.3%) plan-built chosen in 15% of queues
+d=2 C=  6 n 2-12  none 9.152 | built +80.1% (worse 2.3%, push 1.73 protect 0.21) | menu +81.4% (worse 0.9%) plan-built chosen in 81% of queues
+d=2 C=  6 n 13-60 none 21.606 | built +98.7% (worse 3.5%, push 2.41 protect 0.53) | menu +102.7% (worse 0.8%) plan-built chosen in 25% of queues
+d=2 C=  8 n 2-12  none 9.412 | built +85.7% (worse 1.0%, push 1.89 protect 0.04) | menu +85.7% (worse 0.8%) plan-built chosen in 98% of queues
+d=2 C=  8 n 13-60 none 27.934 | built +77.4% (worse 5.1%, push 2.51 protect 0.47) | menu +78.3% (worse 2.5%) plan-built chosen in 49% of queues
+d=2 C= 10 n 2-12  none 9.451 | built +89.7% (worse 0.2%, push 1.92 protect 0.00) | menu +89.7% (worse 0.2%) plan-built chosen in 100% of queues
+d=2 C= 10 n 13-60 none 32.488 | built +70.4% (worse 5.0%, push 2.72 protect 0.27) | menu +70.4% (worse 4.2%) plan-built chosen in 78% of queues
+d=2 C= 20 n 2-12  none 9.451 | built +90.4% (worse 0.0%, push 1.92 protect 0.00) | menu +90.4% (worse 0.0%) plan-built chosen in 100% of queues
+d=2 C= 20 n 13-60 none 40.687 | built +67.1% (worse 0.5%, push 2.99 protect 0.01) | menu +67.1% (worse 0.5%) plan-built chosen in 100% of queues
+wrote /Users/yy3761/Desktop/Prove2Me/hannahs-project/rh/unit/report_data.json
+
+bonus 1, queues all (298), K=3
+  C=  1 all  full  78% none 3.301 | naive +75.4% [ 70] w0.0 | knaps +60.0% [ 56] w0.0 | kp_L +79.5% [ 74] w0.7 | prior +85.7% [ 80] w0.1 | oracl +107.2% [100] w0.0
+  C=  1 full full  78% none 3.726 | naive +79.4% [ 72] w0.0 | knaps +58.2% [ 53] w0.0 | kp_L +80.7% [ 73] w0.8 | prior +87.2% [ 79] w0.1 | oracl +110.9% [100] w0.0
+  C=  3 all  full  55% none 8.502 | naive +69.6% [ 79] w0.0 | knaps +69.6% [ 79] w0.0 | kp_L +68.4% [ 78] w0.2 | prior +69.8% [ 80] w0.1 | oracl +87.6% [100] w0.0
+  C=  3 full full  55% none 11.338 | naive +71.6% [ 76] w0.0 | knaps +71.6% [ 76] w0.0 | kp_L +70.0% [ 75] w0.4 | prior +71.6% [ 76] w0.1 | oracl +93.8% [100] w0.0
+  C=  4 all  full  48% none 10.523 | naive +65.2% [ 80] w0.0 | knaps +65.2% [ 80] w0.0 | kp_L +64.3% [ 79] w0.2 | prior +65.1% [ 80] w0.1 | oracl +81.5% [100] w0.0
+  C=  4 full full  48% none 14.920 | naive +65.7% [ 76] w0.0 | knaps +65.7% [ 76] w0.0 | kp_L +64.5% [ 74] w0.4 | prior +65.7% [ 76] w0.2 | oracl +86.7% [100] w0.0
+  C=  6 all  full  37% none 14.000 | naive +54.8% [ 79] w0.0 | knaps +54.8% [ 79] w0.0 | kp_L +54.6% [ 78] w0.1 | prior +54.7% [ 79] w0.1 | oracl +69.7% [100] w0.0
+  C=  6 full full  37% none 21.737 | naive +53.6% [ 75] w0.0 | knaps +53.6% [ 75] w0.0 | kp_L +53.2% [ 74] w0.3 | prior +53.5% [ 74] w0.1 | oracl +71.9% [100] w0.0
+  C= 10 all  full  21% none 18.419 | naive +45.7% [ 76] w0.0 | knaps +45.7% [ 76] w0.0 | kp_L +45.7% [ 76] w0.0 | prior +45.7% [ 76] w0.0 | oracl +60.2% [100] w0.0
+  C= 10 full full  21% none 31.851 | naive +40.6% [ 71] w0.0 | knaps +40.6% [ 71] w0.0 | kp_L +40.4% [ 71] w0.0 | prior +40.4% [ 71] w0.2 | oracl +56.9% [100] w0.0
+
+bonus 1, queues 2-5 (116), K=3
+  C=  1 all  full  45% none 2.417 | naive +27.6% [ 46] w0.0 | knaps +52.9% [ 88] w0.0 | kp_L +52.6% [ 87] w0.8 | prior +56.2% [ 93] w0.0 | oracl +60.1% [100] w0.0
+  C=  1 full full  45% none 3.200 | naive +16.3% [ 34] w0.0 | knaps +41.8% [ 86] w0.0 | kp_L +41.0% [ 84] w1.6 | prior +45.2% [ 93] w0.0 | oracl +48.7% [100] w0.0
+  C=  3 all  full   3% none 4.437 | naive +59.8% [ 95] w0.0 | knaps +59.8% [ 95] w0.0 | kp_L +59.8% [ 95] w0.0 | prior +60.6% [ 96] w0.1 | oracl +63.2% [100] w0.0
+  C=  3 full full   3% none 14.033 | naive +11.6% [ 87] w0.0 | knaps +11.6% [ 87] w0.0 | kp_L +11.6% [ 87] w0.0 | prior +12.6% [ 94] w1.7 | oracl +13.4% [100] w0.0
+  C=  4 all  full   0% none 4.539 | naive +65.9% [ 95] w0.0 | knaps +65.9% [ 95] w0.0 | kp_L +65.9% [ 95] w0.0 | prior +66.0% [ 95] w0.0 | oracl +69.6% [100] w0.0
+  C=  4 full full   0% none 27.495 | naive +46.3% [100] w0.0 | knaps +46.3% [100] w0.0 | kp_L +46.3% [100] w0.0 | prior +45.2% [ 98] w0.0 | oracl +46.3% [100] w0.0
+  C=  6 all  full   0% none 4.558 | naive +66.9% [ 94] w0.0 | knaps +66.9% [ 94] w0.0 | kp_L +66.9% [ 94] w0.0 | prior +66.9% [ 94] w0.0 | oracl +71.3% [100] w0.0
+  C= 10 all  full   0% none 4.558 | naive +66.9% [ 94] w0.0 | knaps +66.9% [ 94] w0.0 | kp_L +66.9% [ 94] w0.0 | prior +66.9% [ 94] w0.0 | oracl +71.3% [100] w0.0
+
+bonus 1, queues 6-12 (66), K=3
+  C=  1 all  full  96% none 4.318 | naive +57.3% [ 72] w0.0 | knaps +50.4% [ 63] w0.0 | kp_L +59.1% [ 74] w0.3 | prior +64.7% [ 81] w0.1 | oracl +79.5% [100] w0.0
+  C=  1 full full  96% none 4.374 | naive +56.4% [ 72] w0.0 | knaps +48.4% [ 62] w0.0 | kp_L +57.8% [ 74] w0.3 | prior +63.3% [ 81] w0.1 | oracl +77.9% [100] w0.0
+  C=  3 all  full  68% none 11.452 | naive +51.1% [ 82] w0.0 | knaps +51.1% [ 82] w0.0 | kp_L +51.1% [ 82] w0.1 | prior +51.6% [ 83] w0.1 | oracl +62.4% [100] w0.0
+  C=  3 full full  68% none 12.228 | naive +47.5% [ 81] w0.0 | knaps +47.5% [ 81] w0.0 | kp_L +47.5% [ 81] w0.1 | prior +47.9% [ 82] w0.2 | oracl +58.4% [100] w0.0
+  C=  4 all  full  46% none 14.091 | naive +49.9% [ 84] w0.0 | knaps +49.9% [ 84] w0.0 | kp_L +49.9% [ 84] w0.1 | prior +49.9% [ 84] w0.1 | oracl +59.6% [100] w0.0
+  C=  4 full full  46% none 16.498 | naive +41.1% [ 81] w0.0 | knaps +41.1% [ 81] w0.0 | kp_L +41.1% [ 81] w0.0 | prior +41.1% [ 81] w0.2 | oracl +50.7% [100] w0.0
+  C=  6 all  full  11% none 17.225 | naive +47.1% [ 80] w0.0 | knaps +47.1% [ 80] w0.0 | kp_L +47.1% [ 80] w0.0 | prior +47.0% [ 80] w0.0 | oracl +58.7% [100] w0.0
+  C=  6 full full  11% none 26.530 | naive +28.6% [ 81] w0.0 | knaps +28.6% [ 81] w0.0 | kp_L +28.6% [ 81] w0.0 | prior +28.1% [ 80] w0.0 | oracl +35.2% [100] w0.0
+  C= 10 all  full   0% none 18.051 | naive +49.1% [ 76] w0.0 | knaps +49.1% [ 76] w0.0 | kp_L +49.1% [ 76] w0.0 | prior +49.1% [ 76] w0.0 | oracl +64.3% [100] w0.0
+
+bonus 1, queues 13-60 (116), K=3
+  C=  1 all  full 100% none 3.607 | naive +119.8% [ 76] w0.0 | knaps +71.3% [ 45] w0.0 | kp_L +111.6% [ 71] w0.7 | prior +119.7% [ 76] w0.1 | oracl +157.6% [100] w0.0
+  C=  1 full full 100% none 3.608 | naive +119.8% [ 76] w0.0 | knaps +71.3% [ 45] w0.0 | kp_L +111.6% [ 71] w0.7 | prior +119.7% [ 76] w0.1 | oracl +157.6% [100] w0.0
+  C=  3 all  full  99% none 10.888 | naive +84.6% [ 75] w0.0 | knaps +84.6% [ 75] w0.0 | kp_L +82.3% [ 73] w0.5 | prior +84.5% [ 75] w0.0 | oracl +112.7% [100] w0.0
+  C=  3 full full  99% none 10.905 | naive +84.6% [ 75] w0.0 | knaps +84.6% [ 75] w0.0 | kp_L +82.2% [ 73] w0.5 | prior +84.4% [ 75] w0.0 | oracl +112.6% [100] w0.0
+  C=  4 all  full  97% none 14.477 | naive +73.4% [ 75] w0.0 | knaps +73.4% [ 75] w0.0 | kp_L +71.8% [ 74] w0.5 | prior +73.3% [ 75] w0.2 | oracl +97.4% [100] w0.0
+  C=  4 full full  97% none 14.483 | naive +73.3% [ 75] w0.0 | knaps +73.3% [ 75] w0.0 | kp_L +71.7% [ 73] w0.5 | prior +73.2% [ 75] w0.2 | oracl +97.7% [100] w0.0
+  C=  6 all  full  89% none 21.606 | naive +55.7% [ 75] w0.0 | knaps +55.7% [ 75] w0.0 | kp_L +55.3% [ 74] w0.3 | prior +55.7% [ 75] w0.2 | oracl +74.3% [100] w0.0
+  C=  6 full full  89% none 21.396 | naive +55.8% [ 74] w0.0 | knaps +55.8% [ 74] w0.0 | kp_L +55.3% [ 74] w0.3 | prior +55.8% [ 74] w0.2 | oracl +75.1% [100] w0.0
+  C= 10 all  full  53% none 32.488 | naive +41.7% [ 73] w0.0 | knaps +41.7% [ 73] w0.0 | kp_L +41.6% [ 73] w0.0 | prior +41.6% [ 73] w0.1 | oracl +57.3% [100] w0.0
+  C= 10 full full  53% none 31.851 | naive +40.6% [ 71] w0.0 | knaps +40.6% [ 71] w0.0 | kp_L +40.4% [ 71] w0.0 | prior +40.4% [ 71] w0.2 | oracl +56.9% [100] w0.0
+
+bonus 2, queues all (298), K=3
+  C=  1 all  full  78% none 3.301 | naive +141.7% [ 69] w0.0 | knaps +152.4% [ 74] w0.0 | kp_L +152.6% [ 74] w2.0 | prior +175.5% [ 86] w0.0 | oracl +205.1% [100] w0.0
+  C=  1 full full  78% none 3.726 | naive +153.9% [ 72] w0.0 | knaps +155.6% [ 72] w0.0 | kp_L +155.8% [ 72] w2.5 | prior +181.8% [ 85] w0.0 | oracl +215.1% [100] w0.0
+  C=  3 all  full  55% none 8.502 | naive +134.7% [ 86] w0.0 | knaps +134.7% [ 86] w0.0 | kp_L +134.1% [ 86] w0.1 | prior +135.2% [ 86] w0.1 | oracl +156.5% [100] w0.0
+  C=  3 full full  55% none 11.338 | naive +148.2% [ 84] w0.0 | knaps +148.2% [ 84] w0.0 | kp_L +147.2% [ 84] w0.2 | prior +148.4% [ 85] w0.1 | oracl +175.7% [100] w0.0
+  C=  4 all  full  48% none 10.523 | naive +119.2% [ 87] w0.0 | knaps +119.2% [ 87] w0.0 | kp_L +118.6% [ 86] w0.0 | prior +119.3% [ 87] w0.0 | oracl +137.1% [100] w0.0
+  C=  4 full full  48% none 14.920 | naive +130.6% [ 85] w0.0 | knaps +130.6% [ 85] w0.0 | kp_L +129.6% [ 84] w0.0 | prior +130.7% [ 85] w0.0 | oracl +153.7% [100] w0.0
+  C=  6 all  full  37% none 14.000 | naive +92.7% [ 86] w0.0 | knaps +92.7% [ 86] w0.0 | kp_L +92.3% [ 86] w0.0 | prior +92.7% [ 86] w0.0 | oracl +107.6% [100] w0.0
+  C=  6 full full  37% none 21.737 | naive +99.8% [ 85] w0.0 | knaps +99.8% [ 85] w0.0 | kp_L +99.2% [ 84] w0.1 | prior +99.8% [ 85] w0.0 | oracl +117.8% [100] w0.0
+  C= 10 all  full  21% none 18.419 | naive +69.6% [ 82] w0.0 | knaps +69.6% [ 82] w0.0 | kp_L +69.4% [ 82] w0.0 | prior +69.5% [ 82] w0.0 | oracl +84.4% [100] w0.0
+  C= 10 full full  21% none 31.851 | naive +69.4% [ 81] w0.0 | knaps +69.4% [ 81] w0.0 | kp_L +69.1% [ 81] w0.0 | prior +69.4% [ 81] w0.0 | oracl +85.5% [100] w0.0
+
+bonus 2, queues 2-5 (116), K=3
+  C=  1 all  full  45% none 2.417 | naive +33.1% [ 34] w0.0 | knaps +91.6% [ 95] w0.0 | kp_L +90.4% [ 94] w0.6 | prior +93.7% [ 97] w0.0 | oracl +96.4% [100] w0.0
+  C=  1 full full  45% none 3.200 | naive +21.5% [ 29] w0.0 | knaps +69.1% [ 92] w0.0 | kp_L +67.2% [ 90] w1.0 | prior +71.9% [ 96] w0.0 | oracl +74.7% [100] w0.0
+  C=  3 all  full   3% none 4.437 | naive +85.1% [ 97] w0.0 | knaps +85.1% [ 97] w0.0 | kp_L +85.1% [ 97] w0.0 | prior +85.9% [ 98] w0.2 | oracl +87.8% [100] w0.0
+  C=  3 full full   3% none 14.033 | naive +19.7% [ 92] w0.0 | knaps +19.7% [ 92] w0.0 | kp_L +19.7% [ 92] w0.0 | prior +19.3% [ 90] w1.7 | oracl +21.3% [100] w0.0
+  C=  4 all  full   0% none 4.539 | naive +91.5% [ 96] w0.0 | knaps +91.5% [ 96] w0.0 | kp_L +91.5% [ 96] w0.0 | prior +91.5% [ 96] w0.0 | oracl +95.4% [100] w0.0
+  C=  4 full full   0% none 27.495 | naive +46.3% [100] w0.0 | knaps +46.3% [100] w0.0 | kp_L +46.3% [100] w0.0 | prior +46.3% [100] w0.0 | oracl +46.3% [100] w0.0
+  C=  6 all  full   0% none 4.558 | naive +92.2% [ 94] w0.0 | knaps +92.2% [ 94] w0.0 | kp_L +92.2% [ 94] w0.0 | prior +92.1% [ 94] w0.0 | oracl +97.8% [100] w0.0
+  C= 10 all  full   0% none 4.558 | naive +92.2% [ 94] w0.0 | knaps +92.2% [ 94] w0.0 | kp_L +92.2% [ 94] w0.0 | prior +92.1% [ 94] w0.0 | oracl +97.8% [100] w0.0
+
+bonus 2, queues 6-12 (66), K=3
+  C=  1 all  full  96% none 4.318 | naive +91.1% [ 63] w0.0 | knaps +120.4% [ 83] w0.0 | kp_L +117.9% [ 81] w0.3 | prior +126.7% [ 87] w0.0 | oracl +145.7% [100] w0.0
+  C=  1 full full  96% none 4.374 | naive +90.1% [ 63] w0.0 | knaps +118.0% [ 82] w0.0 | kp_L +115.4% [ 81] w0.3 | prior +124.3% [ 87] w0.0 | oracl +143.2% [100] w0.0
+  C=  3 all  full  68% none 11.452 | naive +92.1% [ 88] w0.0 | knaps +92.1% [ 88] w0.0 | kp_L +92.1% [ 88] w0.0 | prior +92.7% [ 88] w0.0 | oracl +105.2% [100] w0.0
+  C=  3 full full  68% none 12.228 | naive +86.6% [ 87] w0.0 | knaps +86.6% [ 87] w0.0 | kp_L +86.6% [ 87] w0.0 | prior +86.9% [ 87] w0.1 | oracl +99.8% [100] w0.0
+  C=  4 all  full  46% none 14.091 | naive +82.8% [ 89] w0.0 | knaps +82.8% [ 89] w0.0 | kp_L +82.8% [ 89] w0.0 | prior +82.9% [ 89] w0.0 | oracl +92.7% [100] w0.0
+  C=  4 full full  46% none 16.498 | naive +71.4% [ 87] w0.0 | knaps +71.4% [ 87] w0.0 | kp_L +71.4% [ 87] w0.0 | prior +71.3% [ 87] w0.0 | oracl +81.8% [100] w0.0
+  C=  6 all  full  11% none 17.225 | naive +71.4% [ 86] w0.0 | knaps +71.4% [ 86] w0.0 | kp_L +71.4% [ 86] w0.0 | prior +71.4% [ 86] w0.0 | oracl +83.4% [100] w0.0
+  C=  6 full full  11% none 26.530 | naive +44.9% [ 85] w0.0 | knaps +44.9% [ 85] w0.0 | kp_L +44.9% [ 85] w0.0 | prior +44.9% [ 86] w0.0 | oracl +52.5% [100] w0.0
+  C= 10 all  full   0% none 18.051 | naive +70.8% [ 81] w0.0 | knaps +70.8% [ 81] w0.0 | kp_L +70.8% [ 81] w0.0 | prior +70.8% [ 81] w0.0 | oracl +87.6% [100] w0.0
+
+bonus 2, queues 13-60 (116), K=3
+  C=  1 all  full 100% none 3.607 | naive +248.9% [ 78] w0.0 | knaps +215.0% [ 67] w0.0 | kp_L +217.8% [ 68] w4.3 | prior +263.5% [ 83] w0.1 | oracl +318.5% [100] w0.0
+  C=  1 full full 100% none 3.608 | naive +248.9% [ 78] w0.0 | knaps +214.9% [ 67] w0.0 | kp_L +217.7% [ 68] w4.3 | prior +263.5% [ 83] w0.1 | oracl +318.5% [100] w0.0
+  C=  3 all  full  99% none 10.888 | naive +180.5% [ 84] w0.0 | knaps +180.5% [ 84] w0.0 | kp_L +179.1% [ 83] w0.2 | prior +180.8% [ 84] w0.0 | oracl +215.2% [100] w0.0
+  C=  3 full full  99% none 10.905 | naive +180.3% [ 84] w0.0 | knaps +180.3% [ 84] w0.0 | kp_L +179.0% [ 83] w0.2 | prior +180.6% [ 84] w0.0 | oracl +215.2% [100] w0.0
+  C=  4 all  full  97% none 14.477 | naive +148.1% [ 85] w0.0 | knaps +148.1% [ 85] w0.0 | kp_L +146.9% [ 84] w0.0 | prior +148.3% [ 85] w0.0 | oracl +174.8% [100] w0.0
+  C=  4 full full  97% none 14.483 | naive +148.8% [ 85] w0.0 | knaps +148.8% [ 85] w0.0 | kp_L +147.5% [ 84] w0.0 | prior +149.0% [ 85] w0.0 | oracl +175.8% [100] w0.0
+  C=  6 all  full  89% none 21.606 | naive +102.4% [ 85] w0.0 | knaps +102.4% [ 85] w0.0 | kp_L +101.9% [ 84] w0.1 | prior +102.4% [ 85] w0.0 | oracl +120.7% [100] w0.0
+  C=  6 full full  89% none 21.396 | naive +104.6% [ 85] w0.0 | knaps +104.6% [ 85] w0.0 | kp_L +104.0% [ 84] w0.1 | prior +104.6% [ 85] w0.0 | oracl +123.5% [100] w0.0
+  C= 10 all  full  53% none 32.488 | naive +66.0% [ 81] w0.0 | knaps +66.0% [ 81] w0.0 | kp_L +65.8% [ 81] w0.0 | prior +66.0% [ 81] w0.0 | oracl +81.6% [100] w0.0
+  C= 10 full full  53% none 31.851 | naive +69.4% [ 81] w0.0 | knaps +69.4% [ 81] w0.0 | kp_L +69.1% [ 81] w0.0 | prior +69.4% [ 81] w0.0 | oracl +85.5% [100] w0.0
+
+example: {"none": {"rec": [], "audits": [0, 3, 5], "dropped": [], "W": 1.9676835959462367, "time": 3.0, "promised": 0.0}, "naive": {"rec": [3, 5, 6], "audits": [3, 5, 6], "dropped": [0], "W": 2.327523713596953, "time": 3.0, "promised": 2.327523713596953}, "knapsack": {"rec": [3, 5, 6], "audits": [3, 5, 6], "dropped": [0], "W": 2.327523713596953, "time": 3.0, "promised": 2.327523713596953}, "stackelberg": {"rec": [6], "audits": [3, 5, 6], "dropped": [0], "W": 2.327523713596953, "time": 3.0, "promised": 0.7572771134331974}}

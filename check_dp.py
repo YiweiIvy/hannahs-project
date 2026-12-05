@@ -5,12 +5,13 @@ import engine as E, run_all as R
 queues = E.load(); shocks = E.test_shocks(queues)
 rng = np.random.default_rng(1); n_ok = n_tot = 0
 small = [q for q in queues if 5 <= len(q["u"]) <= 10]
-for q in [small[i] for i in rng.choice(len(small), 40, replace=False)]:
+for q in [small[i] for i in rng.choice(len(small), min(40, len(small)), replace=False)]:
     V = shocks[q["mi"]][:6]
     A, B = R.QueueBits(q["u"], q["c"]), R.QueueDP(q["u"], q["c"])
     for delta in (0.5, 2.0):
-        ra, rb = A.respond_all(V, delta, [12, 36, 90]), B.respond_all(V, delta, [12, 36, 90])
-        for C in (12, 36, 90):
+        CS = [E.CGRID[i] for i in (0, 3, 6)]
+        ra, rb = A.respond_all(V, delta, CS), B.respond_all(V, delta, CS)
+        for C in CS:
             # map lists: compare through item sets
             for j, s in enumerate(B.sl):
                 ja = A.pos[sum(1 << i for i in s)]

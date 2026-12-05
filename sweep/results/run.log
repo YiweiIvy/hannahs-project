@@ -1,0 +1,4 @@
+done rh/unit: 298 queues, 57216 sessions, 13s
+done rh: 298 queues, 57216 sessions, 73s
+done or: 1318 queues, 126528 sessions, 48s
+( P2M_GRAPH=rh/unit $PY sweep/run_sweep.py sweep/results/eq.npz && P2M_GRAPH=)  425.86s user 4.37s system 318% cpu 2:14.92 total

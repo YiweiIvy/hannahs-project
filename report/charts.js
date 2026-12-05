@@ -74,7 +74,7 @@ function lineChart(cfg) {
   const root = $(cfg.el); root.textContent = "";
   root.classList.add("chart");
   legend(root, cfg.series.map(x => ({ name: x.name, color: x.color, dash: x.dash })));
-  const W = 720, H = cfg.height || 340, m = { l: 52, r: cfg.rightPad || 138, t: 34, b: 48 };
+  const W = cfg.width || 720, H = cfg.height || 340, m = { l: 52, r: cfg.rightPad || 138, t: 34, b: 48 };
   const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": cfg.aria || "", tabindex: "0", class: "plot" }, root);
   const all = cfg.series.flatMap(x => x.values).filter(v => v !== null && isFinite(v));
   let lo = cfg.yMin !== undefined ? cfg.yMin : Math.min(0, ...all), hi = cfg.yMax !== undefined ? cfg.yMax : Math.max(...all);
@@ -156,7 +156,7 @@ function segBars(cfg) {
   cfg.rows.forEach(r => {
     const row = h("div", { class: "seg-row" }, box);
     const lab = h("div", { class: "seg-label" }, row); h("b", {}, lab, r.label); if (r.sub) h("span", {}, lab, r.sub);
-    const total = cfg.parts.reduce((a, p) => a + Math.max(0, r.values[p.key] || 0), 0);
+    const total = r.total || cfg.parts.reduce((a, p) => a + Math.max(0, r.values[p.key] || 0), 0);
     const track = h("div", { class: "seg-track" }, row);
     const bar = h("div", { class: "seg-bar", role: "img" }, track);
     bar.style.width = (cfg.scale === "share" ? 100 : (100 * total / max)) + "%";

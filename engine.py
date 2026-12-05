@@ -9,16 +9,26 @@ response to every list is found by enumeration (no heuristic anywhere).
 
 Real inputs:      U (PageRank on the PR #5 graph), c (Lean statement line counts), the queues.
 Simulated inputs: v (expert priorities), delta (bonus), C (time budget).
+
+The graph is chosen by the environment variable P2M_GRAPH. Unset, it is the Prove2Me OR graph in this folder.
+P2M_GRAPH=rh runs the same code on the Riemann atlas dependency network in rh/ (rh/unit: equal audit times).
+A graph folder holds data/, results/ and report_data.json; data/profile.json may set its budget grid.
 """
-import json, pathlib
+import json, os, pathlib
 import numpy as np
 
-DATA = pathlib.Path(__file__).resolve().parent / "data"
+ROOT = pathlib.Path(__file__).resolve().parent
+GRAPH = os.environ.get("P2M_GRAPH", "")
+HOME = ROOT / GRAPH if GRAPH else ROOT
+DATA = HOME / "data"
+RESULTS = str(HOME / "results") + "/"
 GIN = str(DATA / "graph_input.json")          # PageRank, theorem titles and mission queues from the PR #5 graph
 LINES = str(DATA / "statement_lines.json")    # Lean statement line count per theorem
+PROFILE = json.load(open(DATA / "profile.json")) if (DATA / "profile.json").exists() else {}
 SEED = 20261129          # same seed and draw order as the earlier replays
-REPS_TEST = 16           # simulated experts per queue that policies are scored on
+REPS_TEST = PROFILE.get("reps_test", 16)      # simulated experts per queue that policies are scored on
 REPS_TRAIN = 64          # separate simulated experts the "prior" policy is tuned on
+CGRID = PROFILE.get("budgets", [12, 18, 24, 36, 48, 60, 90, 120, 240])   # time budgets, in lines
 
 
 def load():

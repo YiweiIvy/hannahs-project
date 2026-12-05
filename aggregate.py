@@ -4,7 +4,8 @@ import numpy as np
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 import engine as E
 
-R = "results/"
+R = E.RESULTS
+OUT = str(E.HOME / "report_data.json")
 POL = ["none", "naive", "knapsack", "kp_L", "prior", "oracle"]
 
 
@@ -195,14 +196,14 @@ D["graph"] = {**{k: g["summary"][k] for k in ("graph_nodes_total", "edges_total"
               "goal_lowest": float(np.mean([q["u"][q["goal"]] <= q["u"].min() + 1e-12 for q in sel if q["goal"] >= 0])),
               "median_total_lines": float(np.median([q["c"].sum() for q in sel]))}
 
-json.dump(D, open("report_data.json", "w"))
-print("wrote report_data.json")
+json.dump(D, open(OUT, "w"))
+print("wrote", OUT)
 
 # ---------- console summary
 for delta in (1.0, 2.0):
     for tn in TIERS:
         print("\nbonus %g, queues %s (%d), K=3" % (delta, tn, D["tiers"][tn]))
-        for C in (12, 24, 36, 60, 120):
+        for C in [CG[i] for i in (0, 2, 3, 5, 7)]:
             for sn in ("all", "full"):
                 c = D["overall"].get("%g|%s|3|%d|%s" % (delta, tn, C, sn))
                 if not c:
@@ -212,7 +213,7 @@ for delta in (1.0, 2.0):
 
 # ---------- worked example: one simulated session on a real queue (appended to report_data.json)
 import run_all as RA
-EX = dict(mi=3602, t=3, delta=1.0, C=36, K=3)
+EX = E.PROFILE.get("example", dict(mi=3602, t=3, delta=1.0, C=36, K=3))
 q = queues[EX["mi"]]; shocks = E.test_shocks(queues)
 v = shocks[EX["mi"]][EX["t"]]
 Q = E.Queue(q["u"], q["c"], EX["K"]); Mb = Q.M > 0
@@ -233,5 +234,5 @@ so = int(Q.slates[lists["stackelberg"]])
 ex["without"] = {str(i): {"audits": np.flatnonzero(Mb[b[Q.pos[so & ~(1 << i)]]]).tolist(), "W": float(Wx[Q.pos[so & ~(1 << i)]])}
                  for i in range(Q.n) if (so >> i) & 1}
 D["example"] = ex
-json.dump(D, open("report_data.json", "w"))
+json.dump(D, open(OUT, "w"))
 print("\nexample:", json.dumps(ex["rows"]))

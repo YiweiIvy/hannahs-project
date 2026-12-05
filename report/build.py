@@ -109,6 +109,34 @@ l12 = OV(1, "13-60", 3, 12, "all"); l24 = OV(1, "13-60", 3, 24, "all")
 F.update(L12_naive=sgn(l12["naive"]["gain_pct"]), L12_kp=sgn(l12["knapsack"]["gain_pct"]), L12_prior=sgn(l12["prior"]["gain_pct"]), L12_or=sgn(l12["oracle"]["gain_pct"]),
          L24_naive=sgn(l24["naive"]["gain_pct"]), L24_kp=sgn(l24["knapsack"]["gain_pct"]), L24_prior=sgn(l24["prior"]["gain_pct"]), L24_or=sgn(l24["oracle"]["gain_pct"]))
 
+# ---- the threshold sweep against the exact optimum (sweep/)
+import sys
+sys.path.insert(0, str(here.parent))
+from sweep.section import section as sweep_section
+F.update(sweep_section(["or"]))
+
+# ---- reading guide: what the numbers mean, figure by figure
+C0, C2, C8 = D["C"][0], D["C"][2], D["C"][-1]
+t0, t8 = OV(1, "all", 3, C0, "all"), OV(1, "all", 3, C8, "all")
+F.update(rd_C0=str(C0), rd_C2=str(C2), rd_aud_0="%.1f" % t0["none"]["audits"], rd_full_0=pct(t0["full_share"]), rd_full_8=pct(t8["full_share"]),
+         rd_g_nv=sgn(t0["naive"]["gain_pct"]), rd_g_kp=sgn(t0["knapsack"]["gain_pct"]), rd_g_pr=sgn(t0["prior"]["gain_pct"]), rd_g_or=sgn(t0["oracle"]["gain_pct"]))
+se = lambda c, k: "%.1f ± %.1f" % (abs(100 * c["se"][k][0] / c["W0"]), 100 * c["se"][k][1] / c["W0"])
+big = OV(1, "13-60", 3, C0, "all"); x = big["se"]["knapsack-naive"]
+F.update(rd_d_kp_nv=se(t0, "knapsack-naive"), rd_d_pr_kp=se(t0, "prior-knapsack"), rd_d_noise=("−" if x[0] < 0 else "+") + se(big, "knapsack-naive"))
+assert abs(x[0]) < 2 * x[1] and abs(t0["se"]["prior-knapsack"][0]) > 4 * t0["se"]["prior-knapsack"][1], "reading guide: the examples of noise and of a real difference"
+assert t0["naive"]["gain_pct"] < t0["knapsack"]["gain_pct"] < t0["prior"]["gain_pct"] < t0["oracle"]["gain_pct"], "reading guide: the ladder is increasing"
+sg = D["single"]["1|%d|all" % C0]; sw_ = sg["swap_up"] + sg["swap_down"] + sg["swap_flat"]
+F.update(rd_ignored=pct(100 * sg["ignored"] / sg["n"]), rd_anyway=pct(100 * sg["anyway"] / sg["n"]), rd_changes=pct(100 * (sg["add"] + sw_) / sg["n"]),
+         rd_add=pct(100 * sg["add"] / (sg["add"] + sw_)), rd_swap_up=pct(100 * sg["swap_up"] / sw_), rd_swap_down=pct(100 * sg["swap_down"] / sw_))
+fc = OV(1, "all", 3, C2, "full"); nv_, or_ = fc["naive"], fc["oracle"]
+F.update(rd_promised="%.2f" % nv_["promised"], rd_net="%.2f" % nv_["net"], rd_deliver=pct(100 * nv_["net"] / nv_["promised"]),
+         rd_p_ignored=pct(100 * nv_["ignored_u"] / nv_["promised"]), rd_p_anyway=pct(100 * nv_["anyway"] / nv_["promised"]),
+         rd_p_cancel=pct(100 * max(0, nv_["displaced"] - nv_["new_unrec"]) / nv_["promised"]),
+         rd_nrec_nv="%.2f" % nv_["nrec"], rd_new_nv="%.2f" % nv_["n_rec_new"], rd_any_nv="%.2f" % nv_["n_rec_anyway"], rd_ign_nv="%.2f" % nv_["n_rec_ignored"],
+         rd_nrec_or="%.2f" % or_["nrec"], rd_new_or="%.2f" % or_["n_rec_new"])
+Lc = D["lists"]["cells"]["n>=6|2|%d|all" % C0]["top1"]
+F.update(rd_top1_k1=pct(100 * Lc[1]), rd_top1_k6=pct(100 * Lc[6]))
+
 def fill(t):
     return re.sub(r"\{\{(\w+)\}\}", lambda m: F.get(m.group(1), "[" + m.group(1) + "]"), t)
 TEXT = {k: fill(v) for k, v in json.load(open(here / "text.json")).items()} if (here / "text.json").exists() else {}

@@ -247,6 +247,17 @@ table.tbl tbody th { font-weight: 600; }
 .chart { min-width: 0; }
 figure { overflow: hidden; }
 
+/* reading guide */
+.howto { border-left: 3px solid var(--axis); background: var(--wash); border-radius: 0 8px 8px 0; padding: 10px 16px; margin: -6px 0 22px; max-width: 86ch; }
+.howto .lab { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 4px; }
+.howto p { margin: 0; max-width: none; font-size: 14.5px; line-height: 1.55; }
+dl.terms { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 10px 20px; max-width: 96ch; margin: 10px 0 0; }
+dl.terms dt { font-weight: 600; }
+dl.terms dd { margin: 0; font-size: 15px; line-height: 1.55; }
+#read .card ul { margin: 6px 0 10px; padding-left: 20px; }
+#read .card p, #read .card li { font-size: 15px; line-height: 1.55; max-width: none; }
+@media (max-width: 760px) { dl.terms { grid-template-columns: 1fr; gap: 2px 0; } dl.terms dd { margin-bottom: 10px; } }
+
 </style>
 </head>
 <body>
@@ -258,8 +269,8 @@ figure { overflow: hidden; }
   <p class="deck">Three models of an expert's time, tested on Prove2Me's formalization graph.</p>
   <div class="byline">Shuze Chen and Yiwei Yu · course project, 4 December 2026</div>
   <nav class="toc" aria-label="Contents">
-    <a href="#models">Three models</a><a href="#example">One real queue</a><a href="#naive">Step 1: naive</a><a href="#knapsack">Step 2: knapsack</a>
-    <a href="#stackelberg">Step 3: Stackelberg</a><a href="#effect">Effect on the real graph</a><a href="#implement">Implementation</a><a href="#method">Method</a><a href="#verdict">For Tuesday</a>
+    <a href="#read">How to read it</a><a href="#models">Three models</a><a href="#example">One real queue</a><a href="#naive">Step 1: naive</a><a href="#knapsack">Step 2: knapsack</a>
+    <a href="#stackelberg">Step 3: Stackelberg</a><a href="#effect">Effect on the real graph</a><a href="#sweep">A fast algorithm</a><a href="#implement">Implementation</a><a href="#method">Method</a><a href="#verdict">For Tuesday</a>
   </nav>
 </header>
 
@@ -318,6 +329,18 @@ figure { overflow: hidden; }
   <div><span class="chip real">Real graph</span><br>Prove2Me's OR Formalization Drive after the PR #5 cleanup: 56,618 nodes, 110,372 links, PageRank, 1,318 review queues, Lean statement lengths.</div>
   <div><span class="chip sim">Simulated experts</span><br>Expert priorities, the strength of a recommendation and time budgets. No expert behavior has been observed yet. Every percentage below depends on these.</div>
 </div>
+
+<!-- ================================================================== -->
+<section id="read">
+  <div class="step">Before the results</div>
+  <h2>How to read this report</h2>
+  <div class="cols">
+    <div class="card"><h3>What a recommendation does</h3><p>The expert has a queue of theorems, a time budget, and their own priorities. They choose a <b>set</b> of audits, as many as fit their time, not a single one. At the tightest budget (12 lines) an unguided expert completes 0.8 audits per session; at the slackest, nearly everything they want.</p><p>A recommendation adds a bonus <var>δ</var> to how much the expert wants one theorem. The expert then chooses their set again. For a recommended theorem one of three things happens:</p><ul><li><b>It is added.</b> The expert had time left, so it goes in on top of what they planned.</li><li><b>It is swapped in.</b> The calendar was full, so it goes in and one or more planned audits come out. The value of the recommendation is what came in minus what went out.</li><li><b>Nothing changes.</b> The expert does not take it up, or was going to audit it anyway.</li></ul><p>The platform is scored on the total PageRank of the audits completed. PageRank measures how much of the graph rests on a theorem.</p></div>
+    <div class="card"><h3>The two extremes, and the middle</h3><p><b>Naive is exactly right when time is free.</b> If the expert has time for everything, nothing is ever pushed out. Every recommendation can only add, so the best list is simply the most valuable theorems. That is the naive list (Proposition 1 below).</p><p><b>Knapsack is exactly right when a recommendation is an order.</b> “An order” is the limit of a very large bonus: the expert audits every recommended theorem that fits, before anything of their own. The platform is then filling the expert's calendar itself, so the best list is the most valuable set that fits the time. That is the knapsack list, provided that set has no more entries than the list may have (Proposition 2 below).</p><p>Real sessions are in between: time is limited, and a recommendation is a nudge the expert can decline. The Stackelberg list is the one computed for that middle case.</p></div>
+  </div>
+  <h3>What the numbers mean</h3>
+  <dl class="terms"><dt>Gain</dt><dd>The percent increase in audited PageRank compared with showing no list. At the tightest budget the four lists gain +28%, +30%, +34% and +39%. Higher is better. Zero means the list changed nothing.</dd><dt>Points</dt><dd>A difference between two gains. Knapsack +30% against naive +28% is a difference of 1.7 ± 0.6 points. Compare it with the gain itself: a few points on a gain of thirty is small.</dd><dt>±</dt><dd>The standard error of a difference, from giving the same simulated experts both lists. A difference several times its standard error is real (3.4 ± 0.4 is). One about as large as its standard error is noise (−1.3 ± 1.8 is).</dd><dt>Tight and slack budgets</dt><dd>Nine time budgets, from 12 to 240 lines. At the tightest the expert's calendar is full in 81% of sessions; at the slackest in 2%. “Full” means the expert wants to audit more than they have time for, so any new audit pushes one out.</dd><dt>Strength <var>δ</var></dt><dd>How much a recommendation adds to the expert's own priority for a theorem. 0.25 is a weak nudge, 4 a strong one, and “order” is the limit where the expert always complies.</dd><dt>Promise and delivery</dt><dd>The promise is the PageRank of what a list recommends. The delivery is how much audited PageRank actually rises. Delivery as a share of the promise would be 100% if every recommendation were a new audit that pushed nothing out.</dd><dt>Same information, and knowing the expert</dt><dd>“Stackelberg, same information” knows what the knapsack knows: the queue, the time budget, and how experts respond on average. “Stackelberg” with no qualifier knows this expert's priorities. Nobody has that in practice; it is the ceiling.</dd></dl>
+</section>
 
 <!-- ================================================================== -->
 <section id="models">
@@ -387,6 +410,7 @@ figure { overflow: hidden; }
     <div id="fig-top1"></div>
     <figcaption>590 real queues with at least 6 candidates, 16 simulated experts each. Length 0 is no recommendation.</figcaption>
   </figure>
+  <div class="howto"><div class="lab">How to read this</div><p>Follow one line from left to right. At 1 the queue's most valuable theorem is the only recommendation; further right it shares the list with more entries. A line that falls means the other entries are taking the expert's time away from the best one. At the tightest budget it falls from 51% to 19% as one of six. A flatter line (a slacker budget) means there is more time for all of them, so less competes.</p></div>
 
   <figure>
     <div class="fig-title">The stronger the recommendation, the shorter the best list.</div>
@@ -415,6 +439,7 @@ figure { overflow: hidden; }
     <div id="fig-cross"></div>
     <figcaption>1,193 real queues with 2 to 12 candidates. The dashed line is a Stackelberg list that knows only the distribution of priorities, the same information the knapsack has. It chooses its length for the nudge it has and stays above both.</figcaption>
   </figure>
+  <div class="howto"><div class="lab">How to read this</div><p>100% is the gain of the best possible list for each expert. A line near 100% leaves nothing on the table. Left is a weak nudge, right is an order. The knapsack line reaches 100% at the right end: that is the proved extreme. Where the naive line is above the knapsack line, the naive list is doing better.</p></div>
   <p>Our proposal's version of the knapsack tried to handle this with a fixed take-up probability <var>L<sub>i</sub></var> per theorem: maximize Σ<var>L<sub>i</sub>U<sub>i</sub></var> subject to Σ<var>L<sub>i</sub>c<sub>i</sub></var> ≤ <var>C</var>. We gave it the best possible input, take-up rates measured in the simulation itself. It made little difference: at budgets of 12, 24 and 60 lines its gain was +30.5%, +32.5% and +35.6% against +30.2%, +33.2% and +35.7% for the plain knapsack, and it lowered value in 1.1% of sessions against 0.1%. Take-up is not a property of a theorem. It depends on what else is recommended and on what the expert has to give up.</p>
 
   <h3>Blind spot 2: the calendar is not blank</h3>
@@ -425,6 +450,7 @@ figure { overflow: hidden; }
     <div id="fig-promise"></div>
     <figcaption>12,760 full-calendar sessions on 1,318 real queues. Cancelled value is the PageRank of dropped audits, net of any unrecommended audit that filled the gap. Real gain is the change in total audited PageRank.</figcaption>
   </figure>
+  <div class="howto"><div class="lab">How to read this</div><p>Each bar is everything a list recommended, as PageRank, split by what became of it. Only the blue part is gain. The naive list recommends 2.59 PageRank per session: 58% is not audited, 23% would have been audited without the list, 8% is cancelled by the audits the expert dropped to make room, and 11% is real gain (+0.28). A short blue part means the list looks far better on paper than it is.</p></div>
 
   <div class="conclusion"><div class="lab">Conclusion <span class="chips"><span class="chip real">Real graph</span><span class="chip sim">Simulated experts</span></span></div>
     <p>The knapsack answers the question "what should fill this expert's time?" The platform cannot fill the expert's time. It can only shift it, and the size of the shift depends on <var>δ</var> and on the plan already in place. A list that is optimal to execute is not optimal to recommend.</p></div>
@@ -441,6 +467,7 @@ figure { overflow: hidden; }
     <div id="fig-single"></div>
     <figcaption>147,968 single recommendations per row (1,318 queues, 16 experts, every theorem). As the budget grows, swaps give way to additions and the naive model's arithmetic becomes correct.</figcaption>
   </figure>
+  <div class="howto"><div class="lab">How to read this</div><p>Here every theorem of every queue is recommended alone, once, and we record what the expert does. In the top row (tightest budget) 74% of recommendations are not taken up and 11% land on an audit that was already planned. The remaining 16% change something, and only 18% of those add an audit in free time; the rest are swaps. Compare the two swap segments: 39% of swaps raise audited value and 38% lower it. These are all theorems, not only the high-PageRank ones a real list would choose, which is what “unaimed” means. Going down the rows time gets slacker, and pure additions take over.</p></div>
   <p>An unaimed swap is close to a coin flip. The recommended theorem replaces one the expert chose by their own priorities, and in this simulation those are unrelated to PageRank. The platform gains <var>U<sub>b</sub></var> and loses the value of an ordinary planned audit. Inside most Prove2Me queues PageRank is nearly flat, so the two almost cancel. That is why the lists in Step 2 keep so little of what they promise.</p>
   <p>The naive and knapsack lists do not choose which side of the coin they get. The Stackelberg list does, and it shows in how each list spends its recommendations.</p>
   <figure>
@@ -449,6 +476,7 @@ figure { overflow: hidden; }
     <div id="fig-recs"></div>
     <figcaption>The Stackelberg row is the shortest list that reaches the optimum. A recommendation on an audit already planned is wasted in the naive and knapsack lists. In the Stackelberg list it is deliberate: it keeps a valuable audit in the plan while another recommendation pushes a less valuable one out.</figcaption>
   </figure>
+  <div class="howto"><div class="lab">How to read this</div><p>Each bar is the recommendations one list makes in a session, counted, not weighted. The naive list makes 2.97: 0.51 bring in a new audit, 0.75 land on an audit already planned, 1.71 are not taken up. The Stackelberg list makes 0.83, and 0.77 of them bring in a new audit. A short bar that is nearly all blue is a list that recommends little and wastes almost nothing.</p></div>
 
   <h3>Where each model works</h3>
   <p>Propositions 1 and 2 put the naive model at one edge of the map (abundant time) and the knapsack at another (a recommendation that cannot be refused). The simulation on real queues fills in the interior. Each panel below is one step of the argument: add the budget, add the response, add knowledge of the expert.</p>
@@ -460,6 +488,7 @@ figure { overflow: hidden; }
     </div>
     <figcaption>1,193 real queues with 2 to 12 candidates. Left: orange cells are settings where the naive list beats the knapsack. Middle: the same-information list is chosen on 256 simulated experts, so values within half a point of zero are estimation noise. Right: zero in the bottom-left corner, where the knapsack is already optimal (Proposition 2).</figcaption>
   </figure>
+  <div class="howto"><div class="lab">How to read this</div><p>Each cell is a difference between two lists in points of gain, for one strength of the nudge (row) and one time budget (column, tight on the left). A darker cell is a larger difference; 0 means the two lists do equally well. In the first panel the bottom-left corner (an order, tight time) is where the knapsack list is furthest ahead of the naive list, and the right-hand columns (slack time) are near 0 because both lists equal the best one there. A negative cell at the top left is the knapsack list behind the naive list under a weak nudge. The third panel is darkest: knowing the expert adds more than either model.</p></div>
 
   <h3>How much is the model, and how much is information?</h3>
   <p>The Stackelberg optimum uses the expert's priorities, which no platform observes. To separate the model from the information we ran two Stackelberg lists that know less.</p>
@@ -473,6 +502,7 @@ figure { overflow: hidden; }
     <div id="fig-ladder"></div>
     <figcaption>21,088 simulated sessions. The calendar is full in 61% of sessions at 24 lines and in 6% at 120. The plan-aware list is a simple rule tuned on separate simulated experts, so it is a lower bound on what the plan is worth. It lowered audited value in 1.2% of sessions at 24 lines and 0.9% at 120.</figcaption>
   </figure>
+  <div class="howto"><div class="lab">How to read this</div><p>Read each group from top to bottom as a ladder: each bar adds one thing the platform knows. The step from the knapsack to “same information” is what modeling the expert's response adds. The step to “sees the plan” is what the cheapest piece of information adds. The last step is the rest of what there is to know. When time is tight the plan bar is no longer than the one above it; when time is slack it covers most of the remaining distance.</p></div>
   <p>The plan answers one question and not the other. It shows what is already covered, so the platform stops spending recommendations on audits that would happen anyway. With slack time that is the whole problem, and the plan-aware list recommends only theorems outside the plan in 98% of queues. The plan does not show what the expert would give up. With tight time that is the whole problem: every push evicts something, and the plan does not say which planned audit is nearest the edge. There the plan-aware list falls back on a naive or knapsack list in 58% of queues and gains +35%, the same as the list that never saw the plan (+35%).</p>
 
   <div class="conclusion"><div class="lab">Conclusion <span class="chips"><span class="chip proved">Proved</span><span class="chip real">Real graph</span><span class="chip sim">Simulated experts</span></span></div>
@@ -490,6 +520,7 @@ figure { overflow: hidden; }
     <div id="fig-overall"></div>
     <figcaption>21,088 simulated sessions on real queues; every list is scored on the same sessions. Standard errors of the gains, with queues as clusters, are below 2.2 percentage points. Differences between lists are paired and tighter: at 24 lines the knapsack is 2.9 ± 0.3 points above the naive list and the same-information Stackelberg list 1.7 ± 0.2 above the knapsack.</figcaption>
   </figure>
+  <div class="howto"><div class="lab">How to read this</div><p>Left is the tightest budget, right the slackest. The vertical distance between two lines is their difference in points. The naive and knapsack lines differ only at the left and merge as time gets slack, because with free time they recommend the same thing. The line of the list that sees the expert's plan rises away from them as time gets slack. The top line knows this expert's priorities and stays above the others at every budget: it is the ceiling.</p></div>
 
   <div class="tbl-wrap"><table class="tbl" id="tier-table">
     <thead><tr><th rowspan="2">Queue size (queues)</th><th rowspan="2">Budget,<br>lines</th><th rowspan="2">Calendar<br>full</th><th rowspan="2">Naive</th><th rowspan="2">Knapsack</th><th colspan="3" class="grp">Stackelberg</th><th rowspan="2">Sessions made worse, %<br>naive / knapsack / plan</th></tr><tr><th>same information</th><th>sees the plan</th><th>knows priorities</th></tr></thead>
@@ -507,6 +538,26 @@ figure { overflow: hidden; }
   <div class="conclusion"><div class="lab">Conclusion <span class="chips"><span class="chip real">Real graph</span><span class="chip sim">Simulated experts</span></span></div>
     <p>In this simulation, recommending anything sensible raises audited PageRank by about a third. Respecting the budget adds 2.9 ± 0.3 points at a 24-line budget, and modeling the response another 1.7 ± 0.2. Both differences are measured on the same sessions and are reliable. Both are small. Knowing the individual expert is worth more than the two together: +42% against +35%.</p>
     <p>The models separate most where value is unequal inside a queue. In the 125 queues with 13 or more candidates, at a 12-line budget, the gains are +43% (naive), +42% (knapsack), +48% (Stackelberg, same information) and +66% (Stackelberg). Most Prove2Me queues are short and flat. The median queue has 5 theorems, and in queues of 2 to 5 the top theorem has 1.07 times the PageRank of the median one. In such a queue it matters that the expert audits something, and it matters little which.</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section id="sweep">
+  <div class="step">Computing the list</div>
+  <h2>A fast algorithm for the best list keeps 75% to 95% of the gain on this graph</h2>
+  <p>Both reports find the best list by trying every list of at most three entries and solving the expert's response to each one exactly. That is exact and slow: a queue of sixty has more than thirty thousand such lists. A faster method is the <b>threshold sweep</b>. Rank the expert's candidates by how much the expert wants them per unit of time. Guess a cutoff: the candidates above it are the ones the expert will audit. Some are above the cutoff already and take up time. Some are below it and a recommendation would lift them above. Choose the most valuable of those that fit the time left over, which is an ordinary knapsack. Repeat for every cutoff that changes the picture: at most 2<var>n</var> + 1 of them for a queue of <var>n</var>. Keep the best list found.</p><p>We ran the sweep on the same queues and the same simulated experts and compared it with the exact answer. “Sweep” takes the list the method itself rates highest. “Sweep, re-simulated” gives every candidate list to the exact expert and keeps the best.</p><p><b>When time is tight the sweep is not close.</b> At 12 lines it keeps 75% of the best gain, a shortfall of 9.7 ± 0.4 points. With slack time it keeps 95%. Long queues lose more: 16.6 ± 1.3 points in queues of 13 to 60 at the tightest budget. Re-simulating the candidates adds only 2 to 4 points of gain kept, because the best list is often not among them.</p><p><b>With equal audit times the sweep is exact.</b> This graph has no such run. The companion study on a second graph has one, and there the sweep returns a best list in every session.</p>
+  <div class="tbl-wrap" style="margin-bottom:8px"><table class="tbl" id="sweep-table">
+    <thead><tr><th class="l">Run</th><th>Budget</th><th>Calendar<br>full</th><th>Exact</th><th>Sweep</th><th>Sweep,<br>re-simulated</th><th>Gain kept</th><th>Sessions at<br>the optimum</th><th>Lists examined</th></tr></thead>
+    <tbody>
+<tr><th scope="row" class="l" rowspan="3">Prove2Me OR graph</th><td style="text-align:left">12 lines</td><td>81%</td><td>+39.5%</td><td>+28.1%</td><td>+29.8%</td><td><b>75%</b></td><td>91%</td><td>2 of 439</td></tr>
+<tr><td style="text-align:left">24 lines</td><td>61%</td><td>+42.2%</td><td>+34.2%</td><td>+35.7%</td><td><b>85%</b></td><td>88%</td><td>4 of 439</td></tr>
+<tr><td style="text-align:left">60 lines</td><td>21%</td><td>+49.6%</td><td>+46.1%</td><td>+46.9%</td><td><b>95%</b></td><td>91%</td><td>7 of 439</td></tr>
+    </tbody>
+    <caption><var>δ</var> = 1, at most 3 recommendations, all queues of 2 to 60 candidates, 63,264 simulated sessions in this table. Budgets are the tightest, third and sixth of each run.</caption>
+  </table></div>
+  <div class="howto" style="margin-top:14px"><div class="lab">How to read this</div><p>“Exact” is the gain of the best possible list. “Gain kept” is the sweep's gain as a share of it: 100% means nothing is lost. “Sessions at the optimum” is how often the sweep's list is exactly as good as the best one; it can be high while the gain kept is low, because in many sessions no list helps and any list ties. “Lists examined” is how many distinct lists the sweep looks at, against how many exist.</p></div>
+  <p><b>Why it falls short.</b> The sweep assumes the expert takes candidates in order of value per unit of time until time runs out. Our expert solves their own knapsack exactly, and with unequal audit times the two differ: the expert may skip a long audit above the cutoff and fit a short one below it. So the value the sweep expects a list to secure is not always secured: it holds in 96% of sessions at the tightest OR budget and in as few as 80% for long queues.</p><p><b>Do not compare it with the naive and knapsack lists.</b> The sweep knows this expert's priorities, as the exact optimum does. The simple lists know nothing about the expert. Even with that advantage, at the tightest OR budget the re-simulated sweep gains +29.8%, no more than the knapsack list (+30.2%).</p><p><b>What it buys is speed.</b> In OR queues of 13 to 60 the exact method scores about 4,145 lists per expert. The sweep examines 3 to 11.</p>
+  <div class="conclusion"><div class="lab">Conclusion <span class="chips"><span class="chip real">Real graph</span><span class="chip sim">Simulated experts</span></span></div>
+    <p>On this graph, with line counts as audit time, the fast method gives up between 5% and 25% of the best gain, most when time is tight and queues are long. It is exact when audits take equal time. A platform that uses it with unequal times needs a better set of candidate lists.</p></div>
 </section>
 
 <!-- ================================================================== -->
@@ -692,7 +743,7 @@ function lineChart(cfg) {
   const root = $(cfg.el); root.textContent = "";
   root.classList.add("chart");
   legend(root, cfg.series.map(x => ({ name: x.name, color: x.color, dash: x.dash })));
-  const W = 720, H = cfg.height || 340, m = { l: 52, r: cfg.rightPad || 138, t: 34, b: 48 };
+  const W = cfg.width || 720, H = cfg.height || 340, m = { l: 52, r: cfg.rightPad || 138, t: 34, b: 48 };
   const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": cfg.aria || "", tabindex: "0", class: "plot" }, root);
   const all = cfg.series.flatMap(x => x.values).filter(v => v !== null && isFinite(v));
   let lo = cfg.yMin !== undefined ? cfg.yMin : Math.min(0, ...all), hi = cfg.yMax !== undefined ? cfg.yMax : Math.max(...all);
@@ -774,7 +825,7 @@ function segBars(cfg) {
   cfg.rows.forEach(r => {
     const row = h("div", { class: "seg-row" }, box);
     const lab = h("div", { class: "seg-label" }, row); h("b", {}, lab, r.label); if (r.sub) h("span", {}, lab, r.sub);
-    const total = cfg.parts.reduce((a, p) => a + Math.max(0, r.values[p.key] || 0), 0);
+    const total = r.total || cfg.parts.reduce((a, p) => a + Math.max(0, r.values[p.key] || 0), 0);
     const track = h("div", { class: "seg-track" }, row);
     const bar = h("div", { class: "seg-bar", role: "img" }, track);
     bar.style.width = (cfg.scale === "share" ? 100 : (100 * total / max)) + "%";

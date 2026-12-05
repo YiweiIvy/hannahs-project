@@ -237,3 +237,14 @@ table.tbl thead th.grp { text-align: center; border-bottom: 1px solid var(--axis
 table.tbl tbody th { font-weight: 600; }
 .chart { min-width: 0; }
 figure { overflow: hidden; }
+
+/* reading guide */
+.howto { border-left: 3px solid var(--axis); background: var(--wash); border-radius: 0 8px 8px 0; padding: 10px 16px; margin: -6px 0 22px; max-width: 86ch; }
+.howto .lab { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 4px; }
+.howto p { margin: 0; max-width: none; font-size: 14.5px; line-height: 1.55; }
+dl.terms { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 10px 20px; max-width: 96ch; margin: 10px 0 0; }
+dl.terms dt { font-weight: 600; }
+dl.terms dd { margin: 0; font-size: 15px; line-height: 1.55; }
+#read .card ul { margin: 6px 0 10px; padding-left: 20px; }
+#read .card p, #read .card li { font-size: 15px; line-height: 1.55; max-width: none; }
+@media (max-width: 760px) { dl.terms { grid-template-columns: 1fr; gap: 2px 0; } dl.terms dd { margin-bottom: 10px; } }

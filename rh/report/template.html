@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Same Study on a Second Graph</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">Prove2Me audit recommendation · replication on a second graph</div>
+  <h1>The same study on a second graph</h1>
+  <p class="deck">Every run of <i>What a Recommendation Displaces</i>, repeated with the OR graph swapped for the dependency network of the Riemann Hypothesis Atlas.</p>
+  <div class="byline">Shuze Chen and Yiwei Yu · course project, 5 December 2026</div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#scorecard">Scorecard</a><a href="#read">How to read it</a><a href="#graphs">Two graphs</a><a href="#naive">Step 1: naive</a><a href="#knapsack">Step 2: knapsack</a>
+    <a href="#stackelberg">Step 3: Stackelberg</a><a href="#effect">Overall effect</a><a href="#equal">Equal audit times</a><a href="#length">List length</a><a href="#sweep">A fast algorithm</a><a href="#method">Method</a><a href="#verdict">Verdict</a>
+  </nav>
+</header>
+
+<p>The first study compared three recommenders on Prove2Me's OR Formalization Drive: {{or_nodes}} nodes, results drawn from many papers. Its weakest point was the graph. Inside most OR queues PageRank is nearly flat, so it matters little which theorem an expert audits, and every model looked about as good as the next.</p>
+<p>This report changes one thing. The graph is now the dependency network shown by the Riemann Hypothesis Atlas: {{decl}} declarations and {{refs}} references of one proposed Lean proof. It is about ninety times smaller, it is one connected argument, and value inside its queues is far from flat. The model, the lists, the simulated experts and the code are the ones from the first study. We use only the network: which declaration references which, and how long each one is. Nothing here bears on whether the proof is correct.</p>
+
+<div class="pitch" id="answer">
+  <div class="lab">Short answer</div>
+  {{answer}}
+</div>
+
+<h3 style="margin-top:30px" id="scorecard">Scorecard: the first study's five findings on the new graph</h3>
+<div class="tbl-wrap"><table class="tbl" id="score-table">
+  <thead><tr><th class="l">Finding of the first study</th><th class="l">OR graph</th><th class="l">Atlas network</th><th class="l">Verdict</th></tr></thead>
+  <tbody>
+    <tr><th scope="row" class="l">1. Each simple model is exactly optimal at one extreme.</th><td class="l">{{sc1_or}}</td><td class="l">{{sc1_rh}}</td><td class="l"><span class="vd {{sc1_cls}}">{{sc1_v}}</span></td></tr>
+    <tr><th scope="row" class="l">2. Between the extremes they err in opposite directions.</th><td class="l">{{sc2_or}}</td><td class="l">{{sc2_rh}}</td><td class="l"><span class="vd {{sc2_cls}}">{{sc2_v}}</span></td></tr>
+    <tr><th scope="row" class="l">3. Neither looks at what the expert already planned.</th><td class="l">{{sc3_or}}</td><td class="l">{{sc3_rh}}</td><td class="l"><span class="vd {{sc3_cls}}">{{sc3_v}}</span></td></tr>
+    <tr><th scope="row" class="l">4. The Stackelberg list is short and it aims the swap.</th><td class="l">{{sc4_or}}</td><td class="l">{{sc4_rh}}</td><td class="l"><span class="vd {{sc4_cls}}">{{sc4_v}}</span></td></tr>
+    <tr><th scope="row" class="l">5. The ranking is naive, knapsack, Stackelberg, and most of the gap is information.</th><td class="l">{{sc5_or}}</td><td class="l">{{sc5_rh}}</td><td class="l"><span class="vd {{sc5_cls}}">{{sc5_v}}</span></td></tr>
+  </tbody>
+  <caption>Both columns come from the same code. Budgets are matched on how often the expert's calendar is full, not on line counts (see Method). <var>δ</var> = 1 and at most 3 recommendations unless a row says otherwise.</caption>
+</table></div>
+
+<div class="evidence">
+  <div><span class="chip real">Real graph</span><br>The atlas's dependency network: {{decl}} declarations, {{refs}} references, source line ranges. PageRank and the review queues are computed from it, as they were for the OR graph.</div>
+  <div><span class="chip proved">Proved</span><br>Propositions 1 to 3 of the first study hold for any graph and any audit times. The solver cross-check was rerun on the atlas queues.</div>
+  <div><span class="chip sim">Simulated experts</span><br>Expert priorities, the strength of a recommendation and time budgets, exactly as in the first study. No expert behavior has been observed on either graph.</div>
+</div>
+
+<!-- ================================================================== -->
+<section id="read">
+  <div class="step">Before the results</div>
+  <h2>How to read this report</h2>
+  <div class="cols">
+    <div class="card"><h3>What a recommendation does</h3>{{read_model}}</div>
+    <div class="card"><h3>The two extremes, and the middle</h3>{{read_extremes}}</div>
+  </div>
+  <h3>What the numbers mean</h3>
+  {{read_terms}}
+</section>
+
+<!-- ================================================================== -->
+<section id="graphs">
+  <div class="step">Two graphs</div>
+  <h2>{{graphs_title}}</h2>
+  <p>The OR graph is a library. Its nodes are results from many papers, and the candidates for audit are {{or_candidates}} theorems. The atlas network is one argument: {{theorems}} theorems, {{definitions}} definitions, structures and abbreviations, all leading to five headline theorems. In a library a theorem is valuable because later results cite it. In this proof almost nothing cites a theorem: {{thm_used_once}} of the {{theorems}} are referenced at most once, and {{refs_to_defs}} of all references point at definitions.</p>
+
+  <figure>
+    <div class="fig-title">Theorems are {{share_theorems}} of the atlas network and hold {{pr_theorems}} of its PageRank.</div>
+    <div class="fig-sub">Share of declarations, of references received, and of PageRank, by kind of declaration.</div>
+    <div id="fig-kinds"></div>
+    <figcaption>{{decl}} declarations and {{refs}} references. PageRank as in the first study: a declaration votes for what it references, damping 0.85, mean 1.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-title">In an OR queue the top theorem has {{or_flat_small}} to {{or_flat_large}} times the PageRank of the median one. In an atlas queue, {{rh_flat_small}} to {{rh_flat_large}} times.</div>
+    <div class="fig-sub">PageRank of the most valuable candidate divided by the median candidate's, in the median queue of each size class.</div>
+    <div id="fig-flat"></div>
+    <figcaption>OR graph: {{or_queues}} queues. Atlas: {{queues}} queues, each a declaration together with everything it rests on, kept at 2 to 60 declarations as in the first study.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-title">The eight highest-PageRank declarations are all definitions or structures, {{top_lines_lo}} to {{top_lines_hi}} lines long.</div>
+    <div class="fig-sub">A PageRank list recommends from the top of this table whenever these declarations are in the queue.</div>
+    <div class="tbl-wrap"><table class="tbl" id="top-table">
+      <thead><tr><th></th><th class="l">Declaration</th><th class="l">Kind</th><th>Lines</th><th>Referenced by</th><th>PageRank</th></tr></thead>
+      <tbody></tbody>
+      <caption>Mean PageRank is 1. The five headline theorems, <span class="mono">riemannHypothesis</span> among them, each have {{headline_U}}, the lowest value in the network, because nothing depends on them.</caption>
+    </table></div>
+  </figure>
+
+  <div class="conclusion"><div class="lab">Conclusion <span class="chips"><span class="chip real">Real graph</span></span></div>
+    <p>{{graphs_conclusion}}</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section id="naive">
+  <div class="step">Step 1 · ignore capacity</div>
+  <h2>{{naive_title}}</h2>
+  <p>First study: under a time budget the recommended theorems compete with each other, so the longer the list, the less often its most valuable entry is the one audited. Recommended alone, the top theorem was audited in {{or_top1_k1}} of sessions; as one of six, in {{or_top1_k6}}.</p>
+
+  <figure>
+    <div class="fig-title">{{top1_title}}</div>
+    <div class="fig-sub">Share of sessions in which the queue's highest-PageRank candidate is audited, by length of the PageRank list. Bonus <var>δ</var> = 2. The three lines are the tightest, third and sixth budgets of each graph.</div>
+    <div class="two">
+      <div><div class="panel-title">Prove2Me OR graph <span>first study</span></div><div id="fig-top1-or"></div></div>
+      <div><div class="panel-title">Riemann atlas network</div><div id="fig-top1-rh"></div></div>
+    </div>
+    <figcaption>Queues with at least 6 candidates: {{or_q6}} on the OR graph, {{rh_q6}} on the atlas. Length 0 is no recommendation.</figcaption>
+  </figure>
+  <div class="howto"><div class="lab">How to read this</div><p>{{rd_top1}}</p></div>
+
+  <figure>
+    <div class="fig-title">{{len_title}}</div>
+    <div class="fig-sub">Gain in audited PageRank over no recommendation, by list length, at the tightest budget of each graph. The ringed dot marks each curve's peak.</div>
+    <div class="two">
+      <div><div class="panel-title">Prove2Me OR graph <span>first study</span></div><div id="fig-len-or"></div></div>
+      <div><div class="panel-title">Riemann atlas network</div><div id="fig-len-rh"></div></div>
+    </div>
+    <figcaption>{{len_caption}}</figcaption>
+  </figure>
+
+  {{naive_text}}
+
+  <div class="conclusion"><div class="lab">Conclusion <span class="chips"><span class="chip real">Real graph</span><span class="chip sim">Simulated experts</span></span> <span class="vd {{sc_naive_cls}}">{{sc_naive_v}}</span></div>
+    <p>{{naive_conclusion}}</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section id="knapsack">
+  <div class="step">Step 2 · add capacity, ignore the response</div>
+  <h2>{{knap_title}}</h2>
+  <p>First study: the knapsack fills the budget once, as if every recommendation will be followed. Under a weak nudge it fell behind the naive list, and under a full calendar it delivered {{or_kp_deliver}} of the value it promised.</p>
+
+  <figure>
+    <div class="fig-title">{{cross_title}}</div>
+    <div class="fig-sub">Share of the best achievable gain (the full-information Stackelberg optimum) captured by each list, by strength of the recommendation. Tightest budget of each graph, at most 3 recommendations, queues with 2 to 12 candidates.</div>
+    <div class="two">
+      <div><div class="panel-title">Prove2Me OR graph <span>first study</span></div><div id="fig-cross-or"></div></div>
+      <div><div class="panel-title">Riemann atlas network</div><div id="fig-cross-rh"></div></div>
+    </div>
+    <figcaption>{{cross_caption}}</figcaption>
+  </figure>
+  <div class="howto"><div class="lab">How to read this</div><p>{{rd_cross}}</p></div>
+
+  <figure>
+    <div class="fig-title">{{promise_title}}</div>
+    <div class="fig-sub">What became of the PageRank each list recommended, as a share of it. Sessions where the expert has more they want to audit than time; third budget of each graph, <var>δ</var> = 1.</div>
+    <div class="two">
+      <div><div class="panel-title">Prove2Me OR graph <span>first study</span></div><div id="fig-promise-or"></div></div>
+      <div><div class="panel-title">Riemann atlas network</div><div id="fig-promise-rh"></div></div>
+    </div>
+    <figcaption>{{promise_caption}}</figcaption>
+  </figure>
+  <div class="howto"><div class="lab">How to read this</div><p>{{rd_promise}}</p></div>
+
+  {{knap_text}}
+
+  <div class="conclusion"><div class="lab">Conclusion <span class="chips"><span class="chip real">Real graph</span><span class="chip sim">Simulated experts</span></span> <span class="vd {{sc_knap_cls}}">{{sc_knap_v}}</span></div>
+    <p>{{knap_conclusion}}</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section id="stackelberg">
+  <div class="step">Step 3 · model the response</div>
+  <h2>{{stack_title}}</h2>
+  <p>First study: under a full calendar a recommendation is a swap, and an unaimed swap is close to a coin flip, because the audit that enters and the audit that leaves are worth about the same. With time for one statement, {{or_swap_up}} of swaps raised audited value and {{or_swap_down}} lowered it.</p>
+
+  <figure>
+    <div class="fig-title">{{single_title}}</div>
+    <div class="fig-sub">What a single recommendation does, for every candidate in every queue, by the expert's time budget. <var>δ</var> = 1.</div>
+    <div class="two">
+      <div><div class="panel-title">Prove2Me OR graph <span>first study</span></div><div id="fig-single-or"></div></div>
+      <div><div class="panel-title">Riemann atlas network</div><div id="fig-single-rh"></div></div>
+    </div>
+    <figcaption>{{single_caption}}</figcaption>
+  </figure>
+  <div class="howto"><div class="lab">How to read this</div><p>{{rd_single}}</p></div>
+
+  {{single_text}}
+
+  <figure>
+    <div class="fig-title">{{recs_title}}</div>
+    <div class="fig-sub">Recommendations per session, split by what happened to them. Full-calendar sessions, third budget of each graph, <var>δ</var> = 1, at most 3 recommendations.</div>
+    <div class="two">
+      <div><div class="panel-title">Prove2Me OR graph <span>first study</span></div><div id="fig-recs-or"></div></div>
+      <div><div class="panel-title">Riemann atlas network</div><div id="fig-recs-rh"></div></div>
+    </div>
+    <figcaption>{{recs_caption}}</figcaption>
+  </figure>
+  <div class="howto"><div class="lab">How to read this</div><p>{{rd_recs}}</p></div>
+
+  <h3>Where each model works</h3>
+  <figure>
+    <div class="fig-title">{{map_title}}</div>
+    <div class="fig-sub">Difference in gain between two lists, in percentage points of audited PageRank. Rows: strength of the recommendation. Columns: time budget in lines. All six panels share one color scale. Queues with 2 to 12 candidates.</div>
+    <div class="panel-title">Prove2Me OR graph <span>first study</span></div>
+    <div class="three maps"><div id="fig-map-a-or"></div><div id="fig-map-b-or"></div><div id="fig-map-c-or"></div></div>
+    <div class="panel-title" style="margin-top:18px">Riemann atlas network</div>
+    <div class="three maps"><div id="fig-map-a-rh"></div><div id="fig-map-b-rh"></div><div id="fig-map-c-rh"></div></div>
+    <figcaption>{{map_caption}}</figcaption>
+  </figure>
+  <div class="howto"><div class="lab">How to read this</div><p>{{rd_maps}}</p></div>
+
+  <h3>How much is the model, and how much is information?</h3>
+  <figure>
+    <div class="fig-title">{{ladder_title}}</div>
+    <div class="fig-sub">Gain in audited PageRank over no recommendation, by what the platform knows. <var>δ</var> = 1, at most 3 recommendations, all queues. Hatched bars are Stackelberg lists with partial information.</div>
+    <div class="panel-title">Prove2Me OR graph <span>first study</span></div>
+    <div id="fig-ladder-or"></div>
+    <div class="panel-title" style="margin-top:18px">Riemann atlas network</div>
+    <div id="fig-ladder-rh"></div>
+    <figcaption>{{ladder_caption}}</figcaption>
+  </figure>
+  <div class="howto"><div class="lab">How to read this</div><p>{{rd_ladder}}</p></div>
+
+  {{stack_text}}
+
+  <div class="conclusion"><div class="lab">Conclusion <span class="chips"><span class="chip real">Real graph</span><span class="chip sim">Simulated experts</span></span> <span class="vd {{sc_stack_cls}}">{{sc_stack_v}}</span></div>
+    <p>{{stack_conclusion}}</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section id="effect">
+  <div class="step">Overall effect</div>
+  <h2>{{effect_title}}</h2>
+
+  <figure>
+    <div class="fig-title">{{overall_title}}</div>
+    <div class="fig-sub">Gain in audited PageRank over no recommendation, by time budget. <var>δ</var> = 1, at most 3 recommendations, all queues. Each panel has its own vertical scale.</div>
+    <div class="two">
+      <div><div class="panel-title">Prove2Me OR graph <span>first study</span></div><div id="fig-overall-or"></div></div>
+      <div><div class="panel-title">Riemann atlas network</div><div id="fig-overall-rh"></div></div>
+    </div>
+    <figcaption>{{overall_caption}}</figcaption>
+  </figure>
+  <div class="howto"><div class="lab">How to read this</div><p>{{rd_overall}}</p></div>
+
+  <div class="tbl-wrap"><table class="tbl" id="tier-table-rh">
+    <thead>
+      <tr><th class="l" rowspan="2">Atlas queues, by size (queues)</th><th rowspan="2">Budget,<br>lines</th><th rowspan="2">Calendar<br>full</th><th rowspan="2">Naive</th><th rowspan="2">Knapsack</th><th colspan="3" class="grp">Stackelberg</th><th rowspan="2">Sessions made worse, %<br>naive / knapsack / plan</th></tr>
+      <tr><th>same information</th><th>sees the plan</th><th>knows priorities</th></tr>
+    </thead>
+    <tbody></tbody>
+    <caption>Gains are percentage changes in mean audited PageRank per session against no recommendation. <var>δ</var> = 1, K = 3. The same table for the OR graph is in the first report.</caption>
+  </table></div>
+
+  <h3>Does the ranking survive other assumptions about experts?</h3>
+  <div class="tbl-wrap"><table class="tbl" id="scen-table-rh">
+    <thead><tr><th class="l">Expert priorities (atlas network)</th><th>Budget,<br>lines</th><th>Naive</th><th>Knapsack</th><th>Stackelberg,<br>same information</th><th>Stackelberg</th><th>Share of best gain, %<br>naive / knapsack / same info</th></tr></thead>
+    <tbody></tbody>
+    <caption>{{scen_scope}}, <var>δ</var> = 1, K = 3. Favoring or avoiding hubs: correlation ±0.6 between priority and PageRank rank within the queue. Goal first: +1.5 on the queue's goal.</caption>
+  </table></div>
+
+  {{effect_text}}
+
+  <div class="conclusion"><div class="lab">Conclusion <span class="chips"><span class="chip real">Real graph</span><span class="chip sim">Simulated experts</span></span> <span class="vd {{sc_effect_cls}}">{{sc_effect_v}}</span></div>
+    <p>{{effect_conclusion}}</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section id="equal">
+  <div class="step">One check the new graph asks for</div>
+  <h2>{{equal_title}}</h2>
+  <p>Line counts are a weak measure of audit time on this graph. The median declaration is {{median_lines}} lines long, {{one_line}} of declarations are a single line, and a one-line definition can take longer to understand than a twenty-line proof. So we ran the whole pipeline once more with every declaration taking one unit of time and the budget counted in declarations: {{eq_budgets}}, the same multiples of one statement as the OR budgets.</p>
+
+  <figure>
+    <div class="fig-title">{{eq_overall_title}}</div>
+    <div class="fig-sub">Atlas network with equal audit times. Left: gain in audited PageRank by budget, <var>δ</var> = 1. Right: share of the best achievable gain by strength of the recommendation, when one declaration fits.</div>
+    <div class="two">
+      <div><div class="panel-title">By time budget</div><div id="fig-overall-eq"></div></div>
+      <div><div class="panel-title">By strength of the recommendation</div><div id="fig-cross-eq"></div></div>
+    </div>
+    <figcaption>{{eq_overall_caption}}</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-title">{{eq_len_title}}</div>
+    <div class="fig-sub">Atlas network with equal audit times. Left: share of sessions in which the top declaration is audited, by list length, <var>δ</var> = 2. Right: gain by list length when one declaration fits.</div>
+    <div class="two">
+      <div><div class="panel-title">Is the top declaration audited?</div><div id="fig-top1-eq"></div></div>
+      <div><div class="panel-title">Gain by list length</div><div id="fig-len-eq"></div></div>
+    </div>
+    <figcaption>{{eq_len_caption}}</figcaption>
+  </figure>
+
+  {{equal_text}}
+
+  <div class="conclusion"><div class="lab">Conclusion <span class="chips"><span class="chip real">Real graph</span><span class="chip sim">Simulated experts</span></span></div>
+    <p>{{equal_conclusion}}</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section id="length">
+  <div class="step">What the second graph makes clear</div>
+  <h2>{{length_title}}</h2>
+  {{length_intro}}
+
+  <figure>
+    <div class="fig-title">{{take_title}}</div>
+    <div class="fig-sub">Left: share of sessions in which a single recommendation, the queue's highest-PageRank candidate, is audited. Right: the length of PageRank list with the highest gain. Both by queue size, at the tightest budget of each run, <var>δ</var> = 1.</div>
+    <div class="two">
+      <div><div class="panel-title">Is a lone recommendation audited?</div><div id="fig-take"></div></div>
+      <div><div class="panel-title">Best list length</div><div id="fig-best"></div></div>
+    </div>
+    <figcaption>{{take_caption}}</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-title">{{size_title}}</div>
+    <div class="fig-sub">Gain in audited PageRank over no recommendation, by length of the PageRank list, for atlas queues of four sizes. Tightest budget of each run, <var>δ</var> = 1. The ringed dot on each curve is its best length. The OR graph is in the table below.</div>
+    <div class="two">
+      <div><div class="panel-title">Riemann atlas network <span>time = lines</span></div><div id="fig-size-rh"></div></div>
+      <div><div class="panel-title">Riemann atlas network <span>equal times</span></div><div id="fig-size-eq"></div></div>
+    </div>
+    <figcaption>{{size_caption}}</figcaption>
+  </figure>
+
+  <div class="tbl-wrap" style="margin-bottom:26px"><table class="tbl" id="size-table">
+    <thead><tr><th class="l">Graph</th><th>Candidates<br>in the queue</th><th>Queues</th><th>A lone recommendation<br>is audited</th><th>Gain, list of 1</th><th>Gain, list of 3</th><th>Best length (gain)</th></tr></thead>
+    <tbody></tbody>
+    <caption>{{size_table_caption}}</caption>
+  </table></div>
+  <div class="howto"><div class="lab">How to read this</div><p>{{rd_size}}</p></div>
+
+  {{length_text}}
+
+  <div class="conclusion"><div class="lab">Conclusion <span class="chips"><span class="chip proved">Proved</span><span class="chip real">Real graph</span><span class="chip sim">Simulated experts</span></span> <span class="vd sharp">Clearer</span></div>
+    <p>{{length_conclusion}}</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section id="sweep">
+  <div class="step">Computing the list</div>
+  <h2>{{sw_title}}</h2>
+  {{sw_text}}
+  <div class="tbl-wrap" style="margin-bottom:8px"><table class="tbl" id="sweep-table">
+    <thead><tr><th class="l">Run</th><th>Budget</th><th>Calendar<br>full</th><th>Exact</th><th>Sweep</th><th>Sweep,<br>re-simulated</th><th>Gain kept</th><th>Sessions at<br>the optimum</th><th>Lists examined</th></tr></thead>
+    <tbody>
+{{sw_rows}}
+    </tbody>
+    <caption>{{sw_caption}}</caption>
+  </table></div>
+  <div class="howto" style="margin-top:14px"><div class="lab">How to read this</div><p>{{sw_read}}</p></div>
+  {{sw_why}}
+  <div class="conclusion"><div class="lab">Conclusion <span class="chips"><span class="chip real">Real graph</span><span class="chip sim">Simulated experts</span></span></div>
+    <p>{{sw_conclusion}}</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section id="method">
+  <div class="step">Method</div>
+  <h2>What is the same, and the three things that had to change</h2>
+  <div class="cols">
+    <div class="card"><h3>The same as the first study</h3><ul>
+      <li>The code. <span class="mono">engine.py</span>, <span class="mono">run_all.py</span>, <span class="mono">run_lists.py</span>, <span class="mono">run_plan.py</span> and <span class="mono">aggregate.py</span> run on either graph; the environment variable <span class="mono">P2M_GRAPH</span> chooses. The OR results reproduce unchanged after this edit.</li>
+      <li>The model, the six lists, the bonus sizes (<var>δ</var> from 0.25 to 4, and an order), at most 3 recommendations, the four priority models, and the exact solvers.</li>
+      <li>Value: PageRank on the graph, a declaration voting for what it references, damping 0.85, mean 1.</li>
+      <li>A queue: a goal and everything it rests on, kept when that is 2 to 60 candidates.</li>
+    </ul></div>
+    <div class="card"><h3>What had to change</h3><ul>
+      <li><b>Queues.</b> The atlas has no missions. Every declaration is taken as a goal, which gives {{queues}} queues of 2 to 60 declarations (median {{median_n}}; the OR median is {{or_median_n}}). {{cone_gt60}} declarations rest on more than 60 others and are left out, as the {{or_gt60}} largest OR queues were.</li>
+      <li><b>Budgets.</b> An atlas declaration is {{median_lines}} lines at the median, an OR statement {{or_median_lines}}. The same line budgets would mean different things. The nine atlas budgets ({{rh_budgets}} lines) are the ones at which an unguided expert's calendar is full about as often as at the nine OR budgets ({{or_budgets}} lines): {{full_pairs}}.</li>
+      <li><b>Experts per queue.</b> {{reps}} instead of 16, because there are fewer queues. {{sessions}} sessions against {{or_sessions}}.</li>
+    </ul></div>
+    <div class="card"><h3>Real and simulated</h3><ul>
+      <li>Real: the atlas's dependency index (<span class="mono">data/lean-index.json</span>; dependency data by James Shore, v0.2, CC0; Lean source at commit <span class="mono">{{commit}}</span>): {{kinds}}. Declaration lengths are source line ranges, so a theorem's length includes its proof. The OR study used statement lengths.</li>
+      <li>Simulated: expert priorities, the bonus, the budgets. The atlas has no review records.</li>
+      <li>Not used: anything else the atlas shows. Only the network enters.</li>
+    </ul></div>
+    <div class="card"><h3>Checks</h3><ul>
+      <li>{{check_dp}}</li>
+      <li>{{check_theory}}</li>
+      <li>The network is {{decl}} of the {{corpus_decl}} declarations in the project. PageRank is computed on the displayed network only.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ================================================================== -->
+<section id="verdict">
+  <div class="step">Verdict</div>
+  <h2>{{verdict_title}}</h2>
+  <div class="cols">
+    <div class="card"><h3>Confirmed on the second graph</h3><ul>{{verdict_confirmed}}</ul></div>
+    <div class="card"><h3>Clearer on the second graph</h3><ul>{{verdict_clearer}}</ul></div>
+    <div class="card"><h3>Not confirmed, or changed</h3><ul>{{verdict_changed}}</ul></div>
+    <div class="card"><h3>What is weak, said plainly</h3><ul>{{verdict_weak}}</ul></div>
+  </div>
+  <h3>What to do with it</h3>
+  <ul>{{verdict_todo}}</ul>
+</section>
+
+<footer>
+  Second graph: Riemann Hypothesis Atlas, <span class="mono">data/lean-index.json</span> (dependency data: James Shore, v0.2, CC0; Lean source: commit {{commit}} of the repository the atlas links to). The proof is a proposed one, and this report makes no claim about its correctness. First study: <i>What a Recommendation Displaces</i> (Prove2Me OR Formalization Drive, pull request 5).
+</footer>
+</div>
+<script>
+const DATA = /*DATA*/null;
+/*CHARTS*/
+/*FIGURES*/
+</script>
+</body>
+</html>

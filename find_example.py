@@ -10,7 +10,7 @@ for q in queues:
     Q = E.Queue(q["u"], q["c"], 3); M = Q.M > 0
     V = shocks[q["mi"]]
     for delta in (1.0, 2.0):
-        for C in (24, 36, 48):
+        for C in E.CGRID[2:5]:
             b = Q.respond(V, delta, C); W = Q.Uval[b]
             ok = np.flatnonzero(Q.spop <= 3)
             jn, jk = Q.naive(3), Q.knapsack(C, 3)
