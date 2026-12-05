@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a Recommendation Displaces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">Prove2Me audit recommendation · research brief</div>
+  <h1>What does a recommendation displace?</h1>
+  <p class="deck">Three models of an expert's time, tested on Prove2Me's formalization graph.</p>
+  <div class="byline">Shuze Chen and Yiwei Yu · course project, 4 December 2026</div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#models">Three models</a><a href="#example">One real queue</a><a href="#naive">Step 1: naive</a><a href="#knapsack">Step 2: knapsack</a>
+    <a href="#stackelberg">Step 3: Stackelberg</a><a href="#effect">Effect on the real graph</a><a href="#implement">Implementation</a><a href="#method">Method</a><a href="#verdict">For Tuesday</a>
+  </nav>
+</header>
+
+<p>On Prove2Me, AI agents formalize mathematics in Lean 4. Lean checks every proof. It cannot check that a formal statement says what the paper meant. That check, an audit, needs a human expert, and there are far more statements than expert hours. So the platform recommends which statements to audit.</p>
+<p>A recommendation reaches someone who already has a plan and a fixed amount of time. If the recommended audit gets done, something else usually does not. What the platform believes about that something else decides what it recommends. There are three beliefs it could hold.</p>
+
+<div class="models">
+  <div class="model" style="--m: var(--c-naive)">
+    <h3>Naive</h3>
+    <div class="says">Time is free.</div>
+    <div class="mini" aria-hidden="true">
+      <div class="cap"><span>the calendar this model sees</span></div>
+      <div class="lane"><div class="b">plan</div><div class="b">plan</div><div class="limit ghost"></div><div class="b r">rec</div><div class="b r">rec</div></div>
+    </div>
+    <p>Show the <var>K</var> most valuable theorems. Each one is added to the expert's day.</p>
+    <dl><div><dt>What a recommendation displaces</dt><dd><b>Nothing.</b></dd></div><div><dt>Exactly right when</dt><dd>the expert has time for everything.</dd></div></dl>
+  </div>
+  <div class="model" style="--m: var(--c-knap)">
+    <h3>Knapsack</h3>
+    <div class="says">Time is limited. The calendar is blank.</div>
+    <div class="mini" aria-hidden="true">
+      <div class="cap"><span>the calendar this model sees</span></div>
+      <div class="lane"><div class="b r">rec</div><div class="b r">rec</div><div class="limit"></div><div class="b out">plan</div><div class="b out">plan</div></div>
+    </div>
+    <p>Show the most valuable set that fits the time budget. The expert carries it out.</p>
+    <dl><div><dt>What a recommendation displaces</dt><dd><b>Everything.</b> The expert's own plan is not in the model.</dd></div><div><dt>Exactly right when</dt><dd>a recommendation is an order.</dd></div></dl>
+  </div>
+  <div class="model" style="--m: var(--c-stack)">
+    <h3>Stackelberg</h3>
+    <div class="says">Time is limited and already planned.</div>
+    <div class="mini" aria-hidden="true">
+      <div class="cap"><span>the calendar this model sees</span></div>
+      <div class="lane"><div class="b">plan</div><div class="b r">rec</div><div class="limit"></div><span class="arrow">→</span><div class="b out">plan</div></div>
+    </div>
+    <p>The platform commits to a list. The expert re-plans, with a bonus on recommended theorems. Pick the list with the best response.</p>
+    <dl><div><dt>What a recommendation displaces</dt><dd><b>What the expert chooses to drop.</b></dd></div><div><dt>This is</dt><dd>our model. The other two are its corner cases.</dd></div></dl>
+  </div>
+</div>
+
+<h3 style="margin-top:30px">Findings</h3>
+<ol class="findings">
+  <li><b class="head">Each simple model is exactly optimal at one extreme. <span class="chips"><span class="chip proved">Proved</span></span></b>
+    <span class="body">The naive list is optimal when time is free. The knapsack list is optimal when a recommendation is an order. A real platform sits between: time is scarce and a recommendation is a nudge.</span></li>
+  <li><b class="head">Between the extremes they err in opposite directions. <span class="chips"><span class="chip real">Real graph</span><span class="chip sim">Simulated experts</span></span></b>
+    <span class="body">The naive list overbooks the expert's time. Recommended alone, the most valuable theorem is audited in {{top1_k1}} of sessions; as one of six, in {{top1_k6}}. The knapsack never overbooks. At a 12-line budget it recommends {{kp_len_12}} theorems however weak the nudge, and under a weak nudge its advantage over the naive list is gone.</span></li>
+  <li><b class="head">Neither looks at what the expert already planned. <span class="chips"><span class="chip real">Real graph</span><span class="chip sim">Simulated experts</span></span></b>
+    <span class="body">When the expert's calendar is full, the naive list delivers {{naive_deliver}} of the value it promises and the knapsack list {{kp_deliver}}. The rest is not taken up, would have been audited anyway, or is cancelled by the audits the expert drops to make room.</span></li>
+  <li><b class="head">The Stackelberg list is short and it aims the swap. <span class="chips"><span class="chip real">Real graph</span><span class="chip sim">Simulated experts</span></span></b>
+    <span class="body">Under a full calendar it makes {{st_nrec}} recommendations per session where the naive list makes {{nv_nrec}}. {{st_eff}} of them bring in a new audit, against {{nv_eff}} for the naive list, and {{st_prot}} protect a planned audit that another recommendation would have pushed out.</span></li>
+  <li><b class="head">On the real graph the ranking is naive, knapsack, Stackelberg, and most of the gap is information. <span class="chips"><span class="chip real">Real graph</span><span class="chip sim">Simulated experts</span></span></b>
+    <span class="body">With time for about two statements, audited PageRank rises by {{g24_naive}} under the naive list, {{g24_kp}} under the knapsack and {{g24_or}} under the Stackelberg optimum. A Stackelberg list with only the knapsack's information reaches {{g24_prior}}. Modeling the response is worth a few points; knowing the expert is worth the rest. {{finding_plan}}</span></li>
+</ol>
+
+<div class="evidence">
+  <div><span class="chip proved">Proved</span><br>Holds in the model for any values and audit times. Each statement is also checked on 3,000 random instances.</div>
+  <div><span class="chip real">Real graph</span><br>Prove2Me's OR Formalization Drive after the PR #5 cleanup: {{nodes}} nodes, {{edges}} links, PageRank, {{queues_used}} review queues, Lean statement lengths.</div>
+  <div><span class="chip sim">Simulated experts</span><br>Expert priorities, the strength of a recommendation and time budgets. No expert behavior has been observed yet. Every percentage below depends on these.</div>
+</div>
+
+<!-- ================================================================== -->
+<section id="models">
+  <div class="step">The model</div>
+  <h2>One expert, one session, a platform that moves first</h2>
+  <p>The expert sees a queue <var>B</var> of <var>n</var> theorems. Auditing theorem <var>i</var> is worth <var>U<sub>i</sub></var> to the platform and <var>v<sub>i</sub></var> to the expert, and takes <var>c<sub>i</sub></var> units of time. The expert has a time budget <var>C</var>. The platform recommends a set <var>Ω</var> of at most <var>K</var> theorems. A recommendation adds the same bonus <var>δ</var> to the expert's private value of that theorem. Every theorem stays available, recommended or not.</p>
+  <div class="eq"><span class="lab">Expert, after seeing the list</span>
+    <i>x</i>*(Ω) ∈ argmax<sub><i>x</i> ∈ {0,1}<sup><i>n</i></sup></sub> &nbsp;Σ<sub><i>i</i></sub> (<i>v<sub>i</sub></i> + <i>δ</i>·1{<i>i</i> ∈ Ω}) <i>x<sub>i</sub></i> &nbsp;&nbsp; subject to &nbsp; Σ<sub><i>i</i></sub> <i>c<sub>i</sub> x<sub>i</sub></i> ≤ <i>C</i></div>
+  <div class="eq"><span class="lab">Platform, anticipating that response</span>
+    Ω* ∈ argmax<sub>Ω ⊆ <i>B</i>, |Ω| ≤ <i>K</i></sub> &nbsp;Σ<sub><i>i</i></sub> <i>U<sub>i</sub> x</i>*<sub><i>i</i></sub>(Ω)</div>
+  <p>The platform is scored on every audit the expert completes, recommended or not. Write <var>P</var> = <var>x</var>*(∅) for the expert's own plan and <var>A</var>(Ω) for what they audit after seeing the list. The gain from any list is then a difference:</p>
+  <div class="eq"><span class="lab">The swap identity</span>
+    <i>V</i>(Ω) − <i>V</i>(∅) &nbsp;=&nbsp; <i>U</i>(audits that enter) − <i>U</i>(audits that are dropped) &nbsp;=&nbsp; <i>U</i>(<i>A</i>(Ω) ∖ <i>P</i>) − <i>U</i>(<i>P</i> ∖ <i>A</i>(Ω))</div>
+  <p>The three models are three assumptions about the second term. The naive model sets it to zero. The knapsack model drops the whole plan and counts only its own list. The Stackelberg model lets the expert choose it.</p>
+
+  <div class="prop"><b class="t">Proposition 1 (time is free).</b> If <var>C</var> ≥ Σ<var>c<sub>i</sub></var>, the gain of a list is Σ<sub><i>i</i> ∈ Ω</sub> <var>U<sub>i</sub></var>·1{−<var>δ</var> &lt; <var>v<sub>i</sub></var> ≤ 0}. It is additive across theorems, so the best list is the <var>K</var> most valuable theorems among those a recommendation can tip. With the same prior on every <var>v<sub>i</sub></var>, that is the <var>K</var> highest-value theorems: the naive rule.
+    <span class="why">Why: with no time limit the expert audits <var>i</var> exactly when <var>v<sub>i</sub></var> + <var>δ</var>·1{<var>i</var> ∈ Ω} &gt; 0. Theorems do not interact.</span></div>
+  <div class="prop"><b class="t">Proposition 2 (a recommendation is an order).</b> If <var>δ</var> &gt; Σ|<var>v<sub>i</sub></var>| and the most valuable bundle that fits the budget has at most <var>K</var> theorems, recommending that bundle is optimal: the knapsack rule.
+    <span class="why">Why: the expert first maximizes the number of recommended theorems audited, so a list that fits is audited in full. No list can make the expert audit more value than the best bundle that fits.</span></div>
+  <div class="prop"><b class="t">Proposition 3 (protection).</b> Suppose the list recommends <var>j</var> theorems outside the expert's plan and any number inside it. Then the expert drops at most <var>j</var> − 1 of the recommended planned theorems. With a single push, a planned theorem that is also recommended is never dropped.
+    <span class="why">Why: a bundle the expert now prefers to the plan must contain more recommended theorems than the plan does. Each push it gains lets it lose at most one protected theorem, and it must come out strictly ahead.</span></div>
+  <div class="prop"><b class="t">Between the corners</b> the platform's objective is not additive, not monotone and not submodular. One more recommendation can lower audited value, and two recommendations can be worth more together than the sum of each alone. The next section shows both on a real queue.</div>
+
+  <div class="conclusion"><div class="lab">Conclusion <span class="chips"><span class="chip proved">Proved</span></span></div>
+    <p>The naive recommender and the knapsack are the two corners of the Stackelberg model: unlimited time, and unlimited persuasion. Neither is a different theory of the expert. Each is our model with one constraint removed.</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section id="example">
+  <div class="step">One real queue</div>
+  <h2>The same expert and queue: −{{ex_naive}}, −{{ex_kp}} and +{{ex_st}}</h2>
+  <p>The queue below is the dependency cone of one Prove2Me mission, <i>Distribution-Free Pricing: knowing only the mean and variance, the price μ − k*σ is maximin-optimal</i>. It holds eight theorems, shown with their real PageRank and Lean statement lengths. The expert is one of the simulated experts for this queue, with a budget of 36 lines and a bonus <var>δ</var> = 1. We picked this session from the {{sessions}} in the experiment because all three mechanisms appear in it.</p>
+
+  <figure>
+    <div class="fig-title">Each bar is the expert's 36-line session. Colored blocks are recommended audits; grey blocks are audits the expert chose unprompted.</div>
+    <div class="fig-sub">Block width is the statement's length in Lean lines. The number on the right is the PageRank of everything audited.</div>
+    <div id="fig-example"></div>
+    <div class="tbl-wrap" style="margin-top:14px"><table class="tbl" id="ex-table">
+      <thead><tr><th></th><th class="l">Theorem (source reference)</th><th>PageRank <var>U</var></th><th>Lines <var>c</var></th><th>Expert's priority <var>v</var></th></tr></thead>
+      <tbody></tbody>
+      <caption>PageRank and line counts are real (PR #5). Priorities are one simulated draw. Mean PageRank over the whole graph is 1.</caption>
+    </table></div>
+  </figure>
+
+  <ul>
+    <li><b>Naive</b> recommends A, B and C, the three highest PageRank. The expert takes up B. B is 11 lines long, and to fit it the expert drops D and F, 15 lines of planned audits. One audit comes in and two go out. A, the top-ranked theorem, is 17 lines and is not taken up at all.</li>
+    <li><b>Knapsack</b> recommends A, C and D, the most valuable three that fit in 36 lines. The expert follows the list completely, and value still falls. The list was built for a blank calendar. Carrying it out meant dropping F and H, and the expert's own four short audits were worth more than the list's three.</li>
+    <li><b>Stackelberg</b> recommends B and D. B is the push. D was already in the plan, and on its own its recommendation changes nothing. Its job is protection: without it, B evicts D and F exactly as in the naive row. With it, D cannot be dropped (Proposition 3), and the expert keeps D and F and gives up H instead, the mission goal, which has the lowest PageRank in the queue.</li>
+  </ul>
+
+  <div class="conclusion"><div class="lab">Conclusion <span class="chips"><span class="chip real">Real theorems</span><span class="chip sim">One simulated expert</span></span></div>
+    <p>The three lists differ in what they displace. The naive list displaces by accident. The knapsack list displaces the whole plan, including the parts that were better than the list. The Stackelberg list chooses the displacement: it pushes one audit in and uses a second recommendation to decide which audit leaves.</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section id="naive">
+  <div class="step"><i style="background:var(--c-naive)"></i>Step 1 · ignore capacity</div>
+  <h2>The naive list is right when time is free, and too long when it is not</h2>
+  <h3>What should we recommend if we ignore capacity?</h3>
+  <p>Proposition 1 gives the answer. With unlimited time each theorem is a separate decision, and a recommendation helps exactly when it tips a theorem the expert would have skipped. The best list is the <var>K</var> theorems with the highest value times the chance of being tipped. This is the standard recommender: rank by expected value, show the top <var>K</var>, and more slots never hurt. On Prove2Me it is the <var>K</var> highest-PageRank theorems in the queue.</p>
+  <h3>Why it is not the best model</h3>
+  <p>Under a time budget the recommended theorems compete with each other. They all receive the same bonus, so among them the expert chooses by their own priorities, and the platform's first choice has no advantage over its sixth. The longer the list, the less often the most valuable theorem is the one that gets audited.</p>
+
+  <figure>
+    <div class="fig-title">Recommended alone, the top theorem is audited in {{top1_k1}} of sessions. As one of six, in {{top1_k6}}.</div>
+    <div class="fig-sub">Share of sessions in which the queue's highest-PageRank theorem is audited, by length of the PageRank list. Bonus <var>δ</var> = 2. With time for five statements the effect almost disappears.</div>
+    <div id="fig-top1"></div>
+    <figcaption>{{q6}} real queues with at least 6 candidates, 16 simulated experts each. Length 0 is no recommendation.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-title">The stronger the recommendation, the shorter the best list.</div>
+    <div class="fig-sub">Gain in audited PageRank over no recommendation, by list length, when about one statement fits (budget 12 lines). The ringed dot marks each curve's peak.</div>
+    <div id="fig-len"></div>
+    <figcaption>Same {{q6}} queues. At <var>δ</var> = 4 a list of six keeps {{len_keep_d4}} of the gain of a list of one. At <var>δ</var> = 0.5 the best list has {{len_peak_d05}} theorems, because most single recommendations are ignored.</figcaption>
+  </figure>
+
+  <div class="conclusion"><div class="lab">Conclusion <span class="chips"><span class="chip real">Real graph</span><span class="chip sim">Simulated experts</span></span></div>
+    <p>A capacity-blind list cannibalizes itself: its extra recommendations take the time its best recommendation needed. The cost grows with the strength of the recommendation, so the more persuasive the platform becomes, the worse the naive list does.</p>
+    <p>With equal audit times a top-<var>K</var> PageRank list can never do worse than no list (proved), so the damage is lost gain. With real statement lengths it can also lower value outright. That is rare: at most {{naive_worse_max}} of sessions, in the queues with 13 or more candidates.</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section id="knapsack">
+  <div class="step"><i style="background:var(--c-knap)"></i>Step 2 · add capacity, ignore the response</div>
+  <h2>The knapsack fixes the length and then trusts the list too much</h2>
+  <p>The natural repair is to respect the budget: recommend the most valuable set of theorems that fits, max Σ<sub><i>i</i> ∈ Ω</sub> <var>U<sub>i</sub></var> subject to Σ<sub><i>i</i> ∈ Ω</sub> <var>c<sub>i</sub></var> ≤ <var>C</var> and |Ω| ≤ <var>K</var>. This is a knapsack with a cardinality constraint, the formulation in our proposal. By Proposition 2 it is exactly optimal when a recommendation is an order. It has two blind spots, and both come from treating the expert as someone who executes the list.</p>
+
+  <h3>Blind spot 1: a nudge is not an order</h3>
+  <p>The knapsack fills the budget once, as if every recommendation will be followed. A nudge is often declined, and the time then goes to something the platform did not choose. The remedy is the airline's: overbook. Recommend more than fits, in proportion to how often a recommendation is declined.</p>
+  <p>The naive list overbooks as far as it can. The knapsack does not overbook at all. At a 12-line budget, in the {{q_small}} queues of up to 12 theorems, it recommends {{kp_len_12}} theorems at every strength of the nudge. A Stackelberg list with the same information recommends {{prior_len_weak}} when the nudge is weak (<var>δ</var> = 0.25), {{prior_len_1}} at <var>δ</var> = 1, and {{prior_len_order}} when a recommendation is an order.</p>
+  <figure>
+    <div class="fig-title">With a weak nudge (<var>δ</var> ≤ 0.5) the knapsack is behind the naive list. From <var>δ</var> = 1 the naive list falls behind.</div>
+    <div class="fig-sub">Share of the best achievable gain (the full-information Stackelberg optimum) captured by each list, by strength of the recommendation. Budget 12 lines, at most 3 recommendations.</div>
+    <div id="fig-cross"></div>
+    <figcaption>{{q_small}} real queues with 2 to 12 candidates. The dashed line is a Stackelberg list that knows only the distribution of priorities, the same information the knapsack has. It chooses its length for the nudge it has and stays above both.</figcaption>
+  </figure>
+  <p>Our proposal's version of the knapsack tried to handle this with a fixed take-up probability <var>L<sub>i</sub></var> per theorem: maximize Σ<var>L<sub>i</sub>U<sub>i</sub></var> subject to Σ<var>L<sub>i</sub>c<sub>i</sub></var> ≤ <var>C</var>. We gave it the best possible input, take-up rates measured in the simulation itself. It made little difference: {{kpL_sentence}} Take-up is not a property of a theorem. It depends on what else is recommended and on what the expert has to give up.</p>
+
+  <h3>Blind spot 2: the calendar is not blank</h3>
+  <p>The knapsack's objective is the value of its own list. It has no term for the audits the expert was going to do anyway, and no term for the audits the expert drops. Both are large when the calendar is full.</p>
+  <figure>
+    <div class="fig-title">When the calendar is full, the naive list delivers {{naive_deliver}} of what it promises, the knapsack {{kp_deliver}}, and the Stackelberg list {{st_deliver}}.</div>
+    <div class="fig-sub">Each bar is the PageRank value of the recommended list per session, split by what became of it. Sessions where the expert has more they want to audit than time; budget 24 lines, <var>δ</var> = 1.</div>
+    <div id="fig-promise"></div>
+    <figcaption>{{full24_sessions}} full-calendar sessions on {{queues_used}} real queues. Cancelled value is the PageRank of dropped audits, net of any unrecommended audit that filled the gap. Real gain is the change in total audited PageRank.</figcaption>
+  </figure>
+
+  <div class="conclusion"><div class="lab">Conclusion <span class="chips"><span class="chip real">Real graph</span><span class="chip sim">Simulated experts</span></span></div>
+    <p>The knapsack answers the question "what should fill this expert's time?" The platform cannot fill the expert's time. It can only shift it, and the size of the shift depends on <var>δ</var> and on the plan already in place. A list that is optimal to execute is not optimal to recommend.</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section id="stackelberg">
+  <div class="step"><i style="background:var(--c-stack)"></i>Step 3 · model the response</div>
+  <h2>Under a full calendar, a recommendation is a swap</h2>
+  <p><b>Cannibalization</b> is an audit that happens because of a recommendation at the expense of an audit that would have happened without it. Step 1 showed the list cannibalizing itself. The second kind is the list cannibalizing the expert's plan. The swap identity says the platform keeps only the difference.</p>
+  <figure>
+    <div class="fig-title">With time for one statement, {{swap_share_12}} of the recommendations that change anything are swaps. {{swap_up_12}} of the swaps raise audited value and {{swap_down_12}} lower it.</div>
+    <div class="fig-sub">What a single recommendation does, for every theorem in every queue, by the expert's time budget. <var>δ</var> = 1.</div>
+    <div id="fig-single"></div>
+    <figcaption>{{single_n}} single recommendations per row ({{queues_used}} queues, 16 experts, every theorem). As the budget grows, swaps give way to additions and the naive model's arithmetic becomes correct.</figcaption>
+  </figure>
+  <p>An unaimed swap is close to a coin flip. The recommended theorem replaces one the expert chose by their own priorities, and in this simulation those are unrelated to PageRank. The platform gains <var>U<sub>b</sub></var> and loses the value of an ordinary planned audit. Inside most Prove2Me queues PageRank is nearly flat, so the two almost cancel. That is why the lists in Step 2 keep so little of what they promise.</p>
+  <p>The naive and knapsack lists do not choose which side of the coin they get. The Stackelberg list does, and it shows in how each list spends its recommendations.</p>
+  <figure>
+    <div class="fig-title">The Stackelberg list makes fewer recommendations, and nearly all of them move the expert.</div>
+    <div class="fig-sub">Recommendations per session, split by what happened to them. Full-calendar sessions, budget 24 lines, <var>δ</var> = 1, at most 3 recommendations.</div>
+    <div id="fig-recs"></div>
+    <figcaption>The Stackelberg row is the shortest list that reaches the optimum. A recommendation on an audit already planned is wasted in the naive and knapsack lists. In the Stackelberg list it is deliberate: it keeps a valuable audit in the plan while another recommendation pushes a less valuable one out.</figcaption>
+  </figure>
+
+  <h3>Where each model works</h3>
+  <p>Propositions 1 and 2 put the naive model at one edge of the map (abundant time) and the knapsack at another (a recommendation that cannot be refused). The simulation on real queues fills in the interior. Each panel below is one step of the argument: add the budget, add the response, add knowledge of the expert.</p>
+  <figure>
+    <div class="fig-title">Respecting the budget pays when the nudge is strong and time is tight. Knowing the expert pays everywhere else.</div>
+    <div class="fig-sub">Difference in gain between two lists, in percentage points of audited PageRank. Rows: strength of the recommendation. Columns: time budget in Lean lines. The three panels share one color scale. At most 3 recommendations.</div>
+    <div class="three">
+      <div id="fig-map-a"></div><div id="fig-map-b"></div><div id="fig-map-c"></div>
+    </div>
+    <figcaption>{{q_small}} real queues with 2 to 12 candidates. Left: orange cells are settings where the naive list beats the knapsack. Middle: the same-information list is chosen on 256 simulated experts, so values within half a point of zero are estimation noise. Right: zero in the bottom-left corner, where the knapsack is already optimal (Proposition 2).</figcaption>
+  </figure>
+
+  <h3>How much is the model, and how much is information?</h3>
+  <p>The Stackelberg optimum uses the expert's priorities, which no platform observes. To separate the model from the information we ran two Stackelberg lists that know less.</p>
+  <ul>
+    <li><b>Same information as the knapsack.</b> One list per queue, the best on average over simulated experts. It models the response and knows nothing about the individual. With equal audit times and exchangeable priorities such a list keeps the PageRank order and only chooses its length (proved).</li>
+    <li><b>Sees the plan.</b> Before recommending, the platform learns which theorems this expert intends to audit, and nothing about how much they care. It chooses among the naive lists, the knapsack list, and lists built from the plan: push the most valuable theorems outside it, protect the most valuable inside it.</li>
+  </ul>
+  <figure>
+    <div class="fig-title">{{ladder_title}}</div>
+    <div class="fig-sub">Gain in audited PageRank over no recommendation, by what the platform knows. <var>δ</var> = 1, at most 3 recommendations, all {{queues_used}} queues. Hatched bars are Stackelberg lists with partial information.</div>
+    <div id="fig-ladder"></div>
+    <figcaption>{{ladder_caption}}</figcaption>
+  </figure>
+  <p>{{ladder_text}}</p>
+
+  <div class="conclusion"><div class="lab">Conclusion <span class="chips"><span class="chip proved">Proved</span><span class="chip real">Real graph</span><span class="chip sim">Simulated experts</span></span></div>
+    <p>With capacity and a recommendation system together, the value of recommending theorem <var>b</var> is <var>U<sub>b</sub></var> minus the value of what the expert drops for it. Neither simple model contains that second term. The Stackelberg list does two things with it: it sets the length of the list to the strength of the nudge, and when it knows the expert it chooses which audit gets displaced.</p>
+    <p>{{stack_conclusion}}</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section id="effect">
+  <div class="step">Overall effect</div>
+  <h2>{{effect_title}}</h2>
+  <figure>
+    <div class="fig-title">{{overall_title}}</div>
+    <div class="fig-sub">Gain in audited PageRank over no recommendation, by time budget. <var>δ</var> = 1, at most 3 recommendations, all {{queues_used}} queues.</div>
+    <div id="fig-overall"></div>
+    <figcaption>{{sessions}} simulated sessions on real queues; every list is scored on the same sessions. Standard errors of the gains, with queues as clusters, are below {{se_max}} percentage points. Differences between lists are paired and tighter: at 24 lines the knapsack is {{d_kp_naive}} points above the naive list and the same-information Stackelberg list {{d_prior_kp}} above the knapsack.</figcaption>
+  </figure>
+
+  <div class="tbl-wrap"><table class="tbl" id="tier-table">
+    <thead><tr><th rowspan="2">Queue size (queues)</th><th rowspan="2">Budget,<br>lines</th><th rowspan="2">Calendar<br>full</th><th rowspan="2">Naive</th><th rowspan="2">Knapsack</th><th colspan="3" class="grp">Stackelberg</th><th rowspan="2">Sessions made worse, %<br>naive / knapsack / plan</th></tr><tr><th>same information</th><th>sees the plan</th><th>knows priorities</th></tr></thead>
+    <tbody></tbody>
+    <caption>Gains are percentage changes in mean audited PageRank per session against no recommendation. <var>δ</var> = 1, <var>K</var> = 3. The full-information Stackelberg list never makes a session worse.</caption>
+  </table></div>
+
+  <h3>Does the ranking survive other assumptions about experts?</h3>
+  <div class="tbl-wrap"><table class="tbl" id="scen-table">
+    <thead><tr><th>Expert priorities</th><th>Budget,<br>lines</th><th>Naive</th><th>Knapsack</th><th>Stackelberg,<br>same information</th><th>Stackelberg</th><th>Share of best gain, %<br>naive / knapsack / same info</th></tr></thead>
+    <tbody></tbody>
+    <caption>{{scen_scope}}, <var>δ</var> = 1, <var>K</var> = 3. Favoring or avoiding hubs: correlation ±0.6 between priority and PageRank rank within the queue. Goal first: +1.5 on the mission's own goal theorem.</caption>
+  </table></div>
+
+  <div class="conclusion"><div class="lab">Conclusion <span class="chips"><span class="chip real">Real graph</span><span class="chip sim">Simulated experts</span></span></div>
+    <p>{{effect_conclusion}}</p>
+    <p>{{effect_caveat}}</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section id="implement">
+  <div class="step">Implementation</div>
+  <h2>Putting the framework on Prove2Me</h2>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th class="l">Model</th><th class="l">On Prove2Me</th><th class="l">Status</th></tr></thead>
+    <tbody>
+      <tr><th class="l"><var>B</var>, the queue</th><td class="l">A mission's goal theorem and every sourced theorem it depends on</td><td class="l">Real, reconstructed from the PR #5 graph. Replace with the cards actually on screen.</td></tr>
+      <tr><th class="l"><var>U<sub>i</sub></var>, value</th><td class="l">PageRank on the cleaned dependency graph, flowing toward prerequisites</td><td class="l">Real. Measures reuse, not the chance of a formalization error.</td></tr>
+      <tr><th class="l"><var>c<sub>i</sub></var>, audit time</th><td class="l">Length of the Lean statement in lines (median {{median_lines}})</td><td class="l">Real proxy. Replace with logged minutes.</td></tr>
+      <tr><th class="l"><var>C</var>, time budget</th><td class="l">What the expert commits to one session</td><td class="l">Not observed. Ask at the start of a session, or infer from past sessions.</td></tr>
+      <tr><th class="l"><var>K</var>, list length</th><td class="l">Number of highlighted theorems</td><td class="l">The platform's choice.</td></tr>
+      <tr><th class="l"><var>v<sub>i</sub></var>, <var>δ</var></th><td class="l">What the expert would audit unprompted, and how far a highlight moves them</td><td class="l">Not observed. Simulated here. Measured by the experiment below.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>The recommender, in five steps</h3>
+  <ol class="steps">
+    <li><b>Compute value and time.</b> Run PageRank on the dependency graph nightly. Record each statement's length, and each audit's duration once audits are logged.</li>
+    <li><b>Get the budget.</b> Ask "how many statements do you have time for today?" at the start of a session, or use the expert's median from past sessions.</li>
+    <li><b>Estimate the response.</b> Start with one population model: priorities spread as in past unprompted choices, and one bonus <var>δ</var>. The four-arm test below estimates both.</li>
+    <li><b>Choose the list by simulating the response.</b> Score a small set of candidate lists against simulated experts and show the best: the PageRank lists of length 0 to <var>K</var>, the knapsack list, and, once the expert's plan is visible, lists that pair a push with a protection. For queues of up to 60 theorems this is exact and takes milliseconds.</li>
+    <li><b>Score every session on total audited value</b> against a holdout with no recommendations. Never score on how many recommended theorems were audited: Step 2 shows how far that overstates the gain.</li>
+  </ol>
+  <h3>The experiment that replaces the simulated parts</h3>
+  <p>Before showing any highlight, record which statements the expert intends to check. Pick one planned audit <var>h</var> and one valuable skipped audit <var>b</var>. Randomize sessions across four arms: no highlight, <var>h</var> only, <var>b</var> only, both. The <var>b</var>-only arm measures take-up and what gets dropped. The difference between "both" and "<var>b</var> only" measures protection. Together they identify <var>δ</var> and tell us where on the map above Prove2Me sits.</p>
+  <div class="conclusion"><div class="lab">What to ship first <span class="chips"><span class="chip sim">Based on simulated experts</span></span></div>
+    <p>{{ship_first}}</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section id="method">
+  <div class="step">Method and setup</div>
+  <h2>What was run</h2>
+  <div class="cols">
+    <div class="card"><h3>Real inputs</h3><ul>
+      <li>Graph: prove2me/or-formalization-drive, PR #5 at commit <span class="mono">5674fa6</span>. {{nodes}} theorem and definition nodes, {{edges}} import links.</li>
+      <li>Value: PageRank with damping 0.85, an importer voting for what it imports, scaled so the average node is 1.</li>
+      <li>Queues: for each mission, the goal and its transitive dependencies that are sourced theorems. {{missions}} queues; {{choice}} have at least two candidates.</li>
+      <li>Used here: the {{queues_used}} queues with 2 to 60 candidates. The {{queues_gt60}} larger ones are left out because the exact optimum is out of reach. Queues with one candidate leave no choice to study.</li>
+      <li>Audit time: Lean statement line count. Median {{median_lines}}, 10th to 90th percentile {{lines_p10}} to {{lines_p90}}.</li>
+    </ul></div>
+    <div class="card"><h3>Simulated inputs</h3><ul>
+      <li>Experts: 16 per queue, {{sessions}} sessions. The same sessions score every list.</li>
+      <li>Priorities: <var>v<sub>i</sub></var> independent standard normal in the base case, so an expert wants about half the queue unprompted. Three other priority models as checks.</li>
+      <li>Bonus: <var>δ</var> from 0.25 to 4 standard deviations, and a large value for "order". Base case 1.</li>
+      <li>Budget: <var>C</var> from 12 to 240 lines, about 1 to 20 statements.</li>
+      <li>List length: at most <var>K</var> = 3.</li>
+      <li>The expert solves their knapsack exactly, as the model states.</li>
+    </ul></div>
+    <div class="card"><h3>The lists compared</h3><ul>
+      <li><b>Naive:</b> the <var>K</var> highest-PageRank theorems in the queue.</li>
+      <li><b>Knapsack:</b> the set of at most <var>K</var> theorems with the highest total PageRank whose lines fit in <var>C</var>.</li>
+      <li><b>Stackelberg:</b> the list of at most <var>K</var> that maximizes audited PageRank given this expert's priorities. The model's optimum and an upper bound for any list.</li>
+      <li><b>Stackelberg, same information:</b> the single list that maximizes average audited PageRank over 256 separate simulated experts for that queue. It never sees the expert it is scored on. Above 12 theorems, every list is screened on 24 of them and the best 300 are re-scored on the other 232.</li>
+      <li><b>Stackelberg, sees the plan:</b> for each expert, 12 lists built from their plan (the <var>j</var> most valuable theorems outside it plus the <var>p</var> most valuable inside it, <var>j</var> + <var>p</var> ≤ 3), the naive lists and the knapsack list. Which of these to use is tuned per queue, budget and bonus on separate simulated experts.</li>
+      <li><b>Knapsack with take-up probabilities:</b> the proposal's equation (1), with take-up measured in the simulation.</li>
+    </ul></div>
+    <div class="card"><h3>Exactness and checks</h3><ul>
+      <li>Queues with up to 12 candidates: every bundle and every list enumerated.</li>
+      <li>Queues with 13 to 60: the expert's knapsack solved by dynamic programming over the line budget, for every list of up to 3.</li>
+      <li>The two solvers agree on 109,620 expert responses out of 109,620.</li>
+      <li>Propositions 1 to 3, the safety of PageRank lists under equal times, and the reduction to list length under exchangeable priorities: each checked on 3,000 random instances with no violation.</li>
+      <li>Code and results: the <span class="mono">hannahs-project</span> repository. <span class="mono">run_everything.sh</span> reproduces every number.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ================================================================== -->
+<section id="verdict">
+  <div class="step">For Tuesday</div>
+  <h2>The pitch, and what will be challenged</h2>
+  <div class="pitch">
+    <div class="lab">The talk in three steps</div>
+    <p>Every recommender assumes something about what a recommended task displaces. Assume nothing and you get the usual top-<var>K</var> list; assume everything and you get a knapsack; both are exact corner cases of a Stackelberg game in which the expert decides.</p>
+    <p>On the real Prove2Me graph the two corners fail in opposite directions: one overbooks the expert, the other never does, and neither sees the plan it is displacing.</p>
+    <p>Modeling the response fixes the first at no cost. Aiming the swap takes knowledge of the expert, and that, more than the choice of model, is where the value is.</p>
+  </div>
+  <div class="cols">
+    <div class="card"><h3>What is solid</h3><ul>
+      <li>The corner-case result. It is proved, it is simple, and it organizes the whole talk: naive and knapsack are our model with one constraint removed.</li>
+      <li>The worked example. Real theorems, exact responses, and a knapsack list that is followed in full and still lowers value.</li>
+      <li>Protection. Recommending an audit the expert already planned looks wasted and is not: with one push, it is a guarantee (proved).</li>
+      <li>The opposite errors: the naive list overbooks the expert, the knapsack never does, and the best list length moves between them with the strength of the nudge.</li>
+      <li>Exact responses everywhere. The expert's knapsack and the naive, knapsack and optimal lists are solved exactly. Only the two partial-information lists are estimated, on separate simulated experts.</li>
+    </ul></div>
+    <div class="card"><h3>What is weak, said plainly</h3><ul>
+      <li>All behavior is simulated. The ranking of the lists holds under four priority models. The magnitudes are not facts about Prove2Me experts.</li>
+      <li>{{weak_flat}}</li>
+      <li>{{weak_info}}</li>
+      <li>{{weak_participation}}</li>
+    </ul></div>
+  </div>
+  <h3>Questions to expect</h3>
+  <ul>
+    <li><b>"You assumed the Stackelberg model and then showed its optimum wins. Is that not circular?"</b> The optimum wins by construction. What is not by construction: the two baselines are corner cases of the same model, the knapsack can fall behind the naive list when the nudge is weak, lists that are followed in full can lower value, and a Stackelberg list with no more information than the knapsack is strictly better than both in {{prior_gt_cells}} of the {{prior_cells}} settings we ran and within half a point of the better one in the rest.</li>
+    <li><b>"Why would a platform not just use the knapsack?"</b> When recommendations are strong and the list can fill the session, it should; the knapsack then captures at least {{kp_share_strong}} of the best achievable gain. It falls short when the nudge is weak and when the list is shorter than the session, and the four-arm test tells us which case we are in.</li>
+    <li><b>"Why PageRank?"</b> It is the value we can compute today, and it measures reuse. The propositions hold for any value. The magnitudes depend on how unequal value is inside a queue, and PageRank is quite flat inside most of them.</li>
+    <li><b>"What if a recommendation makes the expert work longer?"</b> Then the budget was not binding. That is the abundant-time edge of the map, where the naive list is correct.</li>
+  </ul>
+</section>
+
+<footer>
+  Graph: Prove2Me OR Formalization Drive, pull request 5 (commit 5674fa6), Apache 2.0. Model: "Recommending Theorems for Expert Audit" (project note). Related: Chan, Han, Li and Ranard, "Deployment of AI-Assisted Interventions: Capacity Constraints and Noisy Compliance", arXiv 2604.14370; Caprara, Kellerer, Pferschy and Pisinger, "Approximation algorithms for knapsack problems with cardinality constraints", EJOR 2000.
+</footer>
+</div>
+<script>
+const DATA = /*DATA*/null;
+/*CHARTS*/
+/*FIGURES*/
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+# output of run_main.py, the first small-queue runner; nothing reads it (run_all.py replaced it)
+results/map_independent.json
